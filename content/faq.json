@@ -1,0 +1,792 @@
+{
+  "allTopics": "All questions",
+  "description": "Answers to common questions about podu.dev pods: CNAME problems, email (MX), HTTPS, how long changes take, nameservers, deleting a pod or your account, limits and what is public.",
+  "items": [
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "Check three things. First, the target is only the host name your host shows, like alice.github.io: no https:// and no path. Second, your host knows about your pod: add alice.podu.dev as a custom domain there, or it answers with its own error page. Third, a pod points at one host name or at IP addresses, never both, because a CNAME is the only record on its name."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Each "
+          },
+          {
+            "href": "/guides",
+            "kind": "link",
+            "text": "host guide"
+          },
+          {
+            "kind": "text",
+            "text": " has a short “it doesn’t work” checklist, and "
+          },
+          {
+            "href": "/lookup",
+            "kind": "link",
+            "text": "Look up a pod"
+          },
+          {
+            "kind": "text",
+            "text": " shows the records your pod has."
+          }
+        ]
+      ],
+      "id": "cname",
+      "q": "Why doesn’t my CNAME work?",
+      "topic": "records"
+    },
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "DNS doesn’t allow it: a name with a CNAME can’t have any other record, MX included. Email records sit only next to A records. Point the pod at your own server’s IPv4 address first (see "
+          },
+          {
+            "href": "/guides/own-server",
+            "kind": "link",
+            "text": "Your own server"
+          },
+          {
+            "kind": "text",
+            "text": "), then ask for email."
+          }
+        ]
+      ],
+      "id": "mx-cname",
+      "q": "Why can’t I add email (MX) to a pod that uses a CNAME?",
+      "topic": "email"
+    },
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "Email (MX) is on request, and a person checks each request. Your pod must point at your own server with A records. Open the pod in My Pods and, under Email, choose Request email (MX). Enter up to 5 mail servers with their priorities, name your email provider and add a short note on what the mail is for. We email you the decision. Email requests open on 9 February 2027."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Requests are approved unless the pod name is tied to a well-known brand or trademark. Approved email stays while you keep the pod, unless the pod is taken down under the "
+          },
+          {
+            "href": "/acceptable-use",
+            "kind": "link",
+            "text": "Acceptable Use Policy"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "With approved email you can add SPF, DMARC and up to 3 DKIM keys in My Pods. A DKIM selector comes from a fixed list: selector1, selector2, google, s1, s2, k1, resend, zoho and mail. Mail names like _mta-sts go in as a Custom TXT record. You can remove the MX records yourself at any time, without approval, unless the pod is taken down or being deleted. Removing email also removes SPF, DMARC, DKIM and those mail names. See the "
+          },
+          {
+            "href": "/guides/improvmx",
+            "kind": "link",
+            "text": "ImprovMX guide"
+          },
+          {
+            "kind": "text",
+            "text": " and "
+          },
+          {
+            "href": "/rules#requests",
+            "kind": "link",
+            "text": "what we accept"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Amazon SES only sends mail, but it still needs approved email first. Its Easy DKIM picks random selectors, which Podu can’t add, so use BYODKIM (bring your own DKIM key) with a selector from the list."
+          }
+        ]
+      ],
+      "id": "email",
+      "q": "How do I get email on my pod?",
+      "topic": "email"
+    },
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "Claiming takes only the name. The pod is yours at once, and nobody else can claim it. Then open it in My Pods and, under Point it, pick your host and paste the address it gives you. Point it within 14 days or it’s released."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "We email you when 7 days are left and again when 1 day is left. Once a pod is released, anyone can claim the name."
+          }
+        ]
+      ],
+      "id": "claim",
+      "q": "What happens when I claim a name?",
+      "topic": "start"
+    },
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "Podu creates the records about a minute after you point your pod. A new name usually works everywhere within a few minutes. After you change a target, the old answer can stay for a while, because DNS resolvers and browsers keep answers for a time. If the old site still shows, try a private window or another network."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Your host then needs to see the record and issue a certificate, which usually takes a few more minutes."
+          }
+        ]
+      ],
+      "id": "how-long",
+      "q": "How long until my pod works?",
+      "topic": "start"
+    },
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "Yes. Your host issues the certificate once it sees your pod’s record. On GitHub Pages, tick Enforce HTTPS in the Pages settings once the certificate is ready. On your own server you get one yourself, for example from Let’s Encrypt with certbot. If port 80 is closed, use the DNS challenge: under Verification, pick Let’s Encrypt DNS-01 (_acme-challenge) and paste the value your ACME client shows."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": ".dev names only work over HTTPS: browsers never open a plain http:// address on .dev, so a site without a certificate won’t load. See "
+          },
+          {
+            "href": "/guides/https",
+            "kind": "link",
+            "text": "HTTPS for your pod"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ]
+      ],
+      "id": "https",
+      "q": "Do I get HTTPS?",
+      "topic": "https"
+    },
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "No. Podu only publishes your pod’s DNS records. The certificate comes from your host, which issues it on its own, or from your own server, for example with Let’s Encrypt. Podu never issues, stores or sees certificates or private keys, so your key stays with you or your host."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "See "
+          },
+          {
+            "href": "/guides/https",
+            "kind": "link",
+            "text": "HTTPS for your pod"
+          },
+          {
+            "kind": "text",
+            "text": " for each host and for your own server."
+          }
+        ]
+      ],
+      "id": "ssl",
+      "q": "Does Podu give me an SSL certificate?",
+      "topic": "https"
+    },
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "Yes. Open the pod in My Pods and, under Verification, choose Add a verification record. Pick what the record is for, like a Bluesky handle or Railway. Podu sets the name, and you paste the value. If your service isn’t in the list, pick Custom TXT record and type the name too: @ for the pod name, or a name that starts with an underscore, like _myservice. A pod can have up to 5 names that start with an underscore, like _acme-challenge for a certificate. If your pod points at your own server (A records), you can also add up to 5 TXT values on the pod name itself. A pod with a CNAME can’t, because a CNAME is the only record on its name. Names Podu uses, like _vercel, can’t be added. No other sub-names and no wildcards."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Vercel checks its TXT record at _vercel.podu.dev. Paste the value Vercel shows under Host verification in My Pods. It must name your pod, it is public in DNS and in Look up, and it is removed after 14 days. Vercel needs it only while it checks."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "SPF, DMARC, DKIM and mail names like _mta-sts come with approved email: see "
+          },
+          {
+            "href": "#email",
+            "kind": "link",
+            "text": "how to get email on your pod"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ]
+      ],
+      "id": "txt",
+      "q": "Can I add TXT records to verify my pod?",
+      "topic": "records"
+    },
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "Yes. Open the pod in My Pods and, under Point it, choose Change where it points. Pick the new host and paste its address. This replaces the pod’s target records; its TXT records and approved email records stay. A pod with email (MX) records or TXT values on the pod name can’t move to a CNAME host, so remove them first. Add your pod as a custom domain at the new host too. You can make up to 10 pod changes per hour."
+          }
+        ]
+      ],
+      "id": "change-host",
+      "q": "Can I move my pod to another host?",
+      "topic": "records"
+    },
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "Open the pod in My Pods and, under Danger zone, choose Release and type the pod’s name to confirm. Its DNS records are removed and the name is free for anyone to claim. A pod that was taken down can’t be deleted by its owner while it is suspended."
+          }
+        ]
+      ],
+      "id": "delete",
+      "q": "How do I delete a pod?",
+      "topic": "account"
+    },
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "Delete your pods first. Then open "
+          },
+          {
+            "href": "https://dash.podu.dev/account",
+            "kind": "link",
+            "text": "Account and data"
+          },
+          {
+            "kind": "text",
+            "text": ", choose Delete my account and type your username. Your account and any open requests are deleted at once."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "A pod that was taken down can’t be deleted by its owner, and a banned account can’t be deleted this way. In those cases, or if you prefer, write to "
+          },
+          {
+            "href": "mailto:privacy@podu.dev",
+            "kind": "link",
+            "text": "privacy@podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": ". If you simply stop using Podu, an account with no pods and no open requests is deleted 12 months after your last sign-in."
+          }
+        ]
+      ],
+      "id": "delete-account",
+      "q": "How do I delete my account?",
+      "topic": "account"
+    },
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "No. Pods can’t be transferred, sold or rented: see the "
+          },
+          {
+            "href": "/terms#limits",
+            "kind": "link",
+            "text": "Terms"
+          },
+          {
+            "kind": "text",
+            "text": ". If someone else should run the project, delete the pod and they can claim the name with their own account. Names are first come, first served, so someone else could claim it in between."
+          }
+        ]
+      ],
+      "id": "transfer",
+      "q": "Can I give my pod to someone else?",
+      "topic": "account"
+    },
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "Names are checked automatically. A name is refused when it is kept for the platform or for technical use (like www, mail or ns), looks like a brand or a login page, is offensive, or uses punycode tricks. Two-letter names and some generic words are available on request: the claim page then offers Ask for this name."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "If you think a refusal is wrong, write to "
+          },
+          {
+            "href": "mailto:support@podu.dev",
+            "kind": "link",
+            "text": "support@podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ]
+      ],
+      "id": "refused",
+      "q": "Why was my name refused?",
+      "topic": "start"
+    },
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "Yes, on request, and a person checks each request. Claim the pod first, then open it in My Pods and, under Nameservers, choose Request own nameservers. Paste 2 to 6 nameservers and add a short note on what you will run. Once approved, they replace all other records on the pod. Nameserver requests open on 9 February 2027."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Requests are approved unless the pod name is tied to a well-known brand or trademark. Approved nameservers stay while you keep the pod, unless the pod is taken down under the "
+          },
+          {
+            "href": "/acceptable-use",
+            "kind": "link",
+            "text": "Acceptable Use Policy"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "See the "
+          },
+          {
+            "href": "/guides/nameservers",
+            "kind": "link",
+            "text": "own nameservers guide"
+          },
+          {
+            "kind": "text",
+            "text": " and "
+          },
+          {
+            "href": "/rules#requests",
+            "kind": "link",
+            "text": "what we accept"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ]
+      ],
+      "id": "nameservers",
+      "q": "Can I use my own nameservers?",
+      "topic": "records"
+    },
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "Use the "
+          },
+          {
+            "href": "https://dash.podu.dev/report",
+            "kind": "link",
+            "text": "report form"
+          },
+          {
+            "kind": "text",
+            "text": " or write to "
+          },
+          {
+            "href": "mailto:abuse@podu.dev",
+            "kind": "link",
+            "text": "abuse@podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": ". You don’t need an account, and your report stays private. A person reviews every report, and we aim to act on clear phishing and malware within 24 hours."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "The only websites Podu runs are www.podu.dev, dash.podu.dev (where you sign in and manage your pods) and podu.dev. Apart from a few technical names that Podu keeps for its own email and services and for domain checks (like _psl, and _vercel, where users publish their own host checks), every other name is a user’s pod: see "
+          },
+          {
+            "href": "/rules#official-names",
+            "kind": "link",
+            "text": "official podu.dev names"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ]
+      ],
+      "id": "report",
+      "q": "How do I report a pod?",
+      "topic": "safety"
+    },
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "Yes. There are no paid tiers, no ads, no tracking and no analytics, and we never sell data. The code is open source under the MIT licence."
+          }
+        ]
+      ],
+      "id": "free",
+      "q": "Is it really free?",
+      "topic": "start"
+    },
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "Up to 5 per person by default, whether you sign in with GitHub, GitLab or both. During early access, until 9 February 2027, the default is 2. We can set a personal limit for an account. The account you sign in with must be at least 30 days old. All the limits are on the "
+          },
+          {
+            "href": "/rules#limits",
+            "kind": "link",
+            "text": "Rules"
+          },
+          {
+            "kind": "text",
+            "text": " page."
+          }
+        ]
+      ],
+      "id": "how-many",
+      "q": "How many pods can I have?",
+      "topic": "start"
+    },
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "Podu is open now, with a few limits until 9 February 2027. Each account can hold up to 2 pods. Requests for email (MX), your own nameservers (NS) and reserved names open on launch day, when the limit goes up to 5. Pods you claim now stay yours."
+          }
+        ]
+      ],
+      "id": "early-access",
+      "q": "What does early access mean?",
+      "topic": "start"
+    },
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "It ties every pod to a real developer account, which keeps throwaway accounts and abuse out, and lets us check the account age. You get no new password to keep, and we never see your GitHub or GitLab password. The username you first signed in with is shown, partly hidden, as the owner of your pods."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "You can use both. If GitHub and GitLab give us the same verified email address, both sign-ins lead to the same Podu account, with the same pods, and we email you when the second one is added. An email address that isn’t verified is never used to join accounts."
+          }
+        ]
+      ],
+      "id": "github",
+      "q": "Why do I have to sign in with GitHub or GitLab?",
+      "topic": "start"
+    },
+    {
+      "a": [
+        [
+          {
+            "kind": "text",
+            "text": "Anyone can see a pod in "
+          },
+          {
+            "href": "/lookup",
+            "kind": "link",
+            "text": "Look up a pod"
+          },
+          {
+            "kind": "text",
+            "text": ": its name, the owner’s username (partly hidden), where it points, its records, its claim date and its history. Records are shown as they are in DNS, so a target like `you.github.io` shows that name in full. A pod that isn’t pointed yet shows as reserved. Its records are also public in DNS, like those of any domain."
+          }
+        ]
+      ],
+      "id": "public",
+      "q": "What about my pod is public?",
+      "topic": "safety"
+    }
+  ],
+  "jsonLd": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Check three things. First, the target is only the host name your host shows, like alice.github.io: no https:// and no path. Second, your host knows about your pod: add alice.podu.dev as a custom domain there, or it answers with its own error page. Third, a pod points at one host name or at IP addresses, never both, because a CNAME is the only record on its name. Each host guide has a short “it doesn’t work” checklist, and Look up a pod shows the records your pod has."
+        },
+        "name": "Why doesn’t my CNAME work?"
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DNS doesn’t allow it: a name with a CNAME can’t have any other record, MX included. Email records sit only next to A records. Point the pod at your own server’s IPv4 address first (see Your own server), then ask for email."
+        },
+        "name": "Why can’t I add email (MX) to a pod that uses a CNAME?"
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Email (MX) is on request, and a person checks each request. Your pod must point at your own server with A records. Open the pod in My Pods and, under Email, choose Request email (MX). Enter up to 5 mail servers with their priorities, name your email provider and add a short note on what the mail is for. We email you the decision. Email requests open on 9 February 2027. Requests are approved unless the pod name is tied to a well-known brand or trademark. Approved email stays while you keep the pod, unless the pod is taken down under the Acceptable Use Policy. With approved email you can add SPF, DMARC and up to 3 DKIM keys in My Pods. A DKIM selector comes from a fixed list: selector1, selector2, google, s1, s2, k1, resend, zoho and mail. Mail names like _mta-sts go in as a Custom TXT record. You can remove the MX records yourself at any time, without approval, unless the pod is taken down or being deleted. Removing email also removes SPF, DMARC, DKIM and those mail names. See the ImprovMX guide and what we accept. Amazon SES only sends mail, but it still needs approved email first. Its Easy DKIM picks random selectors, which Podu can’t add, so use BYODKIM (bring your own DKIM key) with a selector from the list."
+        },
+        "name": "How do I get email on my pod?"
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Claiming takes only the name. The pod is yours at once, and nobody else can claim it. Then open it in My Pods and, under Point it, pick your host and paste the address it gives you. Point it within 14 days or it’s released. We email you when 7 days are left and again when 1 day is left. Once a pod is released, anyone can claim the name."
+        },
+        "name": "What happens when I claim a name?"
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Podu creates the records about a minute after you point your pod. A new name usually works everywhere within a few minutes. After you change a target, the old answer can stay for a while, because DNS resolvers and browsers keep answers for a time. If the old site still shows, try a private window or another network. Your host then needs to see the record and issue a certificate, which usually takes a few more minutes."
+        },
+        "name": "How long until my pod works?"
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Your host issues the certificate once it sees your pod’s record. On GitHub Pages, tick Enforce HTTPS in the Pages settings once the certificate is ready. On your own server you get one yourself, for example from Let’s Encrypt with certbot. If port 80 is closed, use the DNS challenge: under Verification, pick Let’s Encrypt DNS-01 (_acme-challenge) and paste the value your ACME client shows. .dev names only work over HTTPS: browsers never open a plain http:// address on .dev, so a site without a certificate won’t load. See HTTPS for your pod."
+        },
+        "name": "Do I get HTTPS?"
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Podu only publishes your pod’s DNS records. The certificate comes from your host, which issues it on its own, or from your own server, for example with Let’s Encrypt. Podu never issues, stores or sees certificates or private keys, so your key stays with you or your host. See HTTPS for your pod for each host and for your own server."
+        },
+        "name": "Does Podu give me an SSL certificate?"
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Open the pod in My Pods and, under Verification, choose Add a verification record. Pick what the record is for, like a Bluesky handle or Railway. Podu sets the name, and you paste the value. If your service isn’t in the list, pick Custom TXT record and type the name too: @ for the pod name, or a name that starts with an underscore, like _myservice. A pod can have up to 5 names that start with an underscore, like _acme-challenge for a certificate. If your pod points at your own server (A records), you can also add up to 5 TXT values on the pod name itself. A pod with a CNAME can’t, because a CNAME is the only record on its name. Names Podu uses, like _vercel, can’t be added. No other sub-names and no wildcards. Vercel checks its TXT record at _vercel.podu.dev. Paste the value Vercel shows under Host verification in My Pods. It must name your pod, it is public in DNS and in Look up, and it is removed after 14 days. Vercel needs it only while it checks. SPF, DMARC, DKIM and mail names like _mta-sts come with approved email: see how to get email on your pod."
+        },
+        "name": "Can I add TXT records to verify my pod?"
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Open the pod in My Pods and, under Point it, choose Change where it points. Pick the new host and paste its address. This replaces the pod’s target records; its TXT records and approved email records stay. A pod with email (MX) records or TXT values on the pod name can’t move to a CNAME host, so remove them first. Add your pod as a custom domain at the new host too. You can make up to 10 pod changes per hour."
+        },
+        "name": "Can I move my pod to another host?"
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open the pod in My Pods and, under Danger zone, choose Release and type the pod’s name to confirm. Its DNS records are removed and the name is free for anyone to claim. A pod that was taken down can’t be deleted by its owner while it is suspended."
+        },
+        "name": "How do I delete a pod?"
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Delete your pods first. Then open Account and data, choose Delete my account and type your username. Your account and any open requests are deleted at once. A pod that was taken down can’t be deleted by its owner, and a banned account can’t be deleted this way. In those cases, or if you prefer, write to privacy@podu.dev. If you simply stop using Podu, an account with no pods and no open requests is deleted 12 months after your last sign-in."
+        },
+        "name": "How do I delete my account?"
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Pods can’t be transferred, sold or rented: see the Terms. If someone else should run the project, delete the pod and they can claim the name with their own account. Names are first come, first served, so someone else could claim it in between."
+        },
+        "name": "Can I give my pod to someone else?"
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Names are checked automatically. A name is refused when it is kept for the platform or for technical use (like www, mail or ns), looks like a brand or a login page, is offensive, or uses punycode tricks. Two-letter names and some generic words are available on request: the claim page then offers Ask for this name. If you think a refusal is wrong, write to support@podu.dev."
+        },
+        "name": "Why was my name refused?"
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, on request, and a person checks each request. Claim the pod first, then open it in My Pods and, under Nameservers, choose Request own nameservers. Paste 2 to 6 nameservers and add a short note on what you will run. Once approved, they replace all other records on the pod. Nameserver requests open on 9 February 2027. Requests are approved unless the pod name is tied to a well-known brand or trademark. Approved nameservers stay while you keep the pod, unless the pod is taken down under the Acceptable Use Policy. See the own nameservers guide and what we accept."
+        },
+        "name": "Can I use my own nameservers?"
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use the report form or write to abuse@podu.dev. You don’t need an account, and your report stays private. A person reviews every report, and we aim to act on clear phishing and malware within 24 hours. The only websites Podu runs are www.podu.dev, dash.podu.dev (where you sign in and manage your pods) and podu.dev. Apart from a few technical names that Podu keeps for its own email and services and for domain checks (like _psl, and _vercel, where users publish their own host checks), every other name is a user’s pod: see official podu.dev names."
+        },
+        "name": "How do I report a pod?"
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. There are no paid tiers, no ads, no tracking and no analytics, and we never sell data. The code is open source under the MIT licence."
+        },
+        "name": "Is it really free?"
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Up to 5 per person by default, whether you sign in with GitHub, GitLab or both. During early access, until 9 February 2027, the default is 2. We can set a personal limit for an account. The account you sign in with must be at least 30 days old. All the limits are on the Rules page."
+        },
+        "name": "How many pods can I have?"
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Podu is open now, with a few limits until 9 February 2027. Each account can hold up to 2 pods. Requests for email (MX), your own nameservers (NS) and reserved names open on launch day, when the limit goes up to 5. Pods you claim now stay yours."
+        },
+        "name": "What does early access mean?"
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It ties every pod to a real developer account, which keeps throwaway accounts and abuse out, and lets us check the account age. You get no new password to keep, and we never see your GitHub or GitLab password. The username you first signed in with is shown, partly hidden, as the owner of your pods. You can use both. If GitHub and GitLab give us the same verified email address, both sign-ins lead to the same Podu account, with the same pods, and we email you when the second one is added. An email address that isn’t verified is never used to join accounts."
+        },
+        "name": "Why do I have to sign in with GitHub or GitLab?"
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Anyone can see a pod in Look up a pod: its name, the owner’s username (partly hidden), where it points, its records, its claim date and its history. Records are shown as they are in DNS, so a target like `you.github.io` shows that name in full. A pod that isn’t pointed yet shows as reserved. Its records are also public in DNS, like those of any domain."
+        },
+        "name": "What about my pod is public?"
+      }
+    ],
+    "url": "https://www.podu.dev/faq"
+  },
+  "lead": [
+    {
+      "kind": "text",
+      "text": "The questions people ask most. For step-by-step setup, see the "
+    },
+    {
+      "href": "/guides",
+      "kind": "link",
+      "text": "host guides"
+    },
+    {
+      "kind": "text",
+      "text": "; for limits and what is allowed, see the "
+    },
+    {
+      "href": "/rules",
+      "kind": "link",
+      "text": "rules"
+    },
+    {
+      "kind": "text",
+      "text": "."
+    }
+  ],
+  "linkToAnswer": "Link to this answer",
+  "more": {
+    "after": ".",
+    "before": "Still stuck? Write to",
+    "link": {
+      "href": "mailto:support@podu.dev",
+      "text": "support@podu.dev"
+    }
+  },
+  "noMatch": {
+    "after": ".",
+    "before": "No question matches “{query}”. Try a shorter word, or write to",
+    "link": {
+      "href": "mailto:support@podu.dev",
+      "text": "support@podu.dev"
+    }
+  },
+  "path": "/faq",
+  "search": {
+    "label": "Search questions",
+    "placeholder": "Search questions"
+  },
+  "title": "Questions and answers",
+  "topics": [
+    {
+      "id": "start",
+      "title": "Getting started"
+    },
+    {
+      "id": "records",
+      "title": "Records and hosts"
+    },
+    {
+      "id": "email",
+      "title": "Email"
+    },
+    {
+      "id": "https",
+      "title": "HTTPS"
+    },
+    {
+      "id": "account",
+      "title": "Your pods and account"
+    },
+    {
+      "id": "safety",
+      "title": "Safety and what’s public"
+    }
+  ],
+  "topicsLabel": "Topics"
+}

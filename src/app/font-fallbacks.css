@@ -1,0 +1,34 @@
+/*
+ * Metric-adjusted fallbacks for the three web fonts (see fonts.ts). Text drawn before a web font arrives uses one of
+ * these, sized so it takes the same space as the web font, so the swap moves nothing (no layout shift).
+ * next/font's own fallback only names local("Arial"), which most Linux and some other systems don't have; these list
+ * metric-compatible fonts too (Liberation Sans / Arimo / Helvetica match Arial's widths; the mono ones match Courier
+ * New's 0.6 em advance). The override values are next/font's formula; tests/font-fallbacks.test.ts recomputes them
+ * from the font files.
+ */
+@font-face {
+  font-family: "Podu Display Fallback";
+  src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Arimo"), local("Liberation Sans"), local("LiberationSans");
+  ascent-override: 88.74%;
+  descent-override: 26.33%;
+  line-gap-override: 0.00%;
+  size-adjust: 110.89%;
+}
+
+@font-face {
+  font-family: "Podu Body Fallback";
+  src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Arimo"), local("Liberation Sans"), local("LiberationSans");
+  ascent-override: 93.97%;
+  descent-override: 24.22%;
+  line-gap-override: 0.00%;
+  size-adjust: 103.22%;
+}
+
+@font-face {
+  font-family: "Podu Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"), local("LiberationMono"), local("Cousine"), local("Droid Sans Mono"), local("DejaVu Sans Mono");
+  ascent-override: 102.02%;
+  descent-override: 30.00%;
+  line-gap-override: 0.00%;
+  size-adjust: 99.98%;
+}

@@ -1,0 +1,28 @@
+/*
+ * A copy button for one value (lookup records; guide record blocks). An inner element: radius-md, hairline, 44px
+ * tall. The two labels and the two icons each share one grid cell, so the width never changes on "Copied".
+ */
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); flex: none;
+  min-height: 44px; padding: 0 var(--space-3) 0 var(--space-3); margin: 0;
+  background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-md);
+  font: 600 14px/1 var(--body); cursor: pointer; white-space: nowrap;
+  transition: border-color var(--motion) var(--ease), color var(--motion) var(--ease);
+}
+@media (hover: hover) { .button:hover { border-color: var(--muted); } }
+.button[data-done] { color: var(--pea-text); border-color: color-mix(in srgb, var(--pea) 55%, transparent); }
+
+.icons, .labels { display: inline-grid; }
+.icons > *, .labels > * { grid-area: 1 / 1; }
+.icons svg { display: block; transition: opacity var(--motion) var(--ease); }
+.doneIcon, .done { visibility: hidden; }
+.doneIcon { opacity: 0; }
+.button[data-done] .copyIcon, .button[data-done] .idle { visibility: hidden; }
+.button[data-done] .copyIcon { opacity: 0; }
+.button[data-done] .doneIcon, .button[data-done] .done { visibility: visible; opacity: 1; }
+
+/* Compact: on phones only the icon shows, in a 44px square; aria-label carries the same words as the label. */
+@media (max-width: 639px) {
+  .button[data-compact] { width: 44px; padding: 0; }
+  .button[data-compact] .labels { display: none; }
+}

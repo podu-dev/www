@@ -1,0 +1,246 @@
+/*
+ * Look up a pod. Podu tokens only: no shadows, no gradients;
+ * hairlines and space separate. Pills for the field, buttons and chips; radius-lg for the card; radius-md inside it.
+ */
+
+.main {
+  max-width: var(--container); margin: 0 auto; min-width: 0;
+  padding: var(--space-10) var(--gutter) var(--space-16);
+}
+@media (min-width: 820px) { .main { padding-top: var(--space-16); } }
+
+/* Page head: h1 + lede, no eyebrow. */
+.intro { display: flex; flex-direction: column; gap: var(--space-4); }
+.h1 { font-size: clamp(36px, 3.2vw + 20px, 56px); line-height: 1.05; max-width: 18ch; }
+.lede { color: var(--muted); max-width: var(--measure-lede); font-size: clamp(17px, 0.5vw + 15px, 19px); line-height: 1.55; text-wrap: balance; }
+
+/*
+ * The address field, in the home checker's language: phone = the field is its own pill and "Look up" a full-width pill
+ * under it; from 640px both sit in one pill. The typed name is pea-text and `.podu.dev` follows it.
+ */
+.form { margin-top: var(--space-8); max-width: 760px; min-width: 0; }
+.bar { --edge: color-mix(in srgb, var(--muted) 70%, var(--paper)); display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.field {
+  display: flex; align-items: baseline; min-width: 0; min-height: 60px; cursor: text; overflow: hidden;
+  padding: 0 var(--space-5); background: var(--field); border: 1.5px solid var(--edge); border-radius: var(--radius-pill);
+  font: 500 20px/1 var(--mono); font-feature-settings: var(--mono-features);
+}
+.field:has(.input:focus) { outline: 2px solid var(--bridge); outline-offset: 2px; }
+.input {
+  flex: 0 1 auto; min-width: 1ch; max-width: 100%; border: 0; padding: 18px 0; margin: 0; background: transparent;
+  font: inherit; color: var(--pea-text); caret-color: var(--pea-text); text-overflow: ellipsis;
+}
+.input:focus, .input:focus-visible { outline: none; }
+.input::placeholder { color: var(--muted); opacity: 1; }
+.suffix { flex: none; color: var(--muted); white-space: nowrap; }
+.submit {
+  min-height: 52px; padding: 0 var(--space-8); border: 0; border-radius: var(--radius-pill);
+  background: var(--ink); color: var(--paper); font: 600 17px/1 var(--body); cursor: pointer;
+  transition: background-color var(--motion) var(--ease);
+}
+@media (hover: hover) { .submit:hover { background: color-mix(in srgb, var(--ink) 86%, var(--paper)); } }
+@media (min-width: 640px) {
+  .bar {
+    flex-direction: row; align-items: stretch; gap: 0; padding: var(--space-2);
+    background: var(--field); border: 1.5px solid var(--edge); border-radius: var(--radius-pill);
+  }
+  .bar:has(.input:focus) { outline: 2px solid var(--bridge); outline-offset: 2px; }
+  .field {
+    flex: 1 1 auto; min-height: 0; border: 0; background: none; padding: 0 var(--space-2) 0 var(--space-4);
+    font-size: clamp(22px, 1.4vw + 12px, 26px);
+  }
+  .field:has(.input:focus) { outline: none; }
+  .input { padding: 14px 0; }
+  .submit { flex: none; min-height: 56px; }
+}
+
+/*
+ * The result slot. While a name is shown it keeps a minimum height (about a short card), so moving between loading,
+ * error and an answer doesn't make the footer jump; nothing above the slot ever moves.
+ */
+.slot { margin-top: var(--space-8); min-width: 0; }
+
+/* Before a search: one help line under the field (an example name). */
+.help { margin-top: var(--space-4); color: var(--muted); max-width: 760px; }
+.example { font-family: var(--mono); font-feature-settings: var(--mono-features); font-weight: 500; font-size: var(--code-size); color: var(--pea-text); }
+/* The Turnstile widget's place: no space unless Cloudflare needs the visitor to click. No margin: the invisible widget
+   fills the box on the first lookup, and a margin would then push the result down. */
+/* line-height 0: the invisible widget's 0-size inline iframe would otherwise sit on a line box about 27 px tall. */
+.turnstile { max-width: 100%; line-height: 0; }
+.turnstile:empty { display: none; }
+.slot[data-active] { min-height: 18rem; }
+
+/* Addresses: always monospace, name pea-text, suffix muted. */
+.addr { font-family: var(--mono); font-feature-settings: var(--mono-features); font-weight: 500; overflow-wrap: anywhere; }
+.addrName { color: var(--pea-text); }
+.addrSuffix { color: var(--muted); }
+.part { white-space: pre-wrap; }
+
+/* The card */
+.card {
+  --pad: var(--space-5);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); min-width: 0;
+  overflow: hidden; animation: appear var(--motion) var(--ease);
+}
+@media (min-width: 760px) { .card { --pad: var(--space-8); } }
+@keyframes appear { from { opacity: 0; } }
+
+.head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-6);
+  padding: var(--pad); border-bottom: 1px solid var(--line);
+}
+.title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); min-width: 0; }
+.name { font: 500 clamp(22px, 1.2vw + 17px, 30px)/1.25 var(--mono); font-feature-settings: var(--mono-features); letter-spacing: -0.01em; min-width: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); min-width: 0; }
+.action { font-size: var(--text-small); padding: 0 var(--space-5); }
+@media (max-width: 759px) {
+  .actions { width: 100%; }
+  .action { flex: 1 1 auto; }
+}
+
+/* A notice under the head: setting up (quiet) or taken down (warm ground; the chip carries the danger word). */
+.note { padding: var(--space-4) var(--pad); border-bottom: 1px solid var(--line); color: var(--muted); }
+.note > p { max-width: var(--measure); }
+.note[data-tone="down"] { background: var(--warn-bg); color: var(--ink); }
+.note:last-child { border-bottom: 0; }
+.noteLink { white-space: nowrap; }
+
+/* Facts: one row of three on wide screens, stacked on phones. dt uses the label style (allowed for dt labels). */
+.facts { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid var(--line); }
+.fact { padding: var(--space-4) var(--pad); min-width: 0; }
+.fact + .fact { border-top: 1px solid var(--line); }
+@media (min-width: 760px) {
+  .facts { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; }
+  .fact { padding: var(--space-5) var(--pad); }
+  .fact + .fact { border-top: 0; border-left: 1px solid var(--line); }
+}
+.dt { font: 600 12px/16px var(--body); letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); }
+.dd { margin: var(--space-2) 0 0; min-width: 0; font-size: 16px; line-height: 24px; }
+.owner { display: inline-flex; align-items: center; min-height: 44px; margin: -10px 0; font-weight: 600; overflow-wrap: anywhere; }
+.targets { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.target { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; max-width: 100%; }
+.targetValue {
+  font: 500 15px/24px var(--mono); font-feature-settings: var(--mono-features); min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.scan, .scanNone { font-weight: 600; }
+.scanNone { color: var(--muted); font-weight: 400; }
+/* One date, not a column: proportional figures, so the gap after the dot matches the gap before it. */
+.scan time, .sep { font-weight: 400; color: var(--muted); }
+/* The body font's space is narrow beside a bold word: a little room on both sides of the dot. */
+.sep { padding: 0 0.12em; }
+.flagged { color: var(--danger); }
+
+/* A record type: a small mono tag. */
+.type {
+  flex: none; display: inline-block; padding: 0 6px; border-radius: var(--radius-sm); background: var(--code-bg);
+  font: 500 13px/22px var(--mono); font-feature-settings: var(--mono-features); color: var(--muted); letter-spacing: 0.02em;
+}
+
+/* Sections inside the card */
+.section { padding: var(--space-6) var(--pad); border-bottom: 1px solid var(--line); min-width: 0; }
+.section:last-child { border-bottom: 0; }
+.h2 { font-size: var(--text-h2); line-height: 1.2; }
+.sub { margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--line); }
+.h3 { font-size: 16px; line-height: 1.4; }
+.subNote { margin-top: var(--space-1); color: var(--muted); font-size: var(--text-small); line-height: 1.5; max-width: var(--measure); }
+
+/*
+ * Records: one row per value. Phone: name and type with Copy beside them, the value under them. From 760px every row
+ * (the records and the host verification rows) shares one set of columns through nested subgrids: name, type, value,
+ * copy. A value is one token: it may break anywhere, inside itself.
+ */
+.recordGrid { min-width: 0; }
+.records { list-style: none; margin: var(--space-3) 0 0; padding: 0; min-width: 0; }
+.record {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4); row-gap: var(--space-1);
+  align-items: center; padding: var(--space-3) 0; border-top: 1px solid var(--line); min-width: 0;
+}
+.record:first-child { border-top: 0; }
+.recMeta { grid-column: 1; grid-row: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; }
+.recName { font: 500 14px/22px var(--mono); font-feature-settings: var(--mono-features); color: var(--muted); overflow-wrap: anywhere; min-width: 0; }
+.recValue {
+  grid-column: 1 / -1; grid-row: 2; min-width: 0;
+  font: 500 15px/24px var(--mono); font-feature-settings: var(--mono-features); color: var(--ink); overflow-wrap: anywhere;
+  /* A value that wraps splits into even lines at its break points, not a stub on the last line. */
+  text-wrap: balance;
+}
+.recCopy { grid-column: 2; grid-row: 1; }
+@media (min-width: 760px) {
+  .recordGrid { display: grid; grid-template-columns: fit-content(16rem) auto minmax(0, 1fr) auto; column-gap: var(--space-5); }
+  .recordGrid > .records, .sub, .sub > .records { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+  .sub > .h3, .sub > .subNote { grid-column: 1 / -1; }
+  .record { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: var(--space-5); }
+  .recMeta { display: contents; }
+  .recName { grid-column: 1; grid-row: 1; }
+  .recMeta > .type { grid-column: 2; grid-row: 1; justify-self: start; }
+  .recValue { grid-column: 3; grid-row: 1; }
+  .recCopy { grid-column: 4; grid-row: 1; }
+}
+
+/* History: a calm table. Nothing scrolls or hides: a long login wraps; on phones each change stacks (below). */
+.tableBox { margin-top: var(--space-3); min-width: 0; }
+.table { width: 100%; border-collapse: collapse; font-size: var(--text-small); line-height: 22px; }
+.table th {
+  text-align: left; padding: 0 var(--space-6) var(--space-2) 0; border-bottom: 1px solid var(--line); white-space: nowrap;
+  font: 600 12px/16px var(--body); letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted);
+}
+.table td { padding: var(--space-3) var(--space-6) var(--space-3) 0; border-bottom: 1px solid var(--line); vertical-align: top; white-space: nowrap; }
+.table th:last-child, .table td:last-child { padding-right: 0; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.when { font-variant-numeric: tabular-nums; color: var(--muted); width: 1%; }
+.table .by { color: var(--muted); text-align: right; white-space: normal; overflow-wrap: anywhere; }
+.table th:last-child { text-align: right; }
+/* Phones: one change per block. Date and change on the first line, who made it under the change; headers sr-only. */
+@media (max-width: 559px) {
+  .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .table, .table tbody { display: block; }
+  .table tr {
+    display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: var(--space-4); row-gap: 2px;
+    padding: var(--space-3) 0; border-top: 1px solid var(--line);
+  }
+  .table tbody tr:first-child { border-top: 0; padding-top: var(--space-1); }
+  .table td { display: block; padding: 0; border: 0; min-width: 0; }
+  .table .when { width: auto; }
+  .table .change { white-space: normal; }
+  .table .by { grid-column: 2; text-align: left; }
+}
+
+/* Free name: a dashed empty state with the claim button. */
+.empty {
+  max-width: 760px; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); min-width: 0;
+  padding: var(--space-6); border: 1.5px dashed color-mix(in srgb, var(--muted) 45%, var(--paper)); border-radius: var(--radius-lg);
+  animation: appear var(--motion) var(--ease);
+}
+.emptyText { flex: 1 1 320px; min-width: 0; font-size: 17px; line-height: 1.55; }
+/* "Claim {address}": one line; "Claim" never breaks, the name gives way with an ellipsis, the suffix stays. */
+.empty .claim { flex: 0 1 auto; max-width: 100%; min-width: 0; gap: 0; white-space: nowrap; }
+.claim > .part { flex: none; white-space: pre; }
+.cut { display: inline-flex; min-width: 0; font-family: var(--mono); font-feature-settings: var(--mono-features); font-weight: 500; font-size: 0.94em; }
+.cutName { min-width: 1ch; overflow: hidden; text-overflow: ellipsis; }
+.cutSuffix { flex: none; }
+@media (max-width: 639px) { .empty .claim { flex: 1 1 100%; } }
+
+/* Quiet states: loading, an answer without a pod, an error. A muted mark, never an alarm box. */
+.quiet { max-width: 760px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-3); padding: var(--space-5) var(--space-6); }
+.quietText { min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); font-size: 16px; line-height: 24px; }
+.quietName { font: 500 19px/1.3 var(--mono); font-feature-settings: var(--mono-features); }
+.mark { width: 10px; height: 10px; margin-top: 7px; border-radius: var(--radius-pill); background: var(--muted); }
+.spinner {
+  width: 16px; height: 16px; margin-top: 4px; border-radius: var(--radius-pill);
+  border: 2px solid var(--line); border-top-color: var(--bridge); animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.quietLine { min-width: 0; font-size: 16px; line-height: 24px; }
+/* An error: as the name check's answers (bold line, muted line under it) with Try again; full width on phones, beside
+   the words from 640px. */
+.errorTitle { font-weight: 600; }
+.errorSub { color: var(--muted); font-size: var(--text-small); line-height: 22px; text-wrap: pretty; }
+.retry { grid-column: 1 / -1; width: 100%; white-space: nowrap; }
+@media (min-width: 640px) {
+  .quiet:has(.retry) { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .retry { grid-column: 3; width: auto; align-self: center; }
+}
+
+/* Without JavaScript: a quiet note under the form saying the lookup needs it. */
+.noScript { margin-top: var(--space-6); color: var(--muted); max-width: var(--measure); }

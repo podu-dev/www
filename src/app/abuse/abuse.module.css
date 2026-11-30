@@ -1,0 +1,12 @@
+/* The report box on /abuse (moved from /rules#report): a quiet raised panel, before the policy sections. */
+
+.muted { color: var(--muted); }
+.report {
+  display: flex; flex-direction: column; gap: var(--space-4); min-width: 0;
+  padding: var(--space-6); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+}
+@media (min-width: 640px) { .report { padding: var(--space-8); } }
+.reportHead { display: flex; flex-direction: column; gap: var(--space-2); }
+.action { margin-top: var(--space-1); }
+/* Its hairline runs the width of the panel; the text in it keeps to the measure (doc-layout.module.css). */
+.report .alt { padding-top: var(--space-4); border-top: 1px solid var(--line); font-size: var(--text-small); line-height: 1.6; color: var(--muted); }

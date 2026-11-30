@@ -1,0 +1,60 @@
+{
+  "checking": "Checking {name}.podu.dev…",
+  "debounceMs": 400,
+  "formLabel": "Check a name",
+  "free": {
+    "action": "Claim it",
+    "after": " is free.",
+    "claim": "Claim {name}.podu.dev",
+    "href": "https://dash.podu.dev/claim?name=",
+    "record": {
+      "label": "The record we’ll create",
+      "type": "CNAME",
+      "value": "the address your host gives you"
+    },
+    "sub": "Sign in with GitHub or GitLab and it’s yours at once. Point it within 14 days or it’s released."
+  },
+  "hint": "Lowercase letters, numbers and hyphens. Up to 5 pods per person (2 during early access).",
+  "invalid": {
+    "hyphen": {
+      "text": "Move the hyphen inside the name, like my-app.",
+      "title": "Names can’t start or end with a hyphen."
+    },
+    "short": {
+      "text": "Pod names need at least two characters. Most two-character names are available on request.",
+      "title": "One character is too short."
+    }
+  },
+  "label": "Check if a name is free",
+  "maxLength": 63,
+  "networkError": "We couldn’t check that right now. Try again.",
+  "placeholder": "yourname",
+  "request": {
+    "action": "Ask for it",
+    "href": "https://dash.podu.dev/claim?name=",
+    "text": "Tell us what it’s for. A person reads every request, and we email you the decision.",
+    "title": "This name is available on request."
+  },
+  "reserved": {
+    "title": "This name can’t be claimed.",
+    "why": {
+      "href": "/faq#refused",
+      "text": "Why names are refused"
+    }
+  },
+  "submit": "Check",
+  "suffix": ".podu.dev",
+  "taken": {
+    "action": "See this pod",
+    "after": " already belongs to someone.",
+    "hint": "Try a variation, like {name}-dev or {name}app.",
+    "href": "/lookup?name=",
+    "lookup": "See who owns it",
+    "strong": "Taken."
+  },
+  "unreachable": {
+    "retry": "Try again",
+    "text": "Nothing is wrong with the name. Try again in a moment.",
+    "title": "The name check didn’t answer."
+  }
+}

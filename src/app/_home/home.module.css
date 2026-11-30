@@ -1,0 +1,258 @@
+/*
+ * Home page sections.
+ * Podu tokens only: no shadows, no gradients. Sections are space-16 apart; copy keeps to the measure.
+ */
+
+/* Shared section frame */
+.band { border-top: 1px solid var(--line); }
+.raised { background: var(--surface); }
+.inner {
+  max-width: var(--container); margin: 0 auto; padding: var(--space-16) var(--gutter);
+  display: flex; flex-direction: column; gap: var(--space-8); min-width: 0;
+}
+/* Narrow content, still aligned to the container's left edge like every other section. */
+.narrow { gap: var(--space-6); }
+.narrow > * { width: 100%; max-width: 760px; }
+.narrow > .more { width: auto; }
+/*
+ * Home section headings get a modest display size: at the shared --text-h2 (26px) they read flat under the 76px hero,
+ * so the home page steps down 76 -> 28-36 instead. Inner pages keep --text-h2.
+ */
+.h2 {
+  font-size: clamp(28px, 2.6vw + 12px, 36px); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em;
+  text-wrap: balance; max-width: 26ch;
+}
+.h3 { font-size: var(--text-h3); line-height: 1.35; }
+.body { color: var(--muted); max-width: var(--measure); }
+.body code, .dd code, .answer code { font-size: var(--code-size); }
+.more {
+  align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px;
+  font-weight: 600; border-radius: var(--radius-sm);
+}
+.headRow { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-2) var(--space-6); }
+.headRow .more { align-self: auto; }
+
+/* Hero */
+.hero {
+  max-width: var(--container); margin: 0 auto; min-width: 0;
+  padding: var(--space-12) var(--gutter) var(--space-16);
+}
+.heroTitle { font-size: clamp(44px, 7.2vw, 76px); line-height: 1.03; letter-spacing: -0.035em; max-width: 12ch; }
+.lede {
+  margin-top: var(--space-4); max-width: var(--measure-lede);
+  font-size: clamp(17px, 1.7vw, 20px); line-height: 1.55; color: var(--muted);
+}
+.checker { margin-top: var(--space-8); }
+/* Early access (until launch day): a quiet pill and one line under the lede. */
+.earlyAccess {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-4); max-width: var(--measure-lede); font-size: 15px; line-height: 1.5; color: var(--muted);
+}
+.earlyBadge {
+  border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 2px var(--space-3);
+  font-size: 13px; font-weight: 600; color: var(--ink); background: var(--surface);
+}
+
+/*
+ * The hero's example pod (hero-pod.tsx): only from 1100px, in a column beside the checker (WwwReview fix 2). A light
+ * card in the language of the dashboard's sign-in panel: label and Live chip, the address, then two facts.
+ */
+/*
+ * The hero's children stay in one column; the card sits in the second, from the lede's row down, at the top of it, so
+ * a checker answer growing the rows below never moves it.
+ */
+.heroCard { display: none; }
+@media (min-width: 1100px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: var(--space-16); align-items: start; }
+  .hero > :not(.heroCard) { grid-column: 1; min-width: 0; }
+  .heroCard {
+    grid-column: 2; grid-row: 2 / span 3; margin: var(--space-6) 0 0;
+    display: flex; flex-direction: column; gap: var(--space-5); min-width: 0;
+    padding: var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface);
+  }
+}
+.heroCardTop { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.heroCardLabel { font-size: var(--text-small); color: var(--muted); }
+.heroFacts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.heroFact {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 48px;
+  padding: var(--space-2) 0; border-bottom: 1px solid var(--line); min-width: 0;
+}
+.heroFact:last-child { border-bottom: 0; padding-bottom: 0; }
+.heroFactTerm { flex: none; font-size: var(--text-small); color: var(--muted); }
+.heroFactValue {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font: 500 14px/22px var(--mono); font-feature-settings: var(--mono-features);
+}
+.heroTypes { display: flex; gap: var(--space-2); font: 500 12px/20px var(--mono); font-feature-settings: var(--mono-features); color: var(--muted); }
+
+/* Host chips row under the hero */
+/* Phone: the label above the pills. Wide: the label leads the row. */
+.chips { margin-top: var(--space-6); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2) var(--space-3); }
+.chipsLabel { color: var(--muted); font-size: var(--text-small); }
+.chipList { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); min-width: 0; }
+.chip {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4);
+  border: 1px solid var(--line); border-radius: var(--radius-pill); background: transparent;
+  color: var(--ink); font-size: var(--text-small); text-decoration: none; white-space: nowrap;
+  transition: border-color var(--motion) var(--ease);
+}
+@media (hover: hover) { .chip:hover { border-color: var(--muted); } }
+.chipAll { color: var(--bridge); }
+/* The last host and "All guides" wrap together, so "All guides" is never alone on a line. */
+.chipPair { display: flex; gap: var(--space-2); }
+
+@media (min-width: 820px) {
+  .hero { padding: 88px var(--gutter) 96px; }
+  .lede { margin-top: var(--space-6); }
+  .checker { margin-top: var(--space-12); }
+  /* The label stays on its own line above the pills, so a wrapped row starts at the left edge. */
+  .chips { margin-top: var(--space-8); gap: var(--space-3); }
+}
+
+/* How it works: a real 1-2-3 sequence beside the example pod. */
+.howGrid { display: grid; gap: var(--space-12); align-items: start; min-width: 0; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.step { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-5); padding-bottom: var(--space-8); }
+.step:last-child { padding-bottom: 0; }
+/* The hairline joining one number to the next. */
+.step:not(:last-child)::before {
+  content: ""; position: absolute; left: 19.5px; top: 48px; bottom: var(--space-2); width: 1px; background: var(--line);
+}
+.stepNumber {
+  display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+  border: 1.5px solid var(--line); border-radius: var(--radius-pill); background: var(--paper);
+  font: 500 17px/1 var(--display); color: var(--ink);
+}
+.stepText { display: flex; flex-direction: column; gap: var(--space-2); padding-top: 7px; min-width: 0; }
+
+@media (min-width: 980px) {
+  .howGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: var(--space-16); }
+}
+
+/*
+ * Night panels never change with the theme, so text on them uses the dark-theme token values from
+ * brand tokens (fixed, not theme-switched).
+ */
+.figure, .closing {
+  --ink: #E7EEE9; --muted: #9AAAA1; --line: #26342D; --pea: #4FD483; --on-pea: #0C1511; --pea-text: #5FDC8F;
+  --bridge: #A893FF;
+  background: var(--night); color: var(--ink);
+}
+
+/* Example pod figure: the content width under the steps (phones, tablets), the grid's column beside them from 980px. */
+.figure {
+  margin: 0; min-width: 0; border-radius: var(--radius-lg); padding: var(--space-6);
+  display: flex; flex-direction: column; gap: var(--space-6);
+  border: 1px solid var(--line);
+}
+.figTop { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.liveChip {
+  display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); line-height: 20px; color: var(--pea-text);
+  border: 1px solid var(--line); border-radius: var(--radius-pill); padding: var(--space-1) var(--space-3);
+}
+.liveDot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--pea); }
+.flow { display: flex; align-items: center; gap: var(--space-3); }
+.flowPod, .flowHost {
+  flex: 1 1 0; min-width: 0; border-radius: var(--radius-pill); padding: 10px var(--space-3); text-align: center;
+  font: 500 14px/22px var(--mono); font-feature-settings: var(--mono-features); white-space: nowrap;
+}
+.flowPod { border: 1.5px solid var(--line); }
+/* The host pill is a light-paper chip on night: light-theme paper and ink values. */
+.flowHost { background: #F6F8F4; color: #0F1B16; }
+.flowArrow {
+  flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  color: var(--bridge); font: 500 12px/16px var(--mono); font-feature-settings: var(--mono-features);
+}
+.records { border-top: 1px solid var(--line); padding-top: var(--space-5); min-width: 0; }
+.recordsLabel { font-size: var(--text-xs); line-height: 20px; color: var(--muted); margin-bottom: var(--space-2); }
+.recordList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); font: 500 14px/22px var(--mono); font-feature-settings: var(--mono-features); }
+.recordRow { display: flex; flex-wrap: wrap; gap: 2px var(--space-3); min-width: 0; }
+.recName { color: var(--pea-text); }
+.recType { color: var(--muted); }
+.recValue { overflow-wrap: anywhere; min-width: 0; }
+.caption { font-size: var(--text-small); line-height: 22px; color: var(--muted); }
+
+/*
+ * One name, any host: a directory of rows, not a card grid; text flush with its hairlines like the other lists. One
+ * column up to 999px, two from 1000px (where the longest row still fits a column). Every row has the same height with
+ * its content centred: phones stack the host over its record (tag, then value); from 480px the host sits left and the
+ * value with its tag right. Values stay on one line (an ellipsis only if a row is ever too narrow). Every tag has the
+ * width of CNAME with its word centred, so the tag column is one width and the values line up whatever the type.
+ */
+.hosts {
+  list-style: none; margin: 0; padding: 0; display: grid; column-gap: var(--space-12);
+  border-top: 1px solid var(--line);
+}
+.hosts > li { border-bottom: 1px solid var(--line); min-width: 0; }
+.host {
+  display: flex; flex-direction: column; justify-content: center; gap: var(--space-1); min-height: 72px;
+  padding: var(--space-4) 0; color: var(--ink); text-decoration: none; border-radius: var(--radius-sm); min-width: 0;
+}
+.hostName { font-weight: 600; font-size: var(--text-body); white-space: nowrap; }
+.host:hover .hostName { text-decoration: underline; text-underline-offset: 4px; }
+.hostPoint { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.hostRecord {
+  flex: none; display: flex; width: calc(5ch + var(--space-4) + 2px);
+  font: 500 12px/20px var(--mono); font-feature-settings: var(--mono-features); color: var(--muted);
+}
+.hostTag { flex: 1; text-align: center; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0 var(--space-2); }
+.hostExample {
+  min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font: 500 14px/22px var(--mono); font-feature-settings: var(--mono-features); color: var(--muted);
+}
+
+@media (min-width: 480px) {
+  .host { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .hostPoint { flex-direction: row-reverse; }
+}
+@media (min-width: 1000px) {
+  /* The first row of the second column starts on the same top hairline. */
+  .hosts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* The deal */
+.deal { display: grid; gap: var(--space-8); }
+.dealText { display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; min-width: 0; }
+.dealText .body { max-width: 52ch; }
+.dealList { margin: 0; display: grid; gap: 0 var(--space-8); grid-template-columns: minmax(0, 1fr); align-content: start; }
+/* Four points: one column on phones, then always two by two (never three and one left alone). */
+@media (min-width: 520px) { .dealList { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.dealItem { border-top: 1px solid var(--line); padding: var(--space-4) 0 var(--space-6); }
+.dt { font-weight: 600; font-size: var(--text-body); }
+.dd { margin: var(--space-1) 0 0; color: var(--muted); max-width: 40ch; }
+
+@media (min-width: 980px) {
+  .deal { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-16); }
+}
+
+/* Questions: native disclosures with a plus that turns into a cross. */
+.faq { border-top: 1px solid var(--line); }
+.qa { border-bottom: 1px solid var(--line); }
+.summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  min-height: 60px; padding: var(--space-3) 0; cursor: pointer; list-style: none;
+  font-weight: 600; font-size: var(--text-body); line-height: 1.45; border-radius: var(--radius-sm);
+}
+.summary::-webkit-details-marker { display: none; }
+.summary:hover > span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.qaIcon { flex: none; color: var(--muted); transition: transform var(--motion) var(--ease); }
+.qa[open] .qaIcon { transform: rotate(45deg); }
+.answer { margin: 0 0 var(--space-5); padding-right: var(--space-10); color: var(--muted); max-width: var(--measure); }
+
+/* Closing band (night). In dark mode night is almost the page colour, so the band takes the raised surface there. */
+.closing { border-top: 1px solid var(--line); }
+@media (prefers-color-scheme: dark) { .closing { background: var(--surface); } }
+.closingInner {
+  max-width: var(--container); margin: 0 auto; padding: var(--space-16) var(--gutter);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6);
+}
+.closingText { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+/* The closing band is a display line (like the hero), not a section heading, so it keeps a display size. */
+.closingTitle { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.025em; }
+.closingSub { color: var(--muted); }
+.closingCta { min-height: 52px; padding: 0 var(--space-8); font-size: 17px; }
+
+@media (max-width: 519px) {
+  .closingCta { width: 100%; }
+}

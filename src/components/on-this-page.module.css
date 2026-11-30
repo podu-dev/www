@@ -1,0 +1,48 @@
+/*
+ * "On this page" (src/components/on-this-page.tsx). The current section's link gets aria-current="location": a pea
+ * bar over the hairline and pea-text words. Its bar is always there (transparent) and its weight never changes, so
+ * marking a link moves nothing.
+ */
+.list { list-style: none; margin: 0; padding: 0; }
+.link {
+  display: flex; align-items: center; min-height: 44px; padding: var(--space-2) 0; color: var(--muted);
+  font-size: var(--text-small); line-height: 1.4; text-decoration: none; border-radius: var(--radius-sm);
+  transition: color var(--motion) var(--ease), border-color var(--motion) var(--ease);
+}
+.link:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; }
+.link[aria-current] { color: var(--pea-text); }
+
+/* Sidebar: a hairline on the left; each link's bar sits on it. */
+.sidebar { border-left: 1px solid var(--line); }
+.title { margin: 0 0 var(--space-2); padding-left: var(--space-5); font-weight: 600; font-size: var(--text-small); line-height: 1.4; color: var(--ink); }
+.sidebar .link { margin-left: -1px; padding-left: calc(var(--space-5) - 1px); border-left: 2px solid transparent; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.sidebar .link[aria-current] { border-left-color: var(--pea); }
+
+/* Disclosure: a closed panel at the top of the page on phones and tablets. */
+.disclosure { border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+.summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  min-height: 52px; padding: 0 var(--space-4); cursor: pointer; list-style: none;
+  font-weight: 600; font-size: var(--text-small); border-radius: var(--radius-md);
+}
+.summary::-webkit-details-marker { display: none; }
+.icon { flex: none; color: var(--muted); transition: transform var(--motion) var(--ease); }
+.details[open] .icon { transform: rotate(45deg); }
+.disclosure .list { padding: 0 var(--space-4) var(--space-2); border-top: 1px solid var(--line); }
+.disclosure li + li { border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.disclosure .link { font-size: 16px; color: var(--ink); }
+.disclosure .link[aria-current] { color: var(--pea-text); }
+
+/*
+ * A sticky side column for the sidebar list (pages compose it). It never runs past the bottom of the screen: when the
+ * list is taller than the space left, the column scrolls on its own (TocHighlight keeps the current link in view and
+ * a focused link is scrolled into it), and its scrolling never hands over to the page. The 6px of padding keeps the
+ * focus rings inside the scroll box.
+ */
+.stickyColumn {
+  position: sticky; top: calc(var(--header-h) + var(--space-8));
+  max-height: calc(100vh - var(--header-h) - var(--space-8) - var(--space-4));
+  max-height: calc(100dvh - var(--header-h) - var(--space-8) - var(--space-4));
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  margin: 0 -6px; padding: var(--space-2) 6px 6px;
+}

@@ -1,0 +1,14 @@
+/* Shared buttons: pills, at least 44px tall. Primary = pea fill with on-pea text; secondary = hairline. */
+.primary, .secondary, .danger, .link {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 44px; padding: 0 var(--space-6); border-radius: var(--radius-pill); border: 1px solid transparent;
+  font: 600 16px/1.2 var(--body); text-decoration: none; cursor: pointer; text-align: center;
+  transition: background-color var(--motion) var(--ease), border-color var(--motion) var(--ease), color var(--motion) var(--ease);
+}
+.primary { background: var(--pea); color: var(--on-pea); }
+.primary:hover { background: color-mix(in srgb, var(--pea) 88%, var(--ink)); }
+.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+.secondary:hover { border-color: var(--muted); }
+.danger { background: transparent; color: var(--danger); border-color: var(--danger); }
+.link { background: none; color: var(--bridge); padding: 0 var(--space-2); text-decoration: underline; text-underline-offset: 4px; }
+.primary:disabled, .secondary:disabled, .danger:disabled, .link:disabled { opacity: 0.55; cursor: not-allowed; }

@@ -1,0 +1,49 @@
+/*
+ * Long reading pages (src/components/doc-layout.tsx): /rules and the policies. Podu tokens only; no shadows or
+ * gradients. Running text (paragraphs, list items, the lede or summary) keeps to the body measure (about 65
+ * characters) and a short lede to the lede measure at every width; structured blocks (the /rules grids and table,
+ * panels) take the whole text column. Hairlines and space separate.
+ */
+
+.layout {
+  max-width: var(--container); margin: 0 auto; min-width: 0;
+  padding: var(--space-8) var(--gutter) var(--space-16);
+  display: grid; grid-template-columns: minmax(0, 1fr);
+}
+.head, .body { min-width: 0; max-width: 760px; }
+.head { display: flex; flex-direction: column; gap: var(--space-4); }
+
+.title { font-size: clamp(36px, 5.2vw, 54px); line-height: 1.06; max-width: 20ch; }
+.meta { max-width: var(--measure); color: var(--muted); font-size: var(--text-small); line-height: 1.5; }
+.lede { max-width: var(--measure-lede); color: var(--muted); font-size: clamp(var(--text-body), 1.6vw, var(--text-lead)); line-height: 1.55; }
+/* A policy's summary reads as text: ink, and a long one at 18px within the body measure instead of lede size. */
+.summary { color: var(--ink); }
+.summaryLong { max-width: var(--measure); color: var(--ink); font-size: 17px; line-height: 1.6; }
+@media (min-width: 820px) { .summaryLong { font-size: 18px; } }
+
+.tocPhone { margin-top: var(--space-4); }
+.side { display: none; }
+
+/* The sections: h2, then paragraphs and list items in a readable measure (a page's own blocks may be wider). */
+.body { display: flex; flex-direction: column; gap: var(--space-12); margin-top: var(--space-12); }
+/* Low specificity: a page's own class always wins over these defaults (headings tie with globals.css and come later). */
+:where(.body) :where(section) { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+:where(.body) h2 { font-size: var(--text-h2); line-height: 1.25; max-width: 32ch; }
+:where(.body) h3 { font-size: var(--text-h3); line-height: 1.35; }
+:where(.body) :where(p, li) { max-width: var(--measure); }
+:where(.body) :where(ul, ol) { margin: 0; padding-left: 1.25em; display: flex; flex-direction: column; gap: var(--space-2); }
+:where(.body) :where(li) { padding-left: var(--space-1); }
+:where(.body) :where(li)::marker { color: var(--muted); }
+
+/*
+ * Desktop: a sticky "On this page" column beside the text, its right edge on the header's (the claim button). The text
+ * column fills the rest: running text keeps to the measure inside it; grids, tables and panels use all of it.
+ */
+@media (min-width: 1024px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 232px; column-gap: var(--space-16); padding-top: var(--space-10); }
+  .head, .body { max-width: none; }
+  .head { grid-column: 1; grid-row: 1; }
+  .body { grid-column: 1; grid-row: 2; margin-top: var(--space-16); gap: var(--space-16); }
+  .tocPhone { display: none; }
+  .side { display: block; grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
+}

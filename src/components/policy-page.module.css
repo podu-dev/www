@@ -1,0 +1,5 @@
+/* Policy pages (/terms, /privacy, /acceptable-use, /abuse, /security): the layout is doc-layout.module.css. */
+
+/* The licence note closes the page: a hairline, then a small muted line. */
+.licence { padding-top: var(--space-6); border-top: 1px solid var(--line); color: var(--muted); }
+.licence p { font-size: var(--text-small); line-height: 1.6; }

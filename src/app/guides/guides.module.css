@@ -1,0 +1,216 @@
+/*
+ * Guides: the index (cards by group) and every guide page.
+ * Podu tokens only; no shadows or gradients. Body copy keeps to --measure, ledes to --measure-lede.
+ */
+
+/* Shared type */
+.title { font-size: clamp(36px, 5.2vw, 54px); line-height: 1.06; }
+.lede { max-width: var(--measure-lede); color: var(--muted); font-size: clamp(var(--text-body), 1.6vw, var(--text-lead)); line-height: 1.55; }
+.h2 { font-size: var(--text-h2); line-height: 1.2; }
+.h3 { font-size: var(--text-body); line-height: 1.4; }
+.text { max-width: var(--measure); }
+/*
+ * Inline code in guide text: a quiet chip, tight to its text (0.2em sides) so punctuation after it stays attached. The
+ * ground is the hairline colour, see-through, so the chip shows on paper and on surface in both themes. Long tokens
+ * break before "/" or ".", after "=" or ",", then after a hyphen (CodeToken), never inside a label; words never
+ * break. An inline pod address (PodAddress) takes the same size (--code-size).
+ */
+.layout, .index { --code-size: 0.88em; }
+.layout code, .index code {
+  font-size: var(--code-size); font-weight: 500; padding: 1px 0.2em; border-radius: var(--radius-sm); hyphens: none;
+  background: color-mix(in srgb, var(--line) 72%, transparent);
+}
+/* A long token that fits a full line from 640px (guide-rich.tsx) keeps together there: it moves to the next line whole. */
+/* Its <wbr> hints are dropped there too: Chromium breaks at a <wbr> even inside nowrap text. */
+@media (min-width: 640px) { .fit { white-space: nowrap; } .fit wbr { display: none; } }
+/* A short word of inline code keeps together (guide-rich.tsx): lines break at spaces, not at a hyphen inside it. */
+.word { white-space: nowrap; }
+
+/* A record type: a small muted mono tag, as on the lookup page. */
+.tags, .cardTags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
+.tag {
+  display: inline-block; padding: 0 var(--space-2); border-radius: var(--radius-sm); background: var(--code-bg);
+  font: 500 13px/24px var(--mono); font-feature-settings: var(--mono-features); color: var(--muted); letter-spacing: 0.02em;
+}
+
+/* ---------- Index ---------- */
+.index {
+  max-width: var(--container); margin: 0 auto; min-width: 0;
+  padding: var(--space-10) var(--gutter) var(--space-16);
+  display: flex; flex-direction: column; gap: var(--space-16);
+}
+.indexHead { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.callout {
+  display: flex; align-items: flex-start; gap: var(--space-3); max-width: var(--measure); margin-top: var(--space-2);
+  padding: var(--space-4) var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface);
+  font-size: var(--text-small); line-height: 1.55;
+}
+/* Phones and tablets: as wide as the card grid under it, so the two edges line up. */
+@media (max-width: 1023px) { .callout { max-width: none; } }
+.callout > span { min-width: 0; }
+.calloutIcon { flex: none; margin-top: 1px; color: var(--muted); }
+
+.group { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+.groupHead { display: flex; flex-direction: column; gap: var(--space-1); }
+.groupIntro { color: var(--muted); max-width: var(--measure); }
+.cards {
+  list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+/* The card is the link's target: the link stretches over it; the card shows the focus ring. */
+.card {
+  position: relative; display: flex; flex-direction: column; gap: var(--space-2); min-width: 0;
+  padding: var(--space-5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  transition: border-color var(--motion) var(--ease);
+}
+@media (hover: hover) { .card:hover { border-color: var(--muted); } }
+.card:has(.cardLink:focus-visible) { outline: 2px solid var(--bridge); outline-offset: 2px; }
+.cardName { font-size: 18px; line-height: 1.35; }
+.cardLink { color: var(--ink); text-decoration: none; }
+.cardLink::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.cardLink:focus-visible { outline: none; }
+@media (hover: hover) { .card:hover .cardLink { text-decoration: underline; text-decoration-thickness: 1px; } }
+.cardSummary { color: var(--muted); font-size: var(--text-small); line-height: 1.55; }
+.cardTags { margin-top: auto; padding-top: var(--space-2); }
+
+/* "Not working yet?" on the index (its rows are the guide pages' trouble rows, below). */
+.checks { display: flex; flex-direction: column; gap: var(--space-4); max-width: calc(var(--measure) + var(--space-8)); min-width: 0; }
+.stuck { color: var(--muted); }
+
+/* ---------- A guide page ---------- */
+.layout {
+  max-width: var(--container); margin: 0 auto; min-width: 0;
+  padding: var(--space-8) var(--gutter) var(--space-16);
+  display: grid; grid-template-columns: minmax(0, 1fr);
+}
+.head, .body { min-width: 0; max-width: 720px; }
+.head { display: flex; flex-direction: column; gap: var(--space-4); }
+.head .title { margin-top: var(--space-1); }
+.head .tags { margin-top: var(--space-1); }
+
+.crumbs { list-style: none; margin: 0 0 calc(-1 * var(--space-2)); padding: 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-2); font-size: var(--text-small); color: var(--muted); }
+.crumbs > li { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.crumbLink { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
+.crumbLink:hover { color: var(--ink); }
+.crumbSep { color: var(--line); }
+.crumbHere { color: var(--ink); }
+
+.tocPhone { margin-top: var(--space-4); }
+.side { display: none; }
+
+.body { display: flex; flex-direction: column; gap: var(--space-12); margin-top: var(--space-12); }
+.section { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; scroll-margin-top: var(--space-4); }
+.section > p { max-width: var(--measure); }
+
+/* Steps: a real numbered sequence; a hairline joins the numbers. */
+.steps { list-style: none; margin: var(--space-2) 0 0; padding: 0; }
+.step { position: relative; padding: 0 0 var(--space-8) 48px; min-width: 0; }
+@media (min-width: 640px) { .step { padding-left: 52px; } }
+.step:last-child { padding-bottom: 0; }
+.step::before { content: ""; position: absolute; left: 15px; top: 40px; bottom: 8px; width: 2px; border-radius: 1px; background: var(--line); }
+.step:last-child::before { display: none; }
+.num {
+  position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: var(--radius-pill);
+  display: grid; place-items: center; background: var(--ink); color: var(--paper);
+  font: 600 15px/1 var(--body); font-variant-numeric: tabular-nums;
+}
+/* A step keeps to the measure; from 1024px only its text does, and its record panel takes the whole step width. */
+.stepBody { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; padding-top: 3px; max-width: var(--measure); }
+.stepBody > p { max-width: var(--measure); }
+.stepBody > .h3 { margin-top: 1px; }
+.stepBody > .h3 + p { margin-top: calc(-1 * var(--space-1)); }
+
+/*
+ * The record block: a night panel in both themes, so its words use the fixed dark-theme colours (brand tokens)
+ * and the copy buttons follow them through the tokens they read. Positioned, so it paints over the step line on phones,
+ * where it reaches under the numbers.
+ */
+.records {
+  position: relative;
+  --ink: var(--night-ink); --muted: #9AAAA1; --line: #33443B; --pea-text: #5FDC8F; --bridge: #A893FF;
+  margin-top: var(--space-1); min-width: 0; color: var(--ink);
+  background: var(--night); border: 1px solid #26342D; border-radius: var(--radius-md);
+}
+.recList { list-style: none; margin: 0; padding: 0; }
+.rec {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4); row-gap: var(--space-1);
+  align-items: center; padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5); min-width: 0;
+}
+.rec + .rec { border-top: 1px solid #26342D; }
+.recMeta { grid-column: 1 / -1; grid-row: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); min-width: 0; }
+.recName { font: 500 14px/22px var(--mono); font-feature-settings: var(--mono-features); color: var(--muted); overflow-wrap: anywhere; min-width: 0; }
+.recPod { color: var(--pea-text); }
+/* The type in night-ink 600: bridge is kept for links and focus only. */
+.recType { font: 600 13px/22px var(--mono); font-feature-settings: var(--mono-features); color: var(--ink); letter-spacing: 0.02em; }
+.recNote { font-size: 13px; line-height: 22px; color: var(--muted); padding: 0 var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-pill); }
+.records .recValue {
+  grid-column: 1 / -1; grid-row: 2; min-width: 0; padding: 0; background: none; border-radius: 0;
+  font: 500 15px/24px var(--mono); font-feature-settings: var(--mono-features); color: var(--ink); overflow-wrap: anywhere;
+  /* A value that wraps splits into even lines at its break points ("d1d4fc829fe7bc7c" / ".vercel-dns-017.com"), not a stub. */
+  text-wrap: balance;
+}
+/* Phones: name and type on top, the value under them with an icon-only Copy beside it. */
+.recCopy { grid-column: 2; grid-row: 2; align-self: start; }
+@media (max-width: 639px) {
+  .stepBody > .records { margin-left: -48px; }
+  .rec { padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); column-gap: var(--space-3); }
+  .records .recValue { grid-column: 1; font-size: 14px; line-height: 22px; align-self: center; }
+}
+/* Wider: Copy (with its label) beside the name and value. */
+@media (min-width: 640px) {
+  .recMeta, .records .recValue { grid-column: 1; }
+  .recCopy { grid-row: 1 / span 2; align-self: center; }
+}
+
+/*
+ * "It doesn't work?" / "Not working yet?": always-visible hairline rows in the content's own words, in the measure.
+ * From 1024px the hairlines run the width of the column and each row's text keeps to the measure.
+ */
+.fixes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); max-width: var(--measure); }
+.fix { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.fixText { display: block; max-width: var(--measure); }
+.fixLead { font-weight: 600; }
+.section > .stuck, .checks > .stuck { margin-top: var(--space-2); }
+
+/* /guides/https: the hosts that issue certificates (hairline rows; from 1024px across the column, the text in the
+   measure), and Podu's promise about keys. */
+.hosts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); max-width: var(--measure); }
+.host { padding: var(--space-3) 0 var(--space-4); border-bottom: 1px solid var(--line); }
+.hostName { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.hostText { color: var(--muted); max-width: var(--measure); }
+.keys { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); max-width: var(--measure); }
+.key { display: flex; gap: var(--space-3); align-items: flex-start; }
+.keyIcon { flex: none; margin-top: 3px; color: var(--muted); }
+
+/* The claim button at the end (phones and tablets; the side column has it from 1024px). */
+.endClaim { margin: 0; }
+
+/* Previous / next guide */
+.pager { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.pageLink {
+  display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface);
+  color: var(--ink); text-decoration: none; transition: border-color var(--motion) var(--ease);
+}
+@media (hover: hover) { .pageLink:hover { border-color: var(--muted); } .pageLink:hover .pageName { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } }
+.pageDir { font-size: 14px; color: var(--muted); }
+.pageName { font-weight: 600; }
+@media (min-width: 560px) {
+  .pager { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+  .pageNext { grid-column: 2; text-align: right; align-items: flex-end; }
+}
+
+/*
+ * Desktop: a sticky "On this page" column beside the guide, its right edge on the header's (the claim button). The
+ * guide column fills the rest: text keeps to the measure inside it; record panels, rows and the pager use all of it.
+ */
+@media (min-width: 1024px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 232px; column-gap: var(--space-16); padding-top: var(--space-10); }
+  .head, .body, .stepBody, .hosts, .layout .fixes { max-width: none; }
+  .head { grid-column: 1; grid-row: 1; }
+  .body { grid-column: 1; grid-row: 2; margin-top: var(--space-16); gap: var(--space-16); }
+  .tocPhone, .endClaim { display: none; }
+  .side { display: block; grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
+  .sideIn { display: flex; flex-direction: column; gap: var(--space-8); }
+  .sideClaim { align-self: flex-start; }
+}

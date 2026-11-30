@@ -1,0 +1,121 @@
+/*
+ * The site's design foundation: brand tokens, the site's own tokens, the 4px spacing scale,
+ * the radius scale, type and focus rules. Light and dark follow the system setting.
+ */
+:root {
+  /* Brand colours. */
+  --paper: #F6F8F4; --surface: #FFFFFF; --line: #DCE3DC; --ink: #0F1B16; --muted: #55635B;
+  --pea: #34C46A; --on-pea: #0F1B16; --pea-text: #167A3E; --bridge: #6B4FD8;
+  --danger: #B93A0B;
+  /* `night` never changes with the theme (brand rule); `night-ink` is text on it. */
+  --night: #0F1B16; --night-ink: #E7EEE9;
+  /* Site tokens: fields, result grounds and code. */
+  --field: #FFFFFF; --free-bg: #EEF9F2; --warn-bg: #FFF4EE; --code-bg: #EDF1EC;
+  /* Warning amber: text and icons, and the hairline of a warning band. */
+  --amber: #8A5A00; --dot-warn: #B98A12;
+
+  --display: var(--font-display), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --body: var(--font-body), "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --mono: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* JetBrains Mono turns `--` and `---` into ligatures ("my--app" would read "my -app"): every mono rule sets
+     font-feature-settings: var(--mono-features). Not font-variant-ligatures alone: the `font` shorthand resets that. */
+  --mono-features: "liga" 0, "calt" 0;
+
+  /* Type scale. Body 17, small 15, nothing under 13. */
+  --text-body: 17px; --text-small: 15px; --text-xs: 13px; --text-lead: 19px;
+  --text-h2: 23px; --text-h3: 19px;
+  --tracking-display: -0.03em;
+  /* Measures: about 65 characters a line for body copy (17px Instrument Sans) and about 58 for ledes (17-19px). In rem,
+     not ch: a ch is the width of "0", wider than an average letter, so 68ch gave 85-95 characters a line. */
+  --measure: 34rem; --measure-lede: 32rem;
+  /* Inline code in running text, relative to the text (used where it is set: the home page, the /rules lead, and an
+     inline pod address everywhere). The guides set their own, smaller (guides.module.css). */
+  --code-size: 0.92em;
+
+  /* 4px spacing scale. */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px;
+  --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
+
+  /* Radius by hierarchy: pills (buttons, chips), large surfaces, inner elements, inline code. */
+  --radius-pill: 999px; --radius-lg: 20px; --radius-md: 12px; --radius-sm: 6px;
+
+  /* Motion: only in answer to an action. Off under prefers-reduced-motion (below). */
+  --motion: 160ms; --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Side gutter: 16px on phones, 32px on tablets (from 600px), 48px from 820px. */
+  --gutter: var(--space-4);
+  --container: 1200px;
+  --header-h: 64px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0C1511; --surface: #15211B; --line: #26342D; --ink: #E7EEE9; --muted: #9AAAA1;
+    --pea: #4FD483; --on-pea: #0C1511; --pea-text: #5FDC8F; --bridge: #A893FF; --danger: #FF8F66;
+    --field: #101B16; --free-bg: #112619; --warn-bg: #24170F; --code-bg: #1B2A22;
+    --amber: #E3B34C; --dot-warn: #E3B34C;
+    color-scheme: dark;
+  }
+}
+@media (min-width: 600px) { :root { --gutter: var(--space-8); } }
+@media (min-width: 820px) { :root { --gutter: var(--space-12); --text-h2: 26px; --text-h3: 20px; } }
+@media (min-width: 900px) { :root { --header-h: 72px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  /* In-page links land below the sticky header. */
+  scroll-padding-top: calc(var(--header-h) + var(--space-4));
+}
+/* The phone menu is an overlay: the page behind it doesn't scroll. */
+html[data-menu-open] { overflow: hidden; }
+body {
+  margin: 0; min-height: 100dvh; display: flex; flex-direction: column;
+  background: var(--paper); color: var(--ink); font: 400 var(--text-body)/1.6 var(--body);
+  overflow-wrap: break-word;
+}
+main { flex: 1; min-width: 0; }
+main:focus { outline: none; }
+
+/* Headings: Space Grotesk 500 for h1/h2; h3 in Instrument Sans 600 (the 600 face of the body font is already
+   loaded; a Space Grotesk 600 face would be one more font file for a small heading). */
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+h1, h2 { font-family: var(--display); font-weight: 500; }
+h1 { letter-spacing: var(--tracking-display); line-height: 1.08; }
+h2 { letter-spacing: -0.015em; line-height: 1.2; }
+h3, h4 { font-family: var(--body); font-weight: 600; letter-spacing: 0; line-height: 1.3; }
+p { margin: 0; text-wrap: pretty; }
+/* Lists, definitions and table cells too: no one-word last lines ("only.", "account."). */
+li, dt, dd, th, td, caption, figcaption, blockquote, summary { text-wrap: pretty; }
+
+/* Measure helpers. */
+.measure { max-width: var(--measure); }
+.measure-lede { max-width: var(--measure-lede); }
+
+code, kbd, samp, pre { font-family: var(--mono); font-feature-settings: var(--mono-features); }
+/* Long tokens (addresses, record values) may break anywhere as a last resort (CodeToken adds the preferred points). */
+code { overflow-wrap: anywhere; }
+
+a { color: var(--bridge); text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 2px; }
+/* Focus: a 2px bridge ring with a 2px offset on every interactive element. No glows, no shadows. */
+:focus-visible { outline: 2px solid var(--bridge); outline-offset: 2px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/*
+ * Text kept on one line: a label or short part of a code token (code-breaks.ts), a postcode like "Dhaka-1215", a
+ * compound like "30-day" or "Let's Encrypt" and the last two words of a link (keep-together.ts). Display only; the
+ * text is unchanged. Global on purpose: as a CSS module imported by shared components it changed how Next splits page
+ * CSS into files.
+ */
+.keep { white-space: nowrap; }
+/* An email_off / email_on marker for the host (components/email.tsx): no box, never shown. */
+.cf-mark { display: none; }

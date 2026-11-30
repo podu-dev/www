@@ -1,0 +1,2707 @@
+{
+  "abuseReport": {
+    "email": {
+      "address": "abuse@podu.dev",
+      "after": ".",
+      "before": "Prefer email? Write to",
+      "link": {
+        "href": "https://www.podu.dev/abuse#what-happens",
+        "text": "what happens after you report"
+      },
+      "middle": ". Read"
+    },
+    "formLink": "Open the report form",
+    "id": "report",
+    "note": "You don't need an account. Reports stay private.",
+    "page": {
+      "description": "Report a podu.dev pod used for phishing, malware, scams or impersonation. No account needed; reports stay private."
+    },
+    "title": "Report a pod"
+  },
+  "policies": [
+    {
+      "licence": [
+        {
+          "kind": "text",
+          "text": "This policy is licensed under "
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/",
+          "kind": "link",
+          "text": "CC BY 4.0"
+        },
+        {
+          "kind": "text",
+          "text": ". Source: "
+        },
+        {
+          "href": "https://github.com/podu-dev/app",
+          "kind": "link",
+          "text": "github.com/podu-dev/app"
+        },
+        {
+          "kind": "text",
+          "text": "."
+        }
+      ],
+      "page": {
+        "description": "The rules for using Podu, the free name.podu.dev service: who can use it, pod limits, what we can do and the limits on our liability.",
+        "title": "Terms of Service"
+      },
+      "path": "/terms",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Podu is run by Instructorium, based in Dhaka, Bangladesh (“we”, “us”). Our postal address is Suite 501, Level 4, Mahabub Plaza, Indira Road, Farmgate C/A, Tejgaon, Dhaka-1215, Bangladesh. These terms are an agreement between you and us. By signing in to Podu or claiming a pod, you agree to them, to the "
+                },
+                {
+                  "href": "/acceptable-use",
+                  "kind": "link",
+                  "text": "Acceptable Use Policy"
+                },
+                {
+                  "kind": "text",
+                  "text": " and to the way we handle reports described in "
+                },
+                {
+                  "href": "/abuse",
+                  "kind": "link",
+                  "text": "Abuse, takedowns and appeals"
+                },
+                {
+                  "kind": "text",
+                  "text": ". The "
+                },
+                {
+                  "href": "/privacy",
+                  "kind": "link",
+                  "text": "Privacy Policy"
+                },
+                {
+                  "kind": "text",
+                  "text": " explains what data we keep."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Legal notices go to "
+                },
+                {
+                  "href": "mailto:legal@podu.dev",
+                  "kind": "link",
+                  "text": "legal@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": ". For help with your pods, write to "
+                },
+                {
+                  "href": "mailto:support@podu.dev",
+                  "kind": "link",
+                  "text": "support@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": "."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Who we are",
+          "id": "who-we-are"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "A pod is a name under podu.dev, like alice.podu.dev. Podu creates the DNS records that point your pod at a host you choose, such as Netlify, GitHub Pages, Render or your own server. We do not host your site or store its content. Your host does that."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Podu never issues, stores or sees certificates or private keys. Your host, or your own server, issues the HTTPS certificate for your pod."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Podu is free. There are no ads, no paid tiers and nothing to buy."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Every pod is a public record. Its name, your username (partly hidden), where it points, its records and its claim date are public in "
+                },
+                {
+                  "href": "/lookup",
+                  "kind": "link",
+                  "text": "Look up"
+                },
+                {
+                  "kind": "text",
+                  "text": " at www.podu.dev, which also shows its history."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "What Podu is",
+          "id": "the-service"
+        },
+        {
+          "blocks": [
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "You must be at least 16 years old."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "You sign in with GitHub or GitLab. The account you sign in with must be at least 30 days old."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "One person has one Podu account. If you sign in with a second provider and its verified email address matches your Podu account, it is added to that account and we email you to say so."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Do not use extra accounts to get more pods or to get around a suspension or ban."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "If you use Podu for an organisation, you confirm you may accept these terms for it."
+                  }
+                ]
+              ],
+              "type": "list"
+            }
+          ],
+          "heading": "Who can use Podu",
+          "id": "eligibility"
+        },
+        {
+          "blocks": [
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "You can hold up to 5 pods by default. We may set a higher or lower personal limit for your account. The limit is per person: signing in with a second provider gives you no extra pods."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "You can make up to 10 pod changes per hour."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Names are first come, first served. Some names, such as two-letter names and generic words, are available only on request and need our approval."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Claiming takes only the name, and the pod is yours at once. Point it within 14 days or it is released: point it at a host (a CNAME or A records), or have your own nameservers approved. We email you when 7 days are left and again when 1 day is left. Once a pod is released, anyone can claim the name."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "TXT records can sit on the pod name only when the pod points at your own server with A records. Other TXT records go on names that start with an underscore, like _atproto.your-pod. No other names under your pod and no wildcards."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "If your host checks your domain with a TXT record on podu.dev itself, you can add its verification value in My Pods. The value is published in a shared DNS record at _vercel.podu.dev, next to other users’ values. It must name your pod, it is public in DNS and in Look up, and it is removed after 14 days."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Email (MX) records and NS delegation (pointing a pod at your own nameservers) are added only on request. A person checks each request. Requests are approved unless the pod name is tied to a well-known brand or trademark. Approved email and nameservers stay while you keep the pod, unless the pod is taken down under the "
+                  },
+                  {
+                    "href": "/acceptable-use",
+                    "kind": "link",
+                    "text": "Acceptable Use Policy"
+                  },
+                  {
+                    "kind": "text",
+                    "text": ". Email records can sit only next to A records, not a CNAME. You can remove email records, or switch back from your own nameservers, yourself at any time, unless the pod is taken down or being deleted."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Email authentication records (SPF, DMARC and DKIM) are allowed only while the pod has approved email (MX) records. Removing email removes them too."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "A pod is not property. You get the right to use the name while you follow these terms. You may not sell, rent or transfer it."
+                  }
+                ]
+              ],
+              "type": "list"
+            }
+          ],
+          "heading": "Pods and limits",
+          "id": "limits"
+        },
+        {
+          "blocks": [
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "Use your pods lawfully and follow the "
+                  },
+                  {
+                    "href": "/acceptable-use",
+                    "kind": "link",
+                    "text": "Acceptable Use Policy"
+                  },
+                  {
+                    "kind": "text",
+                    "text": "."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "You are responsible for what your pod points at and for the content on that host."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Keep your records accurate. Point a pod only at a host you control or are allowed to use, and remove records you no longer need."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Keep every account you sign in with secure. Anyone who signs in to one of them can change or delete your pods."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Read our emails about your pods, for example a scan warning or a takedown."
+                  }
+                ]
+              ],
+              "type": "list"
+            }
+          ],
+          "heading": "Your responsibilities",
+          "id": "your-responsibilities"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "We scan pods about once a week: we check that the name resolves, that the site answers over HTTPS or HTTP, and that it is not listed by Google Safe Browsing. We email you the first time a check fails."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "If your pod points at something that no longer resolves for 14 days, we release it. Records that point at nothing can be taken over by someone else, so we remove them."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "If your pod resolves but the site does not answer for 90 days, we email you a warning. If it still does not answer 14 days after the warning, we release it."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "If Google Safe Browsing lists your pod, we suspend it at once."
+                  }
+                ]
+              ],
+              "type": "list"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "A released name is free for anyone to claim."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Scans and inactive pods",
+          "id": "inactive-pods"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Some decisions are made by software, without a person:"
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "Names: when you check or claim a name, we check it automatically against our name rules, for example reserved, technical or offensive names. If we refuse a name you think is fine, write to "
+                  },
+                  {
+                    "href": "mailto:support@podu.dev",
+                    "kind": "link",
+                    "text": "support@podu.dev"
+                  },
+                  {
+                    "kind": "text",
+                    "text": ", or ask for it with a name request where the claim page offers one."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Google Safe Browsing: when you claim or change a pod, we check where it points and refuse a target that Google lists. If a scan finds the pod or its target listed, we suspend the pod at once."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Scans: we release a pod that points at nothing for 14 days, and a pod whose site does not answer for 90 days and still does not answer 14 days after our warning email."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "New pods: we release a pod that is not pointed within 14 days of the claim."
+                  }
+                ]
+              ],
+              "type": "list"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Every automatic suspension can be appealed and is reviewed by a person. See "
+                },
+                {
+                  "href": "/abuse#appeals",
+                  "kind": "link",
+                  "text": "Appeals"
+                },
+                {
+                  "kind": "text",
+                  "text": "."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Automatic decisions",
+          "id": "automated-decisions"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "We can refuse a name, suspend a pod or release a pod:"
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "when it is inactive or points at nothing, as described above;"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "when it breaks these terms or the "
+                  },
+                  {
+                    "href": "/acceptable-use",
+                    "kind": "link",
+                    "text": "Acceptable Use Policy"
+                  },
+                  {
+                    "kind": "text",
+                    "text": ";"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "for legal reasons, for example a court order or a valid legal notice;"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "when it conflicts with a brand, trademark or person, or is used to impersonate one. We may then release the name and may reserve it so it can’t be claimed again."
+                  }
+                ]
+              ],
+              "type": "list"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "A suspended pod stays reserved as evidence until we release it. While it is suspended you cannot edit or delete it. We can also ban an account, which suspends all of its pods. We email you the reason and how to appeal. Appeals work as described in "
+                },
+                {
+                  "href": "/abuse#appeals",
+                  "kind": "link",
+                  "text": "Abuse, takedowns and appeals"
+                },
+                {
+                  "kind": "text",
+                  "text": "."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "We may change or stop all or part of Podu. Where we can, we give notice on the site and by email first, so you have time to move your projects."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "What we can do",
+          "id": "our-rights"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "You can delete any of your pods in My Pods, except a pod that is taken down: it stays until we release it. When you delete a pod, its DNS records are removed and the name becomes free for others."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "You can stop using Podu whenever you like. Once you have no pods left, you can delete your account in Account and data on dash.podu.dev (Delete my account), or ask us at "
+                },
+                {
+                  "href": "mailto:privacy@podu.dev",
+                  "kind": "link",
+                  "text": "privacy@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": ". A banned account is deleted only on request to that address. We delete accounts with no pods and no open requests 12 months after the last sign-in."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "We may end your use of Podu if you seriously or repeatedly break these terms. The sections on liability, indemnity and governing law still apply after that."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Ending your use",
+          "id": "ending"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Podu is free and provided “as is” and “as available”. There is no service level agreement. To the maximum extent the law allows, we make no promises that Podu will be available, fast, secure or free of errors, or that a name will stay available to you. DNS changes can take time to reach everyone. Keep your own copy of your records."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "No warranty",
+          "id": "no-warranty"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "To the maximum extent the law allows:"
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "we are not liable for indirect or consequential loss, such as lost profits, lost data, lost business or lost reputation;"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "our total liability to you for all claims about Podu is limited to the amount you paid us in the 12 months before the claim, which is zero."
+                  }
+                ]
+              ],
+              "type": "list"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Nothing in these terms limits liability that cannot be limited by law, such as liability for fraud, or for death or personal injury caused by negligence."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Limits on our liability",
+          "id": "liability"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "To the extent the law allows, you agree to cover our reasonable costs and losses from claims by others that arise from your use of Podu or from what your pods point at, for example a claim that your site infringes someone’s rights."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Claims about your pods",
+          "id": "indemnity"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "These terms are governed by the laws of Bangladesh, and the courts of Dhaka handle disputes. If you live in a country whose consumer protection laws give you rights that cannot be removed by agreement, these terms do not take those rights away."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Governing law",
+          "id": "law"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "We will post changes on this page at least 14 days before they apply, and email you about material changes. If a change is needed urgently for legal or security reasons, it can apply sooner. If you keep using Podu after a change applies, the new terms apply to you. If you do not agree, delete your pods and stop using Podu."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "If a court finds part of these terms invalid, the rest still applies. If we do not enforce a term straight away, we can still enforce it later."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Changes to these terms",
+          "id": "changes"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Legal notices: "
+                },
+                {
+                  "href": "mailto:legal@podu.dev",
+                  "kind": "link",
+                  "text": "legal@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": ". Help with your pods: "
+                },
+                {
+                  "href": "mailto:support@podu.dev",
+                  "kind": "link",
+                  "text": "support@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": ". Abuse reports: "
+                },
+                {
+                  "href": "mailto:abuse@podu.dev",
+                  "kind": "link",
+                  "text": "abuse@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": " or the "
+                },
+                {
+                  "href": "https://dash.podu.dev/report",
+                  "kind": "link",
+                  "text": "report form"
+                },
+                {
+                  "kind": "text",
+                  "text": ". Privacy: "
+                },
+                {
+                  "href": "mailto:privacy@podu.dev",
+                  "kind": "link",
+                  "text": "privacy@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": ". Security issues: "
+                },
+                {
+                  "href": "mailto:security@podu.dev",
+                  "kind": "link",
+                  "text": "security@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": "."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Contact",
+          "id": "contact"
+        }
+      ],
+      "slug": "terms",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Podu gives you free name.podu.dev addresses, called pods, that point at a host you choose. It is run by Instructorium in Dhaka, Bangladesh. It is free, comes as is, and has no uptime promise. You need to be at least 16 and sign in with a GitHub or GitLab account that is at least 30 days old. You can hold 5 pods unless we set a different limit for your account, however many ways you sign in. A pod you claim is yours at once, but if you don’t point it within 14 days it is released. Email (MX) records and your own nameservers are added only on request, checked by a person, and approved unless the pod name is tied to a well-known brand or trademark. Keep your pods lawful and follow the "
+        },
+        {
+          "href": "/acceptable-use",
+          "kind": "link",
+          "text": "Acceptable Use Policy"
+        },
+        {
+          "kind": "text",
+          "text": ". We can suspend or release pods that break the rules, stop working, or cause legal trouble. Some checks are automatic, and a person reviews every appeal. You can delete your pods in My Pods, except a pod that is taken down, and then your account in Account and data."
+        }
+      ],
+      "title": "Terms of Service",
+      "updated": "2026-11-26",
+      "updatedText": "26 November 2026"
+    },
+    {
+      "licence": [
+        {
+          "kind": "text",
+          "text": "This policy is licensed under "
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/",
+          "kind": "link",
+          "text": "CC BY 4.0"
+        },
+        {
+          "kind": "text",
+          "text": ". Source: "
+        },
+        {
+          "href": "https://github.com/podu-dev/app",
+          "kind": "link",
+          "text": "github.com/podu-dev/app"
+        },
+        {
+          "kind": "text",
+          "text": "."
+        }
+      ],
+      "page": {
+        "description": "What Podu collects when you sign in with GitHub or GitLab and claim a pod, what is public, how long we keep it, cookies and your rights.",
+        "title": "Privacy Policy"
+      },
+      "path": "/privacy",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Podu is run by Instructorium, based in Dhaka, Bangladesh. We decide how your data is used (we are the “controller”). For any privacy question or request, write to "
+                },
+                {
+                  "href": "mailto:privacy@podu.dev",
+                  "kind": "link",
+                  "text": "privacy@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": ". Our postal address is Suite 501, Level 4, Mahabub Plaza, Indira Road, Farmgate C/A, Tejgaon, Dhaka-1215, Bangladesh."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Who is responsible",
+          "id": "who"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "You sign in with GitHub or GitLab. For each account you sign in with, we store these details, which come from that account each time you sign in:"
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "its numeric id and username (login);"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "the date it was created, to check the 30-day rule;"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "its primary email address, only if the provider says the address is verified (GitHub) or confirmed (GitLab);"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "the time you last signed in with it."
+                  }
+                ]
+              ],
+              "type": "list"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "From GitLab we use only your account id, username, account creation date, primary email address and whether that address is confirmed, for the same purposes as the details from GitHub. We store nothing else from your GitLab profile."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "One person has one Podu account. The first time you sign in with a second provider, if its verified email address matches the email address of an existing Podu account, the new sign-in is added to that account and we email that address to say so. An unverified address is never used for this. Your pods and your pod limit belong to your Podu account, so a second provider gives you no extra pods."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "We also keep a few fields about your account: whether you are an admin, whether and why your account is banned, and any personal pod limit we set for you, with the reason."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "For each pod, we store its name, where it points (the host), its DNS records, the description you give it, its status, the results of our scans and the dates it was claimed and changed. We also keep a journal of the DNS records Podu created, so we only ever change our own records."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "If you add host verification values, we store each value, its pod and when it is removed."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "An audit log of changes: who made the change (username and account id), what they did, which pod, the records before and after, and when."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "For rate limits, a keyed hash (HMAC) of your IP address. Podu does not store your raw IP address."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "If you report a pod: the pod name, the reason, the details you write and, if you choose to give it, your email address."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "If you send a request, we store it with its status, when it was sent and decided, and our decision note:"
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "NS delegation: the pod, the nameservers you asked for and your reason;"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "email (MX) records: the pod, the mail servers with their priorities, the name of your email provider and your reason;"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "a special name: the name, the host and target you asked for and your reason."
+                  }
+                ]
+              ],
+              "type": "list"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Pod details and requests come from you. Scan results come from our own checks. A report about a pod comes from the person who sends it."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Podu itself collects nothing else about you: no location, no device fingerprint, no browsing history."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "What we collect",
+          "id": "what-we-collect"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Podu is open by design, to keep the service transparent and abuse easy to spot:"
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "Anyone can find a pod by name in "
+                  },
+                  {
+                    "href": "/lookup",
+                    "kind": "link",
+                    "text": "Look up"
+                  },
+                  {
+                    "kind": "text",
+                    "text": " at www.podu.dev and see the owner’s username, partly hidden, where it points, its records and its claim date."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "The pod lookup page and its public API show a pod’s owner (the username of the account they first signed in with, partly hidden: only its first two and last characters, or its first character if it is short, followed by four stars), its history and, unless it was taken down, its records and the result of its latest safety scan (clean or flagged). The history shows when the pod was claimed and changed, with the owner’s username partly hidden in the same way, and when it was taken down, shown as “Podu”. Records are shown as they are in DNS, so a record that contains your username (for example a target like `you.github.io`) shows it in full."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "A pod you have claimed but not pointed yet shows as reserved in Look up, with your username partly hidden, the claim date and any TXT records it has."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "DNS records are public by nature. Anyone can look them up."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "If you add a host verification value, it is published in a shared DNS record at _vercel.podu.dev, next to other users’ values. It is public in DNS and shown with your pod in Look up, until it is removed after 14 days or sooner if you remove it."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Email authentication records (SPF, DMARC and DKIM) are public DNS data, like any other pod record."
+                  }
+                ]
+              ],
+              "type": "list"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "The text of your reports and requests, your email address and the email provider you name are never published. An approved name request becomes a public pod, and the records added by an approved NS or email request are public like any other pod record."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "What is public",
+          "id": "public"
+        },
+        {
+          "blocks": [
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "To provide the service you asked for: sign-in, claiming and managing pods, and emails about your pods. This is needed to perform our agreement with you (the "
+                  },
+                  {
+                    "href": "/terms",
+                    "kind": "link",
+                    "text": "Terms"
+                  },
+                  {
+                    "kind": "text",
+                    "text": ")."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "For security and to prevent abuse: the account age check, rate limits, the Google Safe Browsing checks and weekly scans, handling reports, the audit log and Look up. We rely on legitimate interests: ours, our users’ and those of people who visit pods, in keeping podu.dev safe and trusted. We have weighed these against your interests. We use as little data as we can, scans look at the pod and where it points, not at you, and Look up shows only part of your username, and DNS data, which is public by nature."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "To meet legal obligations, for example answering a valid legal request."
+                  }
+                ]
+              ],
+              "type": "list"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "We email you only about the service, for example claims, scan warnings, releases, takedowns, decisions on your requests, appeals and changes to these policies. No newsletters and no marketing. We do not use your data for advertising, analytics or profiling, and we never sell it."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Why we use it",
+          "id": "why"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Some decisions about names and pods are made by software, without a person:"
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "the name check, which refuses names our rules don’t allow, such as reserved, technical or offensive names, when you claim one;"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "the Google Safe Browsing check, which refuses a target Google lists, and suspends a pod at once if a scan finds it listed;"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "the scans, which release a pod that points at nothing for 14 days, or whose site does not answer for 90 days and still does not answer 14 days after our warning email;"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "the pointing clock, which releases a new pod that is not pointed within 14 days of the claim."
+                  }
+                ]
+              ],
+              "type": "list"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Every automatic suspension can be appealed and is reviewed by a person: see "
+                },
+                {
+                  "href": "/abuse#appeals",
+                  "kind": "link",
+                  "text": "Appeals"
+                },
+                {
+                  "kind": "text",
+                  "text": ". If a name is refused, write to "
+                },
+                {
+                  "href": "mailto:support@podu.dev",
+                  "kind": "link",
+                  "text": "support@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": ", or ask for it with a name request where the claim page offers one. A released name is free again, so you can claim it again. The "
+                },
+                {
+                  "href": "/terms#automated-decisions",
+                  "kind": "link",
+                  "text": "Terms"
+                },
+                {
+                  "kind": "text",
+                  "text": " explain these checks."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Automatic decisions",
+          "id": "automated-decisions"
+        },
+        {
+          "blocks": [
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "Audit log, including what our scans did: 30 days. A pod keeps only the result of its latest scan."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Hashed IP addresses for rate limits: 48 hours."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Abuse reports: 30 days after the report is closed. A report that led to a takedown is kept while the pod stays taken down. The copy in our support desk follows the same rule."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "NS and email (MX) requests: 30 days after the decision, or sooner if you delete the pod."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Special name requests: 30 days after the decision, or sooner if your account is deleted."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Host verification values: 14 days after you add them, or sooner if you remove them or the pod goes."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Your account: until you delete it in Account and data, or while you have pods or open requests. If you have neither, we delete it 12 months after your last sign-in."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Pods: when you delete a pod or it is released, we remove its row at once, or within minutes if removing its DNS records has to be retried. Its history stays in the audit log for 30 days. It leaves Look up at once, and its DNS records go within minutes."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Suspended (taken-down) pods stay as evidence until we release them. Takedown and ban details are kept on the pod and the account for as long as the takedown or ban lasts."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Backups: backup providers keep a copy of accounts, pods with their records, open and approved requests, takedown and ban details, and a record of the DNS entries Podu created, made every night. We keep the last 14 nightly copies; older copies are deleted, so deleted data leaves the backups once 14 newer copies exist. Backups hold no logs and no IP addresses of visitors or of people signing in. They do include the IPv4 addresses you put in your pods’ records, because those are part of the pods’ public DNS records."
+                  }
+                ]
+              ],
+              "type": "list"
+            }
+          ],
+          "heading": "How long we keep it",
+          "id": "retention"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "We use a small number of service providers to run Podu. They process data for us, and only what they need:"
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "A hosting provider runs the website and app. Its request logs include IP addresses, kept under its own retention."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "A database provider stores our Postgres database."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Backup providers store the nightly copies of our database described under "
+                  },
+                  {
+                    "href": "#retention",
+                    "kind": "link",
+                    "text": "How long we keep it"
+                  },
+                  {
+                    "kind": "text",
+                    "text": ". They hold no logs and no IP addresses of visitors or of people signing in."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "A DNS provider publishes the DNS records for podu.dev."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "An email provider sends our emails."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Our own support desk, which runs on a hosting provider, receives each abuse report (the pod, the reason, the details and, if you gave it, your email address) so our team can handle it. If you gave your email address, we use it to reply to you."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "GitHub and GitLab: sign-in."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Google: reCAPTCHA (bot checks on the claim and "
+                  },
+                  {
+                    "href": "https://dash.podu.dev/report",
+                    "kind": "link",
+                    "text": "report forms"
+                  },
+                  {
+                    "kind": "text",
+                    "text": ") and Safe Browsing. With reCAPTCHA, Google receives your IP address and browser information. Safe Browsing receives where a pod points when you claim or change it or ask for a name, and the pod’s address and where it points during scans."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Cloudflare: Turnstile, an invisible bot check on the name check and Look up at www.podu.dev. With Turnstile, Cloudflare receives your IP address and browser signals, such as your browser’s user agent. It runs only when you use the name check or Look up."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "A scheduling service starts our scheduled jobs. It receives no personal data."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "A public DNS-over-HTTPS resolver looks up pod names during scans and the nameservers you ask for in an NS request. It receives no personal data."
+                  }
+                ]
+              ],
+              "type": "list"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "We may share data when the law requires it, or to protect people from harm, for example by reporting child sexual abuse material to the authorities."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Who we share it with",
+          "id": "sharing"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Podu is operated from Bangladesh, outside the EU and the UK. Bangladesh has no adequacy decision from the EU or the UK, which means neither has found that its law protects personal data to their standard. We protect your data as this policy describes."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Our providers process data outside Bangladesh and outside the EU and UK, mainly in the USA. Where a provider offers them, we rely on standard contractual clauses or the EU-US Data Privacy Framework to protect your data."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "International transfers",
+          "id": "transfers"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "We use only cookies that are strictly needed for what you ask Podu to do:"
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "Sign-in cookies from Auth.js: a session token that keeps you signed in, a CSRF token that protects forms, and a callback URL that returns you to the right page after sign-in. Podu’s own admins also get an admin session cookie. They are set only on dash.podu.dev, where you sign in and manage your pods, and are never sent to www.podu.dev or to any pod."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Google reCAPTCHA loads only after you start filling in the claim form or the "
+                  },
+                  {
+                    "href": "https://dash.podu.dev/report",
+                    "kind": "link",
+                    "text": "report form"
+                  },
+                  {
+                    "kind": "text",
+                    "text": ", not when a page opens. Google sets its own cookies to tell people from bots. reCAPTCHA is subject to Google’s "
+                  },
+                  {
+                    "href": "https://policies.google.com/privacy",
+                    "kind": "link",
+                    "text": "Privacy Policy"
+                  },
+                  {
+                    "kind": "text",
+                    "text": " and "
+                  },
+                  {
+                    "href": "https://policies.google.com/terms",
+                    "kind": "link",
+                    "text": "Terms of Service"
+                  },
+                  {
+                    "kind": "text",
+                    "text": "."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Cloudflare Turnstile runs only when you use the name check or Look up on www.podu.dev, not when a page opens. It is subject to Cloudflare’s "
+                  },
+                  {
+                    "href": "https://www.cloudflare.com/turnstile-privacy-policy/",
+                    "kind": "link",
+                    "text": "Turnstile Privacy Addendum"
+                  },
+                  {
+                    "kind": "text",
+                    "text": "."
+                  }
+                ]
+              ],
+              "type": "list"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "The public site at www.podu.dev sets no cookies at all."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "There are no analytics, advertising or tracking cookies, so there is no cookie banner. You can block cookies in your browser, but then you cannot sign in, and the claim and "
+                },
+                {
+                  "href": "https://dash.podu.dev/report",
+                  "kind": "link",
+                  "text": "report forms"
+                },
+                {
+                  "kind": "text",
+                  "text": " will not work."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Cookies",
+          "id": "cookies"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Under the GDPR, the UK GDPR, Bangladesh’s personal data protection law and similar laws, you can ask us to:"
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "give you a copy of your data (access);"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "correct it;"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "delete it;"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "restrict how we use it, or object to our use based on legitimate interests;"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "export your pods in a machine-readable format (portability)."
+                  }
+                ]
+              ],
+              "type": "list"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Which of these rights you have depends on the law that applies to you. Email "
+                },
+                {
+                  "href": "mailto:privacy@podu.dev",
+                  "kind": "link",
+                  "text": "privacy@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": " from the email address on your Podu account. Requests are free of charge. We may ask you to confirm your identity, so we can tell the request is yours. We answer within 30 days. Some data we may need to keep, for example a suspended pod held as evidence. If so, we tell you why."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "You can also delete your data yourself. In My Pods, delete your pods first: a pod that was taken down can’t be deleted by its owner. With no pods left, open Account and data on dash.podu.dev, choose Delete my account and type your username. Your account and your open requests are deleted at once. A banned account can’t be deleted this way, so that a ban can’t be avoided by signing up again: write to "
+                },
+                {
+                  "href": "mailto:privacy@podu.dev",
+                  "kind": "link",
+                  "text": "privacy@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": " instead, as you can for a taken-down pod."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "You can also complain to a data protection authority, for example the one where you live."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Your rights",
+          "id": "rights"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "All traffic to Podu uses HTTPS. Podu stores only a keyed hash of IP addresses, never the raw address. No system is perfectly secure. If a personal data breach affects you, we will tell you and the relevant authorities where the law requires. If you find a problem, see our "
+                },
+                {
+                  "href": "/security",
+                  "kind": "link",
+                  "text": "Security policy"
+                },
+                {
+                  "kind": "text",
+                  "text": "."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Security",
+          "id": "security"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Podu is not for anyone under 16. If you believe someone under 16 is using Podu, tell us at "
+                },
+                {
+                  "href": "mailto:privacy@podu.dev",
+                  "kind": "link",
+                  "text": "privacy@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": " and we will delete their account and pods."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Age",
+          "id": "children"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "We will post changes on this page at least 14 days before they apply, and email you about material changes, unless a change is needed urgently for legal or security reasons."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Changes to this policy",
+          "id": "changes"
+        }
+      ],
+      "slug": "privacy",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "We keep as little as we can. You sign in with GitHub or GitLab, and we store that account’s id, username and creation date, and its primary email address if the provider says it is verified. Your pods are public: anyone can see their names, where they point and when you claimed them in Look up at www.podu.dev, with your username partly hidden (for example “Ia****l”), and their records in DNS. We don’t run ads, analytics or tracking, we don’t sell data, and we only use sign-in cookies, Google reCAPTCHA on the claim and "
+        },
+        {
+          "href": "https://dash.podu.dev/report",
+          "kind": "link",
+          "text": "report forms"
+        },
+        {
+          "kind": "text",
+          "text": ", and Cloudflare Turnstile on the name check and Look up at www.podu.dev. Some checks on names and pods are automatic, and a person reviews any appeal. Logs, closed reports and decided requests are deleted after 30 days. You can delete your pods in My Pods and then your account in Account and data, or write to privacy@podu.dev to see, fix or delete your data, free of charge."
+        }
+      ],
+      "title": "Privacy Policy",
+      "updated": "2026-11-26",
+      "updatedText": "26 November 2026"
+    },
+    {
+      "licence": [
+        {
+          "kind": "text",
+          "text": "This policy is licensed under "
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/",
+          "kind": "link",
+          "text": "CC BY 4.0"
+        },
+        {
+          "kind": "text",
+          "text": ". Source: "
+        },
+        {
+          "href": "https://github.com/podu-dev/app",
+          "kind": "link",
+          "text": "github.com/podu-dev/app"
+        },
+        {
+          "kind": "text",
+          "text": "."
+        }
+      ],
+      "page": {
+        "description": "What you can and can't do with a podu.dev pod: no phishing, malware, scams, spam, impersonation or squatting.",
+        "title": "Acceptable Use Policy"
+      },
+      "path": "/acceptable-use",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Do not use a pod, or the site it points at, for any of these:"
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "Phishing, and fake login or payment pages, even as a “demo” or for a “security test”."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Malware: serving, linking to or controlling harmful software, including command-and-control servers."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Scams and fraud, including fake giveaways and crypto scams."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Impersonating a brand, company or person."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Spam, including email spam sent through a pod’s MX records."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Illegal content. Child sexual abuse material is reported to the authorities."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Harassment, doxxing (publishing someone’s private details) and hate against people or groups."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Crypto-mining in visitors’ browsers or on systems without their owner’s permission."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Open proxies or relays used for abuse."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "URL shorteners and redirect farms."
+                  }
+                ]
+              ],
+              "type": "list"
+            }
+          ],
+          "heading": "What is not allowed",
+          "id": "not-allowed"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Names are first come, first served. To keep them fair for everyone:"
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "Claim names for projects you actually run. Do not claim names just to hold them (squatting)."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Do not sell, rent or trade pods, and do not claim names in bulk."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Do not use several accounts, on GitHub, GitLab or anywhere else, or several pods, to get around a limit, a suspension or a ban."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Do not claim a name that copies a brand or person to mislead people. If a name conflicts with a brand or trademark, we may release the name and may reserve it so it can’t be claimed again."
+                  }
+                ]
+              ],
+              "type": "list"
+            }
+          ],
+          "heading": "Fair use of names",
+          "id": "names"
+        },
+        {
+          "blocks": [
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "Point a pod only at infrastructure you control or have permission to use. Do not point it at someone else’s server or service without their permission."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Keep your records current. Remove records for projects you have shut down, because records that point at nothing can be taken over by someone else."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Email (MX) records and your own nameservers are added only on request, and a person checks each request. Requests are approved unless the pod name is tied to a well-known brand or trademark. Approved email and nameservers stay while you keep the pod, unless the pod is taken down under this policy. Ask only for mail servers and nameservers you run or are allowed to use."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Email authentication records (SPF, DMARC and DKIM) are allowed only while the pod has approved email. Use them only for mail you send from your pod."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "If we approve NS delegation for your pod, you are responsible for everything under it. Do not use it to create names that break these rules, or to hide them from our scans."
+                  }
+                ]
+              ],
+              "type": "list"
+            }
+          ],
+          "heading": "Where pods point",
+          "id": "pointing"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "We may take the pod down: its DNS records are removed and the pod is suspended. For serious or repeated abuse we may ban the account, which suspends all its pods. We email you the reason, and you can appeal. See "
+                },
+                {
+                  "href": "/abuse",
+                  "kind": "link",
+                  "text": "Abuse, takedowns and appeals"
+                },
+                {
+                  "kind": "text",
+                  "text": " for how this works."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "To report a pod that breaks these rules, use the "
+                },
+                {
+                  "href": "https://dash.podu.dev/report",
+                  "kind": "link",
+                  "text": "report form"
+                },
+                {
+                  "kind": "text",
+                  "text": " or write to "
+                },
+                {
+                  "href": "mailto:abuse@podu.dev",
+                  "kind": "link",
+                  "text": "abuse@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": "."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "What happens if you break the rules",
+          "id": "enforcement"
+        }
+      ],
+      "slug": "acceptable-use",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Every pod shares the podu.dev name, so one bad pod can get the whole domain blocked by browsers and break everyone’s pod. Use your pods for real projects you run, and point them only at hosts you are allowed to use. No phishing, malware, scams, spam, impersonation, illegal content or abuse of any kind. Break these rules and we take the pod down, and we may ban the account."
+        }
+      ],
+      "title": "Acceptable Use Policy",
+      "updated": "2026-11-26",
+      "updatedText": "26 November 2026"
+    },
+    {
+      "licence": [
+        {
+          "kind": "text",
+          "text": "This policy is licensed under "
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/",
+          "kind": "link",
+          "text": "CC BY 4.0"
+        },
+        {
+          "kind": "text",
+          "text": ". Source: "
+        },
+        {
+          "href": "https://github.com/podu-dev/app",
+          "kind": "link",
+          "text": "github.com/podu-dev/app"
+        },
+        {
+          "kind": "text",
+          "text": "."
+        }
+      ],
+      "page": {
+        "description": "Report a podu.dev pod used for phishing, malware, scams or impersonation, and see how takedowns, appeals and transparency reports work.",
+        "title": "Report abuse"
+      },
+      "path": "/abuse",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Use the "
+                },
+                {
+                  "href": "https://dash.podu.dev/report",
+                  "kind": "link",
+                  "text": "report form"
+                },
+                {
+                  "kind": "text",
+                  "text": ", or write to "
+                },
+                {
+                  "href": "mailto:abuse@podu.dev",
+                  "kind": "link",
+                  "text": "abuse@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": ". Tell us which pod, what is wrong and what you saw: links and screenshots help. Your email address is optional. If you give it, we may write to you about the report. We never share it with the pod’s owner."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "You can check a pod’s owner, records and history with "
+                },
+                {
+                  "href": "/lookup",
+                  "kind": "link",
+                  "text": "Look up a pod"
+                },
+                {
+                  "kind": "text",
+                  "text": "."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "How to report a pod",
+          "id": "how-to-report"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "The only websites Podu runs are www.podu.dev, dash.podu.dev, where you sign in and manage your pods, and podu.dev, which redirects to www.podu.dev. Apart from a few technical names that Podu keeps for its own email and services and for domain checks (like _psl, and _vercel, where users publish their own host checks), every other name under podu.dev is a pod run by one of our users, not by us. Podu never asks for your password or payment details on a pod. If a pod pretends to be Podu, "
+                },
+                {
+                  "href": "https://dash.podu.dev/report",
+                  "kind": "link",
+                  "text": "report it"
+                },
+                {
+                  "kind": "text",
+                  "text": "."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Official podu.dev names",
+          "id": "official-names"
+        },
+        {
+          "blocks": [
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "A person reviews the report."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "If the pod breaks our rules, we take it down: its DNS records are removed and the pod is suspended."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "For serious or repeated abuse we may ban the Podu account, whichever provider it signs in with. All its pods are then suspended."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "We email the pod’s owner the reason and how to appeal."
+                  }
+                ]
+              ],
+              "type": "list"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "We aim to act on clear phishing and malware within 24 hours."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "A suspended pod stays reserved as evidence until we release it. Its owner cannot edit or delete it in the meantime, and the pod lookup page shows that it was taken down."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "What happens next",
+          "id": "what-happens"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Some of our checks are automatic. When a name is claimed, we check it against our name rules and refuse names they don’t allow, such as reserved, technical or offensive names. We also check where a pod points with Google Safe Browsing and refuse a target that Google lists."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "We scan every pod about once a week. We check that the name resolves, that the site answers, and that it is not listed by Google Safe Browsing. A Safe Browsing match suspends the pod at once, without a person. Pods that point at nothing for 14 days are released, because those records could be taken over. Pods whose site does not answer for 90 days get a warning email and are released 14 days after the warning if they still do not answer. The "
+                },
+                {
+                  "href": "/terms#automated-decisions",
+                  "kind": "link",
+                  "text": "Terms"
+                },
+                {
+                  "kind": "text",
+                  "text": " explain this in full."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Every automatic suspension can be appealed, as described below, and is reviewed by a person. If a name is refused, write to "
+                },
+                {
+                  "href": "mailto:support@podu.dev",
+                  "kind": "link",
+                  "text": "support@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": ", or ask for it with a name request where the claim page offers one."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Our own checks",
+          "id": "scans"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "If your pod was taken down, by a person or by an automatic check, or your account was banned, and you think we got it wrong, write to "
+                },
+                {
+                  "href": "mailto:abuse@podu.dev",
+                  "kind": "link",
+                  "text": "abuse@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": " within 30 days of the decision. Tell us the pod name or your username, and why the decision should change."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "A person reviews every appeal, where possible someone who was not involved in the first decision. We reply within 30 days with the outcome and the reason."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Appeals",
+          "id": "appeals"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Podu hosts no content. A pod only points DNS at a host its owner chose, so only the host can remove the content itself. Please send notices about content to the host as well. We may still remove a pod for clear or repeated infringement."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Podu is not a US service provider and has no registered DMCA agent. We follow a similar notice and counter-notice process because it is fair to both sides."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "To send us a copyright notice, write to "
+                },
+                {
+                  "href": "mailto:abuse@podu.dev",
+                  "kind": "link",
+                  "text": "abuse@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": " and include:"
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "the work you say is infringed;"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "the pod (name.podu.dev) and the page where the material appears;"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "your name, postal address, email address and phone number;"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "a statement that you believe in good faith that the use is not authorised by the owner, its agent or the law;"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "a statement that the information in the notice is accurate and that you are the owner of the right, or authorised to act for the owner;"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "your physical or electronic signature."
+                  }
+                ]
+              ],
+              "type": "list"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "If we act on a notice, we tell the pod’s owner, who can send a counter-notice to "
+                },
+                {
+                  "href": "mailto:abuse@podu.dev",
+                  "kind": "link",
+                  "text": "abuse@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": " explaining why the material is not infringing."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Be accurate. If you knowingly misrepresent that material is infringing, or in a counter-notice that it is not, you may be liable for the harm this causes under the law that applies."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Copyright and other content complaints",
+          "id": "copyright"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Courts, police and other authorities can send requests and orders to "
+                },
+                {
+                  "href": "mailto:legal@podu.dev",
+                  "kind": "link",
+                  "text": "legal@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": "."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Legal and law enforcement requests",
+          "id": "legal-requests"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "These are our single points of contact under the EU Digital Services Act (Articles 11 and 12). Write to us in English."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "Authorities, courts and regulators, including the authorities of EU Member States, the European Commission and the European Board for Digital Services: "
+                  },
+                  {
+                    "href": "mailto:legal@podu.dev",
+                    "kind": "link",
+                    "text": "legal@podu.dev"
+                  },
+                  {
+                    "kind": "text",
+                    "text": "."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Users of Podu: "
+                  },
+                  {
+                    "href": "mailto:support@podu.dev",
+                    "kind": "link",
+                    "text": "support@podu.dev"
+                  },
+                  {
+                    "kind": "text",
+                    "text": " for help with your pods, and "
+                  },
+                  {
+                    "href": "mailto:abuse@podu.dev",
+                    "kind": "link",
+                    "text": "abuse@podu.dev"
+                  },
+                  {
+                    "kind": "text",
+                    "text": " or the "
+                  },
+                  {
+                    "href": "https://dash.podu.dev/report",
+                    "kind": "link",
+                    "text": "report form"
+                  },
+                  {
+                    "kind": "text",
+                    "text": " for abuse reports and appeals."
+                  }
+                ]
+              ],
+              "type": "list"
+            }
+          ],
+          "heading": "Points of contact",
+          "id": "points-of-contact"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "We publish how many pods we took down and released each month, by reason, at "
+                },
+                {
+                  "href": "https://www.podu.dev/transparency",
+                  "kind": "link",
+                  "text": "www.podu.dev/transparency"
+                },
+                {
+                  "kind": "text",
+                  "text": ". It lists each month that had a takedown or release, including the current month so far. It shows counts only. Reports sent through "
+                },
+                {
+                  "href": "https://dash.podu.dev/report",
+                  "kind": "link",
+                  "text": "the form"
+                },
+                {
+                  "kind": "text",
+                  "text": " or by email, and the people who send them, are never published."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Transparency",
+          "id": "transparency"
+        }
+      ],
+      "slug": "abuse",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "If a pod is used for phishing, malware, scams or anything else that breaks the "
+        },
+        {
+          "href": "/acceptable-use",
+          "kind": "link",
+          "text": "Acceptable Use Policy"
+        },
+        {
+          "kind": "text",
+          "text": ", tell us with the "
+        },
+        {
+          "href": "https://dash.podu.dev/report",
+          "kind": "link",
+          "text": "report form"
+        },
+        {
+          "kind": "text",
+          "text": " or by email. You don’t need an account and your report stays private. A person reviews every report. We can take a pod down, ban the account behind it, and we email the owner the reason. Some checks are automatic, such as Google Safe Browsing. Owners can appeal within 30 days by writing to abuse@podu.dev, and a person reviews every appeal. We publish how many pods we take down and release each month."
+        }
+      ],
+      "title": "Abuse, takedowns and appeals",
+      "updated": "2026-11-26",
+      "updatedText": "26 November 2026"
+    },
+    {
+      "licence": [
+        {
+          "kind": "text",
+          "text": "This policy is licensed under "
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/",
+          "kind": "link",
+          "text": "CC BY 4.0"
+        },
+        {
+          "kind": "text",
+          "text": ". Source: "
+        },
+        {
+          "href": "https://github.com/podu-dev/app",
+          "kind": "link",
+          "text": "github.com/podu-dev/app"
+        },
+        {
+          "kind": "text",
+          "text": " (SECURITY.md)."
+        }
+      ],
+      "page": {
+        "description": "How to report a security problem in Podu, what is in scope, safe harbour for good-faith research and coordinated disclosure.",
+        "title": "Security policy"
+      },
+      "path": "/security",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "Email "
+                },
+                {
+                  "href": "mailto:security@podu.dev",
+                  "kind": "link",
+                  "text": "security@podu.dev"
+                },
+                {
+                  "kind": "text",
+                  "text": ", in English. Please include what you found, the steps to reproduce it and the impact you think it has. Our contact details are also in "
+                },
+                {
+                  "href": "/.well-known/security.txt",
+                  "kind": "link",
+                  "text": "/.well-known/security.txt"
+                },
+                {
+                  "kind": "text",
+                  "text": "."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "We acknowledge your report within 3 working days. We aim to tell you what we plan to do and to keep you updated until it is fixed."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "How to report",
+          "id": "report"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "The Podu website and app at www.podu.dev, its API, sign-in, and the way Podu manages DNS records for pods. The code is published at "
+                },
+                {
+                  "href": "https://github.com/podu-dev/app",
+                  "kind": "link",
+                  "text": "github.com/podu-dev/app"
+                },
+                {
+                  "kind": "text",
+                  "text": " from launch day."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "What is in scope",
+          "id": "scope"
+        },
+        {
+          "blocks": [
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "Sites that users host elsewhere and point their pods at. Report harmful ones on "
+                  },
+                  {
+                    "href": "/abuse",
+                    "kind": "link",
+                    "text": "/abuse"
+                  },
+                  {
+                    "kind": "text",
+                    "text": "."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Missing security headers or cookie flags with no real impact."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Ways around rate limits with no real impact. Use your judgement: tell us if you think it matters."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Reports from automated scanners with no proof of a real problem."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Problems in GitHub, GitLab, Google or our other providers. Report those to the provider."
+                  }
+                ]
+              ],
+              "type": "list"
+            }
+          ],
+          "heading": "What is out of scope",
+          "id": "out-of-scope"
+        },
+        {
+          "blocks": [
+            {
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "Test only with your own account and your own pods. Do not touch other users’ pods or data."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Do not access, change or delete other people’s data. If you see someone else’s data by accident, stop and tell us."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Do not disrupt the service: no denial-of-service, and no high-volume automated scanning."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "No social engineering or phishing of our team or users, and no physical attacks."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Give us reasonable time to fix the problem before you publish it."
+                  }
+                ]
+              ],
+              "type": "list"
+            }
+          ],
+          "heading": "Rules for research",
+          "id": "rules"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "If you research in good faith and follow these rules, avoiding privacy violations, data destruction and service disruption, we will treat your work as authorised, and we will not take legal action against you. If you are unsure whether something is allowed, ask us first."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Safe harbour",
+          "id": "safe-harbour"
+        },
+        {
+          "blocks": [
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "We follow coordinated disclosure. By default we ask you to wait 90 days from your report, or until a fix is out if that is sooner, before you publish. We can agree a different timeline together."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "We don’t offer a paid bounty. If you would like, we thank you by name in our release notes."
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "heading": "Disclosure and credit",
+          "id": "disclosure"
+        }
+      ],
+      "slug": "security",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Found a security problem in Podu? Email security@podu.dev. We acknowledge reports within 3 working days and won’t take legal action against good-faith research that follows the rules below. We don’t pay bounties, but we’re happy to credit you. A pod that hosts something harmful is an abuse issue, not a security bug: report it on "
+        },
+        {
+          "href": "/abuse",
+          "kind": "link",
+          "text": "/abuse"
+        },
+        {
+          "kind": "text",
+          "text": "."
+        }
+      ],
+      "title": "Security policy",
+      "updated": "2026-11-26",
+      "updatedText": "26 November 2026"
+    }
+  ],
+  "tocTitle": "On this page",
+  "updated": "2026-11-26",
+  "updatedLabel": "Last updated"
+}

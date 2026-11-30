@@ -1,0 +1,12 @@
+export const MAX_HEADER_LINE: number;
+export const CSP_META_PREFIX: string;
+export const TURNSTILE_ORIGIN: string;
+export function inlineScripts(html: string): string[];
+export function cspHash(text: string): string;
+export function scriptCsp(scripts: string[]): string;
+export function addCspMeta(html: string): string;
+export function routeOf(rel: string): string;
+export function localTargets(html: string): string[];
+export function sitePolicy(dash: string): string;
+export function headersFile(dash: string): string;
+export function redirectsFile(dash: string): string;

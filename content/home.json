@@ -1,0 +1,264 @@
+{
+  "closing": {
+    "cta": {
+      "href": "https://dash.podu.dev/claim",
+      "text": "Claim your pod"
+    },
+    "sub": "Claim yours in under a minute.",
+    "title": "Every project needs a pod."
+  },
+  "deal": {
+    "eyebrow": "The deal",
+    "items": [
+      {
+        "desc": [
+          {
+            "kind": "text",
+            "text": "No paid tiers, no ads, no catch."
+          }
+        ],
+        "term": "Free forever"
+      },
+      {
+        "desc": [
+          {
+            "kind": "text",
+            "text": "MIT-licensed code. Every pod is a public record in Look up."
+          }
+        ],
+        "term": "Open"
+      },
+      {
+        "desc": [
+          {
+            "kind": "text",
+            "text": "We only point the name. Your code stays where it is."
+          }
+        ],
+        "term": "Any host"
+      },
+      {
+        "desc": [
+          {
+            "kind": "text",
+            "text": "HTTPS-only "
+          },
+          {
+            "kind": "code",
+            "text": ".dev"
+          },
+          {
+            "kind": "text",
+            "text": ", automatic safety checks, weekly scans."
+          }
+        ],
+        "term": "Safe by default"
+      }
+    ],
+    "more": {
+      "href": "/rules",
+      "text": "Read the rules"
+    },
+    "text": "One bad pod can get the whole domain blocked, so the rules are short and firm. Phishing, malware, spam, impersonation, URL shorteners and reselling are removed. We aim to act on clear phishing within 24 hours.",
+    "title": "Free, open, and kept clean."
+  },
+  "description": "Get a free subdomain like yourname.podu.dev and point it at Vercel, Netlify, GitHub Pages, Render, Cloudflare Pages or your own server. Free forever, HTTPS-only .dev.",
+  "example": {
+    "arrow": "CNAME",
+    "caption": "Sign in with GitHub or GitLab, claim the name, point it at your host, and it’s live in about a minute.",
+    "from": "your pod",
+    "label": "Example pod",
+    "pod": "alice",
+    "records": [
+      {
+        "name": "alice",
+        "type": "CNAME",
+        "value": "alice.github.io"
+      },
+      {
+        "name": "_atproto.alice",
+        "type": "TXT",
+        "value": "did=did:plc:…"
+      }
+    ],
+    "recordsLabel": "Records we created for alice",
+    "status": "Live",
+    "to": "your host"
+  },
+  "hero": {
+    "eyebrow": "Free subdomains for developers",
+    "lead": "Get a short, free address for your project and point it at Vercel, Netlify, GitHub Pages, Render, Cloudflare Pages or your own server.",
+    "title": "Your pod on the internet."
+  },
+  "hosts": {
+    "chips": {
+      "all": {
+        "href": "/guides",
+        "text": "All guides"
+      },
+      "label": "Guides for"
+    },
+    "eyebrow": "One name, any host",
+    "items": [
+      {
+        "example": "value Vercel shows",
+        "guide": "vercel",
+        "name": "Vercel",
+        "record": "CNAME"
+      },
+      {
+        "example": "yoursite.netlify.app",
+        "guide": "netlify",
+        "name": "Netlify",
+        "record": "CNAME"
+      },
+      {
+        "example": "username.github.io",
+        "guide": "github-pages",
+        "name": "GitHub Pages",
+        "record": "CNAME"
+      },
+      {
+        "example": "yourservice.onrender.com",
+        "guide": "render",
+        "name": "Render",
+        "record": "CNAME"
+      },
+      {
+        "example": "yourproject.pages.dev",
+        "guide": "cloudflare-pages",
+        "name": "Cloudflare Pages",
+        "record": "CNAME"
+      },
+      {
+        "example": "203.0.113.10",
+        "guide": "own-server",
+        "name": "Your own server",
+        "record": "A"
+      }
+    ],
+    "more": {
+      "href": "/guides",
+      "text": "All host guides"
+    },
+    "title": "Keep your project where it is."
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "id": "how",
+    "steps": [
+      {
+        "body": [
+          {
+            "kind": "text",
+            "text": "Only the name, and it’s yours at once. No waiting for review. Up to 5 pods per account (2 during early access)."
+          }
+        ],
+        "tag": "1 · Claim",
+        "title": "Sign in with GitHub or GitLab, pick a name"
+      },
+      {
+        "body": [
+          {
+            "kind": "text",
+            "text": "We create the CNAME or A records for you. You never touch DNS settings. Point it within 14 days or it’s released."
+          }
+        ],
+        "tag": "2 · Point",
+        "title": "Choose your host, paste the address"
+      },
+      {
+        "body": [
+          {
+            "kind": "text",
+            "text": "Add "
+          },
+          {
+            "kind": "code",
+            "text": "yourname.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": " at your host and it issues HTTPS. Change or delete it any time in My Pods."
+          }
+        ],
+        "tag": "3 · Live",
+        "title": "Live in about a minute"
+      }
+    ],
+    "title": "Claim, point, live."
+  },
+  "path": "/",
+  "questions": {
+    "items": [
+      {
+        "a": [
+          {
+            "kind": "text",
+            "text": "Yes. There are no paid tiers and no ads."
+          }
+        ],
+        "q": "Is it really free?"
+      },
+      {
+        "a": [
+          {
+            "kind": "text",
+            "text": "No. You host it anywhere; Podu points the name at it."
+          }
+        ],
+        "q": "Do you host my website?"
+      },
+      {
+        "a": [
+          {
+            "kind": "text",
+            "text": "Yes. Your host issues the certificate. On your own server, use Let’s Encrypt. "
+          },
+          {
+            "kind": "code",
+            "text": ".dev"
+          },
+          {
+            "kind": "text",
+            "text": " addresses only work over HTTPS."
+          }
+        ],
+        "q": "Do I get HTTPS?"
+      },
+      {
+        "a": [
+          {
+            "kind": "text",
+            "text": "Up to 5 per person, 2 during early access."
+          }
+        ],
+        "q": "How many pods can I have?"
+      },
+      {
+        "a": [
+          {
+            "kind": "text",
+            "text": "Yes, on request, from 9 February 2027. Point your pod at your own server (A records), then ask for email (MX) records from My Pods. A person checks each request. Sending spam gets the pod taken down."
+          }
+        ],
+        "q": "Can I use it for email?"
+      },
+      {
+        "a": [
+          {
+            "kind": "text",
+            "text": "A new pod that isn’t pointed within 14 days is released. Pods that point at nothing for 14 days are released too. If your site doesn’t answer for 90 days, we email you a warning and release the pod 14 days later if it still doesn’t answer."
+          }
+        ],
+        "q": "What if I stop using my pod?"
+      }
+    ],
+    "more": {
+      "href": "/faq",
+      "text": "All questions"
+    },
+    "title": "Questions"
+  },
+  "title": "Podu: free subdomains for developers"
+}

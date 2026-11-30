@@ -1,0 +1,172 @@
+/*
+ * The hero name checker. The address field is a pill; the typed
+ * name is pea-text and `.podu.dev` (muted) follows it as it grows. Desktop: Check sits inside the pill. Phone: the
+ * field is its own pill and Check is a full-width pill under it.
+ */
+.form { display: flex; flex-direction: column; min-width: 0; max-width: 760px; }
+.label { font: 600 var(--text-small)/1.4 var(--body); color: var(--ink); margin-bottom: var(--space-3); }
+
+.bar {
+  /* The field's edge: strong enough to read as a control on paper (non-text contrast), coloured by the answer. */
+  --edge: color-mix(in srgb, var(--muted) 70%, var(--paper));
+  display: flex; flex-direction: column; gap: var(--space-3); min-width: 0;
+}
+.bar[data-tone="free"] { --edge: var(--pea); }
+.bar[data-tone="bad"] { --edge: var(--danger); }
+
+.field {
+  display: flex; align-items: baseline; min-width: 0; min-height: 64px; cursor: text;
+  padding: 0 var(--space-5); background: var(--field); border: 1.5px solid var(--edge); border-radius: var(--radius-pill);
+  font: 500 21px/1 var(--mono); font-feature-settings: var(--mono-features);
+  transition: border-color var(--motion) var(--ease);
+}
+.field:has(.input:focus) { outline: 2px solid var(--bridge); outline-offset: 2px; }
+.input {
+  flex: 0 1 auto; min-width: 1ch; max-width: 100%; border: 0; padding: 20px 0; margin: 0; background: transparent;
+  font: inherit; color: var(--pea-text); caret-color: var(--pea-text);
+}
+.input:focus, .input:focus-visible { outline: none; }
+.input::placeholder { color: var(--muted); opacity: 1; } /* 6.3:1 light, 7.3:1 dark on --field */
+.suffix { flex: none; color: var(--muted); white-space: nowrap; }
+
+.submit {
+  min-height: 52px; padding: 0 var(--space-8); border: 0; border-radius: var(--radius-pill);
+  background: var(--ink); color: var(--paper); font: 600 17px/1 var(--body); cursor: pointer;
+  transition: background-color var(--motion) var(--ease);
+}
+@media (hover: hover) {
+  .submit:hover { background: color-mix(in srgb, var(--ink) 86%, var(--paper)); }
+}
+
+@media (min-width: 640px) {
+  .bar {
+    flex-direction: row; align-items: stretch; gap: 0; padding: var(--space-2);
+    background: var(--field); border: 1.5px solid var(--edge); border-radius: var(--radius-pill);
+    transition: border-color var(--motion) var(--ease);
+  }
+  .bar:has(.input:focus) { outline: 2px solid var(--bridge); outline-offset: 2px; }
+  .field {
+    flex: 1 1 auto; min-height: 0; border: 0; background: none; padding: 0 var(--space-2) 0 var(--space-4);
+    font-size: clamp(24px, 3vw, 30px);
+  }
+  .field:has(.input:focus) { outline: none; }
+  .input { padding: 16px 0; }
+  .submit { flex: none; min-height: 56px; }
+}
+
+/*
+ * The slot under the field. Empty field: just the hint. From the first keystroke it reserves the height of the tallest
+ * answer at this width, so an answer arriving later never moves what is below it. Addresses give way with an ellipsis
+ * instead of wrapping; only the taken hint grows with the name (it names it twice, as tokens that never break at a
+ * hyphen and are never cut). --slot-h is the tallest answer at the narrowest width of each band, measured over names
+ * up to 63 characters: the taken answer for a 59-character name (the longest that gets the hint).
+ */
+.slot { --slot-h: 298px; display: grid; margin-top: var(--space-3); min-width: 0; }
+.slot[data-active] { min-height: var(--slot-h); }
+@media (max-width: 359px) { .slot { --slot-h: 320px; } }
+.slot > * { grid-area: 1 / 1; min-width: 0; align-self: start; }
+/* Flush with the label and the heading above it. */
+.hint { color: var(--muted); font-size: var(--text-small); line-height: 1.5; max-width: var(--measure); }
+.result { min-width: 0; }
+
+.box {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-3) var(--space-3);
+  padding: var(--space-4) var(--space-5); min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  animation: appear var(--motion) var(--ease);
+}
+.box[data-tone="free"] { background: var(--free-bg); border-color: color-mix(in srgb, var(--pea) 50%, transparent); }
+.box[data-tone="bad"] { background: var(--warn-bg); border-color: color-mix(in srgb, var(--danger) 35%, transparent); }
+@keyframes appear { from { opacity: 0; } }
+
+/* Status marks: a dot (green only for a free name; danger only next to its words), or the spinner. */
+.mark, .spinner { width: 10px; height: 10px; margin-top: 7px; border-radius: var(--radius-pill); background: var(--muted); }
+.mark[data-tone="free"] { background: var(--pea); }
+.mark[data-tone="bad"] { background: var(--danger); }
+.spinner {
+  width: 16px; height: 16px; margin-top: 4px; background: none;
+  border: 2px solid var(--line); border-top-color: var(--bridge); animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.text { min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 16px; line-height: 24px; }
+.title strong { font-weight: 600; }
+/* Answer sub-lines: full lines, with no word left alone on the last one (pretty, not balanced: a balanced short line
+   left a wide empty space on the right inside the box). */
+.sub { color: var(--muted); font-size: var(--text-small); line-height: 22px; overflow-wrap: anywhere; text-wrap: pretty; }
+/* The taken hint names the pod twice, as suggestion tokens (below): never cut. */
+.subTokens { text-wrap: pretty; }
+/*
+ * A suggestion (Suggestion): one unbreakable token that moves to the next line whole; its <wbr> after each hyphen is
+ * hidden (no box, so no break). Wider than the line (data-long, set by useLongTokens): it wraps after those hyphens
+ * only, its last segment kept whole; a single segment wider than the line breaks anywhere (overflow-wrap on .sub).
+ */
+.token { white-space: nowrap; }
+.token:not([data-long]) wbr { display: none; }
+.token[data-long] { white-space: normal; }
+.token[data-wide] :global(.keep) { white-space: normal; }
+/* One line: the fixed words stay whole, only the address gives way. */
+.oneLine { display: flex; flex-direction: row; gap: 0; align-items: baseline; min-width: 0; white-space: nowrap; }
+.oneLine > [data-part] { flex: none; white-space: pre; }
+.mono { font-family: var(--mono); font-feature-settings: var(--mono-features); font-weight: 500; font-size: 0.94em; }
+.inlineLink { white-space: nowrap; }
+
+/*
+ * The visual copy of a cut pod address (aria-hidden; screen readers get the full address elsewhere). The name is
+ * clipped with an ellipsis and `.podu.dev` (9ch) always shows. The name's box is rounded down to whole characters,
+ * so the ellipsis ends exactly where the suffix starts; the extra 0.5px covers `1ch` being a hair narrower than the
+ * real glyph advance (without it Chrome drops one more character and leaves an empty cell before the suffix).
+ * Browsers without round() keep the plain calc. On a cut line the rounding leaves under 1ch after the suffix instead. Mono at 0.94em sits at the same optical size as the 16px text around it; `overflow: clip` keeps the
+ * baseline.
+ */
+.addr { font-family: var(--mono); font-feature-settings: var(--mono-features); font-weight: 500; font-size: 0.94em; white-space: nowrap; }
+.addrName {
+  display: inline-block; vertical-align: bottom;
+  max-width: calc(100% - 9ch); max-width: calc(round(down, calc(100% - 9ch), 1ch) + 0.5px);
+  overflow: clip; text-overflow: ellipsis; color: var(--pea-text);
+}
+/* An address that may wrap (the checking line): never cut, so never a second ellipsis. */
+.wrapAddr { font-family: var(--mono); font-feature-settings: var(--mono-features); font-weight: 500; font-size: 0.94em; overflow-wrap: anywhere; }
+.addrNameText { color: var(--pea-text); }
+.checking { min-width: 0; font-size: 16px; line-height: 24px; }
+.addrSuffix { color: var(--muted); }
+.addrPlain .addrName, .addrPlain .addrSuffix { color: inherit; }
+/* In a one-line row the address is the part that shrinks. */
+.oneLine > .addr, .claim > .addr { flex: 0 1 auto; min-width: 0; }
+
+.action { grid-column: 1 / -1; display: flex; min-width: 0; }
+.button { width: 100%; min-width: 0; white-space: nowrap; }
+/* Claim {address}: "Claim" never breaks; the address shrinks. The template's own space separates them (no flex gap). */
+.claim { gap: 0; }
+.claim > [data-part] { flex: none; white-space: pre; }
+
+/* The record a free name would get: a dashed preview, not a real record. */
+.preview { grid-column: 1 / -1; display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.previewLabel { font-size: var(--text-xs); line-height: 18px; color: var(--muted); }
+.record {
+  display: flex; flex-direction: column; gap: var(--space-1); min-width: 0;
+  padding: var(--space-2) var(--space-4); border: 1px dashed var(--line); border-radius: var(--radius-md);
+  background: var(--surface); font: 500 14px/24px var(--mono); font-feature-settings: var(--mono-features);
+}
+.recHead { display: flex; align-items: center; gap: var(--space-3); min-width: 0; white-space: nowrap; }
+.recName { min-width: 2ch; overflow: clip; text-overflow: ellipsis; color: var(--pea-text); }
+.recType { flex: none; color: var(--muted); }
+.recArrow { flex: none; color: var(--bridge); }
+.recValue { color: var(--muted); font: 400 var(--text-small)/24px var(--body); }
+
+@media (min-width: 640px) {
+  .box { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--space-4); padding: var(--space-5) var(--space-6); }
+  /* The free answer's action column has a fixed width, so a long name never narrows the text beside it. */
+  .box[data-tone="free"] { grid-template-columns: auto minmax(0, 1fr) minmax(0, 17rem); }
+  .action { grid-column: 3; align-self: center; justify-content: flex-end; }
+  .button { width: auto; max-width: 100%; }
+  .record { flex-direction: row; align-items: center; gap: var(--space-3); }
+  .recValue { flex: none; white-space: nowrap; }
+  .slot { --slot-h: 228px; }
+}
+
+/* The Turnstile widget's place: no space unless Cloudflare needs the visitor to click. No margin: the invisible widget
+   fills the box on the first check, and a margin would then push the answer down. */
+/* line-height 0: the invisible widget's 0-size inline iframe would otherwise sit on a line box about 27 px tall. */
+.turnstile { max-width: 100%; line-height: 0; }
+.turnstile:empty { display: none; }

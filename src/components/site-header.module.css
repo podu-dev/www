@@ -1,0 +1,72 @@
+/* Sticky, solid paper, one hairline. Fixed height, so nothing below it moves. */
+.header {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+}
+.inner {
+  max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter);
+  height: var(--header-h);
+  display: flex; align-items: center; gap: var(--space-2);
+}
+/* Clear space around the wordmark: at least half the height of its `o` (8px at 76px wide). */
+.logo {
+  display: inline-flex; align-items: center; flex: none;
+  min-height: 44px; padding: 0 var(--space-2); margin-left: calc(-1 * var(--space-2));
+  border-radius: var(--radius-sm);
+}
+.logo svg { display: block; }
+
+.nav { display: none; }
+.nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3);
+  border-radius: var(--radius-pill); border: 1px solid transparent;
+  color: var(--ink); font-size: var(--text-small); font-weight: 500; text-decoration: none; white-space: nowrap;
+  transition: background-color var(--motion) var(--ease), border-color var(--motion) var(--ease);
+}
+.nav a:hover { background: var(--surface); }
+/* The section the page is in: a quiet surface pill with a muted hairline, clear in both themes. */
+.nav a[aria-current] { background: var(--surface); border-color: color-mix(in srgb, var(--muted) 55%, transparent); }
+
+.claim { margin-left: auto; flex: none; padding: 0 var(--space-5); font-size: var(--text-small); }
+.claimFull { display: none; }
+
+/* Menu button and overlay (below 900px). */
+.menu { display: contents; }
+.menuBtn {
+  flex: none; width: 48px; height: 48px; margin-right: calc(-1 * var(--space-1));
+  display: inline-grid; place-items: center;
+  border-radius: var(--radius-pill); border: 1px solid var(--line); background: transparent;
+  color: var(--ink); cursor: pointer;
+  transition: border-color var(--motion) var(--ease);
+}
+.menuBtn:hover, .menuBtn[aria-expanded='true'] { border-color: var(--muted); }
+.panel {
+  position: fixed; left: 0; right: 0; bottom: 0; top: var(--header-h); z-index: 29;
+  overflow-y: auto; overscroll-behavior: contain;
+  background: var(--paper);
+}
+.panel[hidden] { display: none; }
+.panelLinks {
+  max-width: var(--container); margin: 0 auto; padding: var(--space-2) var(--gutter) var(--space-12);
+  display: flex; flex-direction: column;
+}
+.panelLinks a {
+  display: flex; align-items: center; min-height: 56px; padding: 0 var(--space-3);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink); font: 500 21px/1.2 var(--display); letter-spacing: -0.01em; text-decoration: none;
+}
+.panelLinks a:hover { color: var(--bridge); }
+.panelLinks a[aria-current] {
+  background: var(--surface); border-radius: var(--radius-md); border-bottom-color: transparent;
+  outline: 1px solid color-mix(in srgb, var(--muted) 55%, transparent); outline-offset: -1px;
+}
+.panelLinks a[aria-current]:focus-visible { outline: 2px solid var(--bridge); outline-offset: 2px; }
+
+@media (min-width: 900px) {
+  .inner { gap: var(--space-6); }
+  .nav { display: flex; gap: var(--space-1); margin-left: auto; }
+  .claim { margin-left: 0; padding: 0 var(--space-6); }
+  .claimFull { display: inline; }
+  .claimShort { display: none; }
+  .menuBtn, .panel, .panel[hidden] { display: none; }
+}

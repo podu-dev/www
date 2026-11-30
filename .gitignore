@@ -1,0 +1,15 @@
+node_modules/
+.wrangler/
+.env*
+.dev.vars*
+!.dev.vars.example
+!.env.example
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# lighthouse and other local reports
+/reports/

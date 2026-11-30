@@ -1,0 +1,88 @@
+{
+  "description": "Every pod is a public record. See who owns a podu.dev name, where it points and what has changed.",
+  "eyebrow": "Look up a pod",
+  "heading": "Who owns it, and where does it point?",
+  "help": {
+    "after": " to see who owns it and where it points.",
+    "before": "Type a name like",
+    "example": "alice"
+  },
+  "inputLabel": "Pod name",
+  "lede": "Every pod is a public record. Type a name to see its owner, where it points and its history.",
+  "maxInput": 100,
+  "noScript": "Looking up a pod needs JavaScript. Turn it on and load this page again.",
+  "path": "/lookup",
+  "placeholder": "name",
+  "result": {
+    "actions": {
+      "changed": "Target changed",
+      "claimed": "Pod claimed",
+      "taken-down": "Taken down"
+    },
+    "chip": {
+      "live": "live",
+      "not-reaching": "broken",
+      "reserved": "reserved",
+      "setting-up": "setting-up",
+      "taken-down": "taken-down"
+    },
+    "clean": "Clean",
+    "copy": {
+      "done": "Copied",
+      "failed": "Couldn't copy. The value is selected, so you can copy it yourself.",
+      "idle": "Copy"
+    },
+    "flagged": "Flagged",
+    "free": {
+      "action": "Claim it",
+      "claim": "Claim {name}.podu.dev",
+      "empty": "{name}.podu.dev isn't anyone's pod yet, so there is nothing to show.",
+      "href": "https://dash.podu.dev/claim?name=",
+      "text": "Nobody has this pod yet."
+    },
+    "history": "History",
+    "historyColumns": {
+      "by": "By",
+      "change": "Change",
+      "when": "When"
+    },
+    "lastScan": "Last safety scan",
+    "notScanned": "Not scanned yet",
+    "otherRecords": "Other records",
+    "owner": "Owner",
+    "pointsAt": "Points at",
+    "records": "Records",
+    "regionLabel": "Pod record",
+    "report": {
+      "hash": "",
+      "href": "https://dash.podu.dev/report?pod=",
+      "text": "Report this pod"
+    },
+    "reserved": "This name is claimed. Its owner hasn't pointed it anywhere yet. If it isn't pointed within 14 days of the claim, it is released.",
+    "settingUp": "Its DNS records are being set up and should answer within a minute or two.",
+    "takenDown": "This pod was taken down for breaking the rules.",
+    "takenDownLink": {
+      "href": "/acceptable-use",
+      "text": "Read the Acceptable Use Policy"
+    },
+    "unreachable": {
+      "retry": "Try again",
+      "text": "Nothing is wrong with the name. Try again in a moment.",
+      "title": "The lookup didn't answer."
+    },
+    "verification": "Host verification for this pod",
+    "verificationNote": "Values this pod placed in a record shared by all pods, so its host can check the name."
+  },
+  "statusLabels": {
+    "broken": "Not reaching site",
+    "deleting": "Deleting",
+    "live": "Live",
+    "reserved": "Reserved",
+    "setting-up": "Setting up",
+    "taken-down": "Taken down",
+    "updating": "Updating…"
+  },
+  "submit": "Look up",
+  "suffix": ".podu.dev",
+  "title": "Look up a pod"
+}

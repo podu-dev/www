@@ -1,0 +1,61 @@
+/*
+ * /rules: the layout is doc-layout.module.css. Podu tokens only; no shadows or gradients. Lists are hairline rows,
+ * not cards; the limits table sits in a box that scrolls on its own if it is ever wider than the screen.
+ */
+
+.muted { color: var(--muted); }
+/* The lede's `podu.dev`: monospace, never broken. */
+.code { font-family: var(--mono); font-feature-settings: var(--mono-features); font-size: var(--code-size); color: var(--ink); white-space: nowrap; }
+
+/* A standalone link under a section: a full 44px target. */
+.more a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* What's not allowed: hairline rows, two columns from 720px. */
+.rules {
+  list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--space-8);
+  grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--line);
+}
+.rules > li { max-width: none; padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+.ruleTitle { font-weight: 600; }
+@media (min-width: 720px) {
+  .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Limits: a hairline box; the 12px label style only on the column headers. */
+.tableBox { min-width: 0; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+.table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+.table th, .table td { padding: var(--space-3) var(--space-4); text-align: left; vertical-align: top; }
+.table tbody tr { border-top: 1px solid var(--line); }
+.table thead th { padding-top: var(--space-3); padding-bottom: var(--space-3); font: 600 12px/16px var(--body); letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); }
+.table tbody th { width: 38%; font-weight: 600; }
+@media (max-width: 479px) {
+  .table { font-size: var(--text-small); }
+  .table th, .table td { padding-left: var(--space-3); padding-right: var(--space-3); }
+}
+
+/* Requests: each checklist under its h3; accepted and refused side by side from 720px, stacked below. */
+.request { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; padding-top: var(--space-6); border-top: 1px solid var(--line); }
+.request + .request { margin-top: var(--space-4); }
+.sides { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+@media (min-width: 720px) { .sides { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); } }
+.side { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.sideTitle { font-size: var(--text-small); line-height: 1.4; }
+/* The words say accepted or refused; the marks only repeat them (muted line icons, no colour meaning). */
+.checks { list-style: none; padding: 0; gap: var(--space-3); font-size: 16px; line-height: 1.55; }
+.checks > li { position: relative; padding-left: 28px; }
+.checks > li::before {
+  content: ""; position: absolute; left: 0; top: 0.2em; width: 18px; height: 18px; background: var(--muted);
+  -webkit-mask: var(--mark) center / 18px 18px no-repeat; mask: var(--mark) center / 18px 18px no-repeat;
+}
+.checks[data-mark="yes"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+.checks[data-mark="no"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E"); }
+
+/* Policies: a quiet list of hairline rows, each the policy's name as a link and its summary. */
+.policies { list-style: none; padding: 0; gap: 0; border-top: 1px solid var(--line); }
+.policy { max-width: none; padding: var(--space-3) 0 var(--space-5); border-bottom: 1px solid var(--line); }
+.policyTitle { font-size: var(--text-body); line-height: 1.4; }
+.policyLink { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Report: the closing note, on a quiet panel. */
+.report { padding: var(--space-6); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); gap: var(--space-3); }
+@media (min-width: 640px) { .report { padding: var(--space-8); } }

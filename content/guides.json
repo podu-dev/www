@@ -1,0 +1,3087 @@
+{
+  "groups": [
+    {
+      "id": "hosting",
+      "intro": "Point your pod at the place your site or app runs.",
+      "title": "Hosting"
+    },
+    {
+      "id": "verification",
+      "intro": "Prove to a service that the pod is yours, with a TXT record or a file.",
+      "title": "Verification"
+    },
+    {
+      "id": "email",
+      "intro": "Mail at your pod. Email (MX) records are added on request, checked by a person.",
+      "title": "Email"
+    },
+    {
+      "id": "advanced",
+      "intro": "Run the DNS for your pod yourself. On request, checked by a person.",
+      "title": "Advanced"
+    }
+  ],
+  "guides": [
+    {
+      "description": "A CNAME to the value Vercel shows for your project. HTTPS is automatic.",
+      "group": "hosting",
+      "https": [
+        {
+          "kind": "text",
+          "text": "Automatic. Vercel issues the certificate once the domain shows as valid."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "Add the domain in Vercel first so it can show you the right value, then point your pod at it."
+        }
+      ],
+      "label": "Vercel",
+      "path": "/guides/vercel",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Claim the pod, then open it in My Pods and, under Point it, pick Vercel and paste the value. We create this record:"
+          }
+        ]
+      ],
+      "recordBlock": "alice.podu.dev   CNAME   d1d4fc829fe7bc7c.vercel-dns-017.com",
+      "recordTypes": [
+        "CNAME"
+      ],
+      "records": [
+        {
+          "name": "@",
+          "type": "CNAME",
+          "value": "d1d4fc829fe7bc7c.vercel-dns-017.com"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "Open your project and go to Settings › Domains. Choose Add Existing and enter "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Vercel shows a CNAME value. Each project has its own, like "
+          },
+          {
+            "kind": "code",
+            "text": "d1d4fc829fe7bc7c.vercel-dns-017.com"
+          },
+          {
+            "kind": "text",
+            "text": ". Copy the value Vercel shows you."
+          }
+        ]
+      ],
+      "setupTitle": "At Vercel first",
+      "slug": "vercel",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "A CNAME to the value Vercel shows for your project. HTTPS is automatic."
+        }
+      ],
+      "title": "Point your pod at Vercel",
+      "troubleshooting": [
+        [
+          {
+            "kind": "text",
+            "text": "Invalid configuration: compare the record with the value in Settings › Domains of this project, not another one."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Vercel asks for a TXT record on "
+          },
+          {
+            "kind": "code",
+            "text": "_vercel.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": ": open the pod in My Pods and, under Verification, tick “Vercel asks for a TXT record on _vercel.podu.dev” and paste the value Vercel shows. It must name your pod, like "
+          },
+          {
+            "kind": "code",
+            "text": "vc-domain-verify=alice.podu.dev,…"
+          },
+          {
+            "kind": "text",
+            "text": ". We keep it for 14 days, long enough for Vercel to check it."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Your plan limits how many domains a project can have."
+          }
+        ]
+      ]
+    },
+    {
+      "description": "A CNAME to your site’s .netlify.app address. HTTPS is automatic.",
+      "group": "hosting",
+      "https": [
+        {
+          "kind": "text",
+          "text": "Automatic. Netlify issues the certificate once DNS resolves; check its status under Domain management › HTTPS."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "Netlify serves your pod as soon as the CNAME points at your site."
+        }
+      ],
+      "label": "Netlify",
+      "path": "/guides/netlify",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Claim the pod, then open it in My Pods and, under Point it, pick Netlify and use your site’s "
+          },
+          {
+            "kind": "code",
+            "text": ".netlify.app"
+          },
+          {
+            "kind": "text",
+            "text": " address. We create this record:"
+          }
+        ]
+      ],
+      "recordBlock": "alice.podu.dev   CNAME   yoursite.netlify.app",
+      "recordTypes": [
+        "CNAME"
+      ],
+      "records": [
+        {
+          "name": "@",
+          "type": "CNAME",
+          "value": "yoursite.netlify.app"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "Open Domain management › Production domains and add "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Select Pending DNS verification next to it to see the exact record Netlify expects."
+          }
+        ]
+      ],
+      "setupTitle": "At Netlify first",
+      "slug": "netlify",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "A CNAME to your site’s "
+        },
+        {
+          "kind": "code",
+          "text": ".netlify.app"
+        },
+        {
+          "kind": "text",
+          "text": " address. HTTPS is automatic."
+        }
+      ],
+      "title": "Point your pod at Netlify",
+      "troubleshooting": [
+        [
+          {
+            "kind": "text",
+            "text": "The target must be your own site’s "
+          },
+          {
+            "kind": "code",
+            "text": ".netlify.app"
+          },
+          {
+            "kind": "text",
+            "text": " address."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Changes can take up to 24 hours to show at Netlify."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Certificate still pending: check that "
+          },
+          {
+            "kind": "code",
+            "text": "dig CNAME alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": " shows your site."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Netlify asks for a verification record we can’t create: write to support@podu.dev with your pod name and what Netlify shows."
+          }
+        ]
+      ]
+    },
+    {
+      "description": "A CNAME to username.github.io, with an optional TXT record to verify the domain.",
+      "group": "hosting",
+      "https": [
+        {
+          "kind": "text",
+          "text": "Tick Enforce HTTPS in Settings › Pages. It can take up to 24 hours before the option is available."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "GitHub Pages needs the custom domain set in your repo and a CNAME pointing at your Pages address."
+        }
+      ],
+      "label": "GitHub Pages",
+      "path": "/guides/github-pages",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Claim the pod, then open it in My Pods and, under Point it, pick GitHub Pages and use "
+          },
+          {
+            "kind": "code",
+            "text": "username.github.io"
+          },
+          {
+            "kind": "text",
+            "text": ", without the repository name."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "If you started verification, add the TXT record too. Open the pod in My Pods. Under Verification, choose Add a verification record, pick GitHub Pages and paste the value. Podu sets the name for you. The name ends in the username of the GitHub account linked to your Podu account, so verify with that account. If you only sign in with GitLab, link a GitHub account first by signing in with GitHub using the same verified email address. We create:"
+          }
+        ]
+      ],
+      "recordBlock": "alice.podu.dev   CNAME   alice.github.io\n; optional\n_github-pages-challenge-alice.alice.podu.dev   TXT   \"abc123example\"",
+      "recordTypes": [
+        "CNAME",
+        "TXT"
+      ],
+      "records": [
+        {
+          "name": "@",
+          "type": "CNAME",
+          "value": "alice.github.io"
+        },
+        {
+          "name": "_github-pages-challenge-alice",
+          "optional": true,
+          "type": "TXT",
+          "value": "abc123example"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "In your repo, open Settings › Pages, enter "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": " under Custom domain and save."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Optional, protects against takeover: in your profile Settings › Pages, choose Add a domain. GitHub shows a TXT record named like "
+          },
+          {
+            "kind": "code",
+            "text": "_github-pages-challenge-alice"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ]
+      ],
+      "setupTitle": "At GitHub Pages first",
+      "slug": "github-pages",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "A CNAME to "
+        },
+        {
+          "kind": "code",
+          "text": "username.github.io"
+        },
+        {
+          "kind": "text",
+          "text": ", with an optional TXT record to verify the domain."
+        }
+      ],
+      "title": "Point your pod at GitHub Pages",
+      "troubleshooting": [
+        [
+          {
+            "kind": "text",
+            "text": "The CNAME points at "
+          },
+          {
+            "kind": "code",
+            "text": "alice.github.io/repo"
+          },
+          {
+            "kind": "text",
+            "text": ": drop the repository part."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Enforce HTTPS is greyed out: wait for GitHub to issue the certificate."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "The custom domain field is empty after a deploy from a workflow: set it again in Settings › Pages."
+          }
+        ]
+      ]
+    },
+    {
+      "description": "A CNAME to your service’s .onrender.com address. HTTPS is automatic.",
+      "group": "hosting",
+      "https": [
+        {
+          "kind": "text",
+          "text": "Automatic after Verify. Render redirects HTTP to HTTPS."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "Render verifies the domain and issues a certificate once your pod points at the service."
+        }
+      ],
+      "label": "Render",
+      "path": "/guides/render",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Claim the pod, then open it in My Pods and, under Point it, pick Render and use the service’s "
+          },
+          {
+            "kind": "code",
+            "text": ".onrender.com"
+          },
+          {
+            "kind": "text",
+            "text": " address. We create this record:"
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Once the pod is live, press Verify in Render."
+          }
+        ]
+      ],
+      "recordBlock": "alice.podu.dev   CNAME   yourservice.onrender.com",
+      "recordTypes": [
+        "CNAME"
+      ],
+      "records": [
+        {
+          "name": "@",
+          "type": "CNAME",
+          "value": "yourservice.onrender.com"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "Open your service, go to Settings › Custom Domains, choose Add Custom Domain, enter "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": " and save."
+          }
+        ]
+      ],
+      "setupTitle": "At Render first",
+      "slug": "render",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "A CNAME to your service’s "
+        },
+        {
+          "kind": "code",
+          "text": ".onrender.com"
+        },
+        {
+          "kind": "text",
+          "text": " address. HTTPS is automatic."
+        }
+      ],
+      "title": "Point your pod at Render",
+      "troubleshooting": [
+        [
+          {
+            "kind": "text",
+            "text": "Verify fails: the record may not have reached Render yet. Try again in a few minutes."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "A 502 error right after Verify: routing is still updating, wait a little."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Your workspace plan limits how many custom domains you can add."
+          }
+        ]
+      ]
+    },
+    {
+      "description": "A CNAME to your project’s .pages.dev address. Add the domain in Pages first.",
+      "group": "hosting",
+      "https": [
+        {
+          "kind": "text",
+          "text": "Automatic once Pages shows the domain as active."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "Add the domain in your Pages project before pointing your pod at it, or the pod won’t resolve."
+        }
+      ],
+      "label": "Cloudflare Pages",
+      "path": "/guides/cloudflare-pages",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Claim the pod, then open it in My Pods and, under Point it, pick Cloudflare Pages and use the project’s "
+          },
+          {
+            "kind": "code",
+            "text": ".pages.dev"
+          },
+          {
+            "kind": "text",
+            "text": " address. We create this record:"
+          }
+        ]
+      ],
+      "recordBlock": "alice.podu.dev   CNAME   yourproject.pages.dev",
+      "recordTypes": [
+        "CNAME"
+      ],
+      "records": [
+        {
+          "name": "@",
+          "type": "CNAME",
+          "value": "yourproject.pages.dev"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "Open Workers & Pages › your project › Custom domains › Set up a domain, enter "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": " and continue."
+          }
+        ]
+      ],
+      "setupTitle": "At Cloudflare Pages first",
+      "slug": "cloudflare-pages",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "A CNAME to your project’s "
+        },
+        {
+          "kind": "code",
+          "text": ".pages.dev"
+        },
+        {
+          "kind": "text",
+          "text": " address. Add the domain in Pages first."
+        }
+      ],
+      "title": "Point your pod at Cloudflare Pages",
+      "troubleshooting": [
+        [
+          {
+            "kind": "text",
+            "text": "Error 522: the domain wasn’t added in Pages before the record. Add it there now."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "You pointed the pod elsewhere and back: the domain goes inactive. Activate it again in Pages."
+          }
+        ]
+      ]
+    },
+    {
+      "description": "A CNAME to your .up.railway.app address plus a TXT record Railway needs. HTTPS is automatic.",
+      "group": "hosting",
+      "https": [
+        {
+          "kind": "text",
+          "text": "Automatic, usually within an hour of the domain verifying."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "Railway needs two records: the CNAME and a TXT record. With only the CNAME, the domain won’t verify."
+        }
+      ],
+      "label": "Railway",
+      "path": "/guides/railway",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Claim the pod, then open it in My Pods and, under Point it, pick Railway and paste the CNAME value."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Open the pod in My Pods. Under Verification, choose Add a verification record, pick Railway and paste the value. Podu sets the name for you."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Together they look like this:"
+          }
+        ]
+      ],
+      "recordBlock": "alice.podu.dev   CNAME   g05ns7.up.railway.app\n_railway-verify.alice.podu.dev   TXT   \"railway-verify=abc123example\"",
+      "recordTypes": [
+        "CNAME",
+        "TXT"
+      ],
+      "records": [
+        {
+          "name": "@",
+          "type": "CNAME",
+          "value": "g05ns7.up.railway.app"
+        },
+        {
+          "name": "_railway-verify",
+          "type": "TXT",
+          "value": "railway-verify=abc123example"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "Open your service, go to Settings › Public Networking and choose Custom Domain. Enter "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Railway shows a CNAME value and a TXT record, usually named "
+          },
+          {
+            "kind": "code",
+            "text": "_railway-verify"
+          },
+          {
+            "kind": "text",
+            "text": ". Use the copy buttons for both."
+          }
+        ]
+      ],
+      "setupTitle": "At Railway first",
+      "slug": "railway",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "A CNAME to your "
+        },
+        {
+          "kind": "code",
+          "text": ".up.railway.app"
+        },
+        {
+          "kind": "text",
+          "text": " address plus a TXT record Railway needs. HTTPS is automatic."
+        }
+      ],
+      "title": "Point your pod at Railway",
+      "troubleshooting": [
+        [
+          {
+            "kind": "text",
+            "text": "A 404 page: the TXT record is missing or mistyped. Copy it again with the copy button."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "The TXT value got cut short when pasting."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Still pending while "
+          },
+          {
+            "kind": "code",
+            "text": "dig"
+          },
+          {
+            "kind": "text",
+            "text": " shows both records: remove the domain in Railway and add it again."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "The Trial plan allows one custom domain."
+          }
+        ]
+      ]
+    },
+    {
+      "description": "A CNAME to the target Fly shows for your app. HTTPS is automatic.",
+      "group": "hosting",
+      "https": [
+        {
+          "kind": "text",
+          "text": "Automatic. Fly issues the certificate once the record resolves."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "Each Fly app has its own CNAME target. Ask Fly for it, then point your pod at it."
+        }
+      ],
+      "label": "Fly.io",
+      "path": "/guides/fly-io",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Claim the pod, then open it in My Pods and, under Point it, pick Fly.io and paste that target. We create this record:"
+          }
+        ]
+      ],
+      "recordBlock": "alice.podu.dev   CNAME   target-fly-shows.example",
+      "recordTypes": [
+        "CNAME"
+      ],
+      "records": [
+        {
+          "name": "@",
+          "type": "CNAME",
+          "value": "target-fly-shows.example"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "Run "
+          },
+          {
+            "kind": "code",
+            "text": "fly certs add alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": ", then "
+          },
+          {
+            "kind": "code",
+            "text": "fly certs setup alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": ". Or use the dashboard: your app › Certificates."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Copy the CNAME target Fly shows. Use exactly that value."
+          }
+        ]
+      ],
+      "setupTitle": "At Fly.io first",
+      "slug": "fly-io",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "A CNAME to the target Fly shows for your app. HTTPS is automatic."
+        }
+      ],
+      "title": "Point your pod at Fly.io",
+      "troubleshooting": [
+        [
+          {
+            "kind": "text",
+            "text": "Run "
+          },
+          {
+            "kind": "code",
+            "text": "fly certs check alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": " to see what Fly is waiting for."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "On a pod with A records, Fly also needs a TXT record named "
+          },
+          {
+            "kind": "code",
+            "text": "_fly-ownership"
+          },
+          {
+            "kind": "text",
+            "text": " with the value it shows, or follow Fly’s own instructions. Add it under Verification: pick Fly.io. See "
+          },
+          {
+            "href": "/guides/https",
+            "kind": "link",
+            "text": "the HTTPS guide"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Fly can’t use an "
+          },
+          {
+            "kind": "code",
+            "text": "_acme-challenge"
+          },
+          {
+            "kind": "text",
+            "text": " CNAME on a pod. Use the CNAME or the "
+          },
+          {
+            "kind": "code",
+            "text": "_fly-ownership"
+          },
+          {
+            "kind": "text",
+            "text": " TXT record instead."
+          }
+        ]
+      ]
+    },
+    {
+      "description": "A CNAME to codeberg.page plus a TXT record naming your repository. HTTPS is automatic.",
+      "group": "hosting",
+      "https": [
+        {
+          "kind": "text",
+          "text": "Automatic."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "Codeberg Pages needs a CNAME and a TXT record that says which repository may publish to your pod."
+        }
+      ],
+      "label": "Codeberg Pages",
+      "path": "/guides/codeberg-pages",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Claim the pod, then open it in My Pods and, under Point it, pick Codeberg Pages and use "
+          },
+          {
+            "kind": "code",
+            "text": "codeberg.page"
+          },
+          {
+            "kind": "text",
+            "text": " as the target."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Open the pod in My Pods. Under Verification, choose Add a verification record, pick Codeberg Pages and paste the value. Podu sets the name for you."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Together they look like this:"
+          }
+        ]
+      ],
+      "recordBlock": "alice.podu.dev   CNAME   codeberg.page\n_git-pages-repository.alice.podu.dev   TXT   \"https://codeberg.org/alice/pages.git\"",
+      "recordTypes": [
+        "CNAME",
+        "TXT"
+      ],
+      "records": [
+        {
+          "name": "@",
+          "type": "CNAME",
+          "value": "codeberg.page"
+        },
+        {
+          "name": "_git-pages-repository",
+          "type": "TXT",
+          "value": "https://codeberg.org/alice/pages.git"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "In your repository, open Settings › Webhooks and add the Pages webhook with "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": " as the site address."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Note your repository’s HTTPS clone address, ending in "
+          },
+          {
+            "kind": "code",
+            "text": ".git"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ]
+      ],
+      "setupTitle": "At Codeberg Pages first",
+      "slug": "codeberg-pages",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "A CNAME to "
+        },
+        {
+          "kind": "code",
+          "text": "codeberg.page"
+        },
+        {
+          "kind": "text",
+          "text": " plus a TXT record naming your repository. HTTPS is automatic."
+        }
+      ],
+      "title": "Point your pod at Codeberg Pages",
+      "troubleshooting": [
+        [
+          {
+            "kind": "text",
+            "text": "The TXT value must be the HTTPS clone address ending in "
+          },
+          {
+            "kind": "code",
+            "text": ".git"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Each pod needs its own webhook."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Podu names the TXT record "
+          },
+          {
+            "kind": "code",
+            "text": "_git-pages-repository"
+          },
+          {
+            "kind": "text",
+            "text": ", the name this way of publishing uses."
+          }
+        ]
+      ]
+    },
+    {
+      "description": "A CNAME to the value your Hashnode dashboard shows. HTTPS is automatic.",
+      "group": "hosting",
+      "https": [
+        {
+          "kind": "text",
+          "text": "Automatic once Hashnode sees the record."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "Put your Hashnode blog on your pod with one CNAME record."
+        }
+      ],
+      "label": "Hashnode",
+      "path": "/guides/hashnode",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Claim the pod, then open it in My Pods and, under Point it, pick Hashnode and paste that value. We create this record:"
+          }
+        ]
+      ],
+      "recordBlock": "alice.podu.dev   CNAME   hashnode.network",
+      "recordTypes": [
+        "CNAME"
+      ],
+      "records": [
+        {
+          "name": "@",
+          "type": "CNAME",
+          "value": "hashnode.network"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "In your blog dashboard, open the Domain tab and enter "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": ", without "
+          },
+          {
+            "kind": "code",
+            "text": "https://"
+          },
+          {
+            "kind": "text",
+            "text": ". Save it."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Copy the CNAME value the dashboard shows, usually "
+          },
+          {
+            "kind": "code",
+            "text": "hashnode.network"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ]
+      ],
+      "setupTitle": "At Hashnode first",
+      "slug": "hashnode",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "A CNAME to the value your Hashnode dashboard shows. HTTPS is automatic."
+        }
+      ],
+      "title": "Point your pod at Hashnode",
+      "troubleshooting": [
+        [
+          {
+            "kind": "text",
+            "text": "You entered the domain with "
+          },
+          {
+            "kind": "code",
+            "text": "https://"
+          },
+          {
+            "kind": "text",
+            "text": " or "
+          },
+          {
+            "kind": "code",
+            "text": "www"
+          },
+          {
+            "kind": "text",
+            "text": ": enter just "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "It can take up to 48 hours to show at Hashnode."
+          }
+        ]
+      ]
+    },
+    {
+      "description": "A CNAME to geo.surge.world, then publish to your pod name. HTTPS is automatic.",
+      "group": "hosting",
+      "https": [
+        {
+          "kind": "text",
+          "text": "Automatic. Surge issues a free certificate."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "Surge publishes a folder straight to your pod name from the command line."
+        }
+      ],
+      "label": "Surge",
+      "path": "/guides/surge",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Claim the pod, then open it in My Pods and, under Point it, pick Surge and use "
+          },
+          {
+            "kind": "code",
+            "text": "geo.surge.world"
+          },
+          {
+            "kind": "text",
+            "text": ". We create this record:"
+          }
+        ]
+      ],
+      "recordBlock": "alice.podu.dev   CNAME   geo.surge.world",
+      "recordTypes": [
+        "CNAME"
+      ],
+      "records": [
+        {
+          "name": "@",
+          "type": "CNAME",
+          "value": "geo.surge.world"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "Publish your site to the pod name: "
+          },
+          {
+            "kind": "code",
+            "text": "surge ./dist alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": ". Surge saves it in a "
+          },
+          {
+            "kind": "code",
+            "text": "CNAME"
+          },
+          {
+            "kind": "text",
+            "text": " file for next time."
+          }
+        ]
+      ],
+      "setupTitle": "At Surge first",
+      "slug": "surge",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "A CNAME to "
+        },
+        {
+          "kind": "code",
+          "text": "geo.surge.world"
+        },
+        {
+          "kind": "text",
+          "text": ", then publish to your pod name. HTTPS is automatic."
+        }
+      ],
+      "title": "Point your pod at Surge",
+      "troubleshooting": [
+        [
+          {
+            "kind": "text",
+            "text": "You published to a different name than your pod."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "The pod still points somewhere else: the name must point only at Surge."
+          }
+        ]
+      ]
+    },
+    {
+      "description": "One A record and a replit-verify TXT record on the pod name, so the pod uses A records. HTTPS is automatic.",
+      "group": "hosting",
+      "https": [
+        {
+          "kind": "text",
+          "text": "Automatic. Replit issues the certificate once it sees both records."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "Replit needs an A record and a TXT record on the same name. Both sit on the pod name itself, so the pod points at Replit with an A record, not a CNAME."
+        }
+      ],
+      "label": "Replit",
+      "path": "/guides/replit",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Claim the pod, then open it in My Pods and, under Point it, pick Own server and enter the one address Replit shows."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Then add the "
+          },
+          {
+            "kind": "code",
+            "text": "replit-verify="
+          },
+          {
+            "kind": "text",
+            "text": " value. Open the pod in My Pods. Under Verification, choose Add a verification record, pick Replit and paste the value. Podu sets the name for you. It sits on the pod name itself (TXT on the pod name), which needs A records. We create:"
+          }
+        ]
+      ],
+      "recordBlock": "alice.podu.dev   A   203.0.113.20\nalice.podu.dev   TXT   \"replit-verify=abc123example\"",
+      "recordTypes": [
+        "A",
+        "TXT"
+      ],
+      "records": [
+        {
+          "name": "@",
+          "type": "A",
+          "value": "203.0.113.20"
+        },
+        {
+          "name": "@",
+          "type": "TXT",
+          "value": "replit-verify=abc123example"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "In your Replit app, open Tools › Domains and choose Use a domain you already own. Enter "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": ". If Replit offers to set up DNS for you, choose to add the records yourself."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Replit shows an A record and a TXT record that starts with "
+          },
+          {
+            "kind": "code",
+            "text": "replit-verify="
+          },
+          {
+            "kind": "text",
+            "text": ". Copy both values."
+          }
+        ]
+      ],
+      "setupTitle": "At Replit first",
+      "slug": "replit",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "One A record and a "
+        },
+        {
+          "kind": "code",
+          "text": "replit-verify"
+        },
+        {
+          "kind": "text",
+          "text": " TXT record on the pod name, so the pod uses A records. HTTPS is automatic."
+        }
+      ],
+      "title": "Point your pod at Replit",
+      "troubleshooting": [
+        [
+          {
+            "kind": "text",
+            "text": "Keep only one A record on the pod, the one pointing at Replit. A second address makes verification fail."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Keep the TXT record for as long as you use the domain. Without it, the next certificate renewal fails."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Your pod uses a CNAME: TXT on the pod name needs A records. Under Point it, choose Change where it points and pick Own server first."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "A certificate error about too many certificates: see "
+          },
+          {
+            "href": "/guides/https",
+            "kind": "link",
+            "text": "the HTTPS guide"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ]
+      ]
+    },
+    {
+      "description": "One or two A records to your server’s public IPv4 address. You install HTTPS.",
+      "group": "hosting",
+      "https": [
+        {
+          "kind": "text",
+          "text": "You install it. Once the pod is live, request a certificate, for example "
+        },
+        {
+          "kind": "code",
+          "text": "sudo certbot --nginx -d alice.podu.dev"
+        },
+        {
+          "kind": "text",
+          "text": "."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "Point your pod at a public IPv4 address, then serve it over HTTPS with a free Let’s Encrypt certificate."
+        }
+      ],
+      "label": "Your own server",
+      "path": "/guides/own-server",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Claim the pod, then open it in My Pods and, under Point it, pick Own server and enter the address (or two, separated by a comma). We create:"
+          }
+        ]
+      ],
+      "recordBlock": "alice.podu.dev   A   203.0.113.10",
+      "recordTypes": [
+        "A"
+      ],
+      "records": [
+        {
+          "name": "@",
+          "type": "A",
+          "value": "203.0.113.10"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "Add "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": " as a server name in nginx, Caddy or Apache."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Note your server’s public IPv4 address. Private ranges are refused."
+          }
+        ]
+      ],
+      "setupTitle": "On your own server first",
+      "slug": "own-server",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "One or two A records to your server’s public IPv4 address. You install HTTPS."
+        }
+      ],
+      "title": "Point your pod at your own server",
+      "troubleshooting": [
+        [
+          {
+            "kind": "code",
+            "text": ".dev"
+          },
+          {
+            "kind": "text",
+            "text": " only loads over HTTPS. Plain "
+          },
+          {
+            "kind": "code",
+            "text": "http://"
+          },
+          {
+            "kind": "text",
+            "text": " links won’t open at all."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Check that ports 80 and 443 are open on the server’s firewall."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Podu supports IPv4 only. Use an A record, not an IPv6 address."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Port 80 closed? Get the certificate through DNS instead: see "
+          },
+          {
+            "href": "/guides/https",
+            "kind": "link",
+            "text": "the HTTPS guide"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ]
+      ]
+    },
+    {
+      "description": "Use a URL-prefix property and verify with an HTML file or meta tag. Works on any pod, no extra record.",
+      "group": "verification",
+      "https": [
+        {
+          "kind": "text",
+          "text": "The file or tag must load over HTTPS, so your site’s certificate must already work."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "Search Console can verify your pod without any DNS change. Choose a URL-prefix property and put Google’s file or tag on your site."
+        }
+      ],
+      "label": "Google Search Console",
+      "path": "/guides/google-search-console",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Nothing new to add. Your pod keeps pointing at your site, for example:"
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Want the whole pod as a Domain property instead? That needs a TXT record on the pod name, so the pod must point at your own server with A records: see the "
+          },
+          {
+            "href": "/guides/search-console-domain",
+            "kind": "link",
+            "text": "Domain property guide"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ]
+      ],
+      "recordBlock": "alice.podu.dev   CNAME   alice.github.io",
+      "recordTypes": [],
+      "records": [
+        {
+          "name": "@",
+          "type": "CNAME",
+          "value": "alice.github.io"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "In Search Console, add a property and choose URL prefix. Enter "
+          },
+          {
+            "kind": "code",
+            "text": "https://alice.podu.dev/"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Choose HTML file or HTML tag. Upload the file to the root of your site, or add the tag to your home page’s "
+          },
+          {
+            "kind": "code",
+            "text": "<head>"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Deploy your site, then press Verify."
+          }
+        ]
+      ],
+      "setupTitle": "At Google Search Console first",
+      "slug": "google-search-console",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Use a URL-prefix property and verify with an HTML file or meta tag. Works on any pod, no extra record."
+        }
+      ],
+      "title": "Verify your pod in Google Search Console",
+      "troubleshooting": [
+        [
+          {
+            "kind": "text",
+            "text": "You chose the Domain property on a pod with a CNAME: add a URL-prefix property instead."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "The file must load at "
+          },
+          {
+            "kind": "code",
+            "text": "https://alice.podu.dev/"
+          },
+          {
+            "kind": "text",
+            "text": " plus its file name."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Keep the file or tag in place, or you lose verification."
+          }
+        ]
+      ]
+    },
+    {
+      "description": "A google-site-verification TXT record on the pod name verifies the whole pod. For pods on A records.",
+      "group": "verification",
+      "https": [
+        {
+          "kind": "text",
+          "text": "Not affected. Verification only needs the TXT record."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "A Domain property covers every address on your pod, over http and https. Google verifies it only through DNS, with a TXT record on the pod name itself, so your pod must point at your own server with A records."
+        }
+      ],
+      "label": "Search Console Domain property",
+      "path": "/guides/search-console-domain",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Your pod must use A records: a CNAME can’t have other records beside it."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Open the pod in My Pods. Under Verification, choose Add a verification record, pick Google Search Console (Domain) and paste the value. Podu sets the name for you. It sits on the pod name itself. We create:"
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Back in Search Console, press Verify."
+          }
+        ]
+      ],
+      "recordBlock": "alice.podu.dev   A   203.0.113.10\nalice.podu.dev   TXT   \"google-site-verification=abc123example\"",
+      "recordTypes": [
+        "A",
+        "TXT"
+      ],
+      "records": [
+        {
+          "name": "@",
+          "type": "A",
+          "value": "203.0.113.10"
+        },
+        {
+          "name": "@",
+          "type": "TXT",
+          "value": "google-site-verification=abc123example"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "In Search Console, add a property and choose Domain. Enter "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": ", without "
+          },
+          {
+            "kind": "code",
+            "text": "https://"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Google shows a TXT record that starts with "
+          },
+          {
+            "kind": "code",
+            "text": "google-site-verification="
+          },
+          {
+            "kind": "text",
+            "text": ". Copy the value."
+          }
+        ]
+      ],
+      "setupTitle": "At Search Console Domain property first",
+      "slug": "search-console-domain",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "A "
+        },
+        {
+          "kind": "code",
+          "text": "google-site-verification"
+        },
+        {
+          "kind": "text",
+          "text": " TXT record on the pod name verifies the whole pod. For pods on A records."
+        }
+      ],
+      "title": "Verify your pod as a Search Console Domain property",
+      "troubleshooting": [
+        [
+          {
+            "kind": "text",
+            "text": "Your pod uses a CNAME: use a "
+          },
+          {
+            "href": "/guides/google-search-console",
+            "kind": "link",
+            "text": "URL-prefix property"
+          },
+          {
+            "kind": "text",
+            "text": " instead, verified with a file or tag."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Google can take a while to see the record. Wait a few minutes, then press Verify again."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Keep the TXT record in place, or you lose verification."
+          }
+        ]
+      ]
+    },
+    {
+      "description": "A TXT record on _atproto makes @alice.podu.dev your Bluesky handle.",
+      "group": "verification",
+      "https": [
+        {
+          "kind": "text",
+          "text": "Not affected. The handle only needs the TXT record."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "Turn your pod into your Bluesky handle with one TXT record."
+        }
+      ],
+      "label": "Bluesky",
+      "path": "/guides/bluesky",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Claim the pod and point it at your site, if you haven’t yet."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Open the pod in My Pods. Under Verification, choose Add a verification record, pick Bluesky handle and paste the value. Podu sets the name for you."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "We create:"
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Then press Verify DNS Record in Bluesky."
+          }
+        ]
+      ],
+      "recordBlock": "_atproto.alice.podu.dev   TXT   \"did=did:plc:abc123example\"",
+      "recordTypes": [
+        "TXT"
+      ],
+      "records": [
+        {
+          "name": "_atproto",
+          "type": "TXT",
+          "value": "did=did:plc:abc123example"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "In Bluesky, open Settings › Account › Handle and choose I have my own domain. Enter "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Copy the value Bluesky shows. It starts with "
+          },
+          {
+            "kind": "code",
+            "text": "did="
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ]
+      ],
+      "setupTitle": "At Bluesky first",
+      "slug": "bluesky",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "A TXT record on "
+        },
+        {
+          "kind": "code",
+          "text": "_atproto"
+        },
+        {
+          "kind": "text",
+          "text": " makes "
+        },
+        {
+          "kind": "code",
+          "text": "@alice.podu.dev"
+        },
+        {
+          "kind": "text",
+          "text": " your Bluesky handle."
+        }
+      ],
+      "title": "Use your pod as a Bluesky handle",
+      "troubleshooting": [
+        [
+          {
+            "kind": "text",
+            "text": "The value must start with "
+          },
+          {
+            "kind": "code",
+            "text": "did="
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Keep one "
+          },
+          {
+            "kind": "code",
+            "text": "_atproto"
+          },
+          {
+            "kind": "text",
+            "text": " value only. Two different values fail."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Removing the record later turns your handle back to the old one."
+          }
+        ]
+      ]
+    },
+    {
+      "description": "A TXT record on _discord shows your pod as a verified domain on your profile.",
+      "group": "verification",
+      "https": [
+        {
+          "kind": "text",
+          "text": "Not affected. The connection only needs the TXT record."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "Show your pod as a connected domain on your Discord profile with one TXT record."
+        }
+      ],
+      "label": "Discord",
+      "path": "/guides/discord",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Claim the pod and point it at your site, if you haven’t yet."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Open the pod in My Pods. Under Verification, choose Add a verification record, pick Discord and paste the value. Podu sets the name for you."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "We create:"
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Once the record is live, press Verify in Discord."
+          }
+        ]
+      ],
+      "recordBlock": "_discord.alice.podu.dev   TXT   \"dh=0123456789abcdef\"",
+      "recordTypes": [
+        "TXT"
+      ],
+      "records": [
+        {
+          "name": "_discord",
+          "type": "TXT",
+          "value": "dh=0123456789abcdef"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "In Discord, open User Settings › Connections, choose the domain option and enter "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Copy the whole value Discord shows. It starts with "
+          },
+          {
+            "kind": "code",
+            "text": "dh="
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ]
+      ],
+      "setupTitle": "At Discord first",
+      "slug": "discord",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "A TXT record on "
+        },
+        {
+          "kind": "code",
+          "text": "_discord"
+        },
+        {
+          "kind": "text",
+          "text": " shows your pod as a verified domain on your profile."
+        }
+      ],
+      "title": "Connect your pod to Discord",
+      "troubleshooting": [
+        [
+          {
+            "kind": "text",
+            "text": "Wait a few minutes and press Verify again."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Copy the whole value, including "
+          },
+          {
+            "kind": "code",
+            "text": "dh="
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ]
+      ]
+    },
+    {
+      "description": "Verify your pod for a GitHub organisation with a Custom TXT record. You type the name GitHub shows and paste the value.",
+      "group": "verification",
+      "https": [
+        {
+          "kind": "text",
+          "text": "Not affected. Verification only needs the TXT record."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "GitHub verifies a domain for an organisation with a TXT record. GitHub shows the name, like "
+        },
+        {
+          "kind": "code",
+          "text": "_github-challenge-yourorg"
+        },
+        {
+          "kind": "text",
+          "text": ", and the value. In Podu you add it as a Custom TXT record."
+        }
+      ],
+      "label": "GitHub organisation",
+      "path": "/guides/github-org-domain",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Open the pod in My Pods. Under Verification, choose Add a verification record and pick Custom TXT record."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "For TXT name, type only the first part of the name GitHub shows: the part that starts with an underscore, like "
+          },
+          {
+            "kind": "code",
+            "text": "_github-challenge-yourorg"
+          },
+          {
+            "kind": "text",
+            "text": ". If GitHub shows the full name ending in ."
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": ", leave that ending out."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Paste the value GitHub shows into TXT value and add the record. We create:"
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Back in GitHub, choose Continue verifying, then Verify. DNS changes can take a while, so try again later if it fails at first."
+          }
+        ]
+      ],
+      "recordBlock": "_github-challenge-yourorg.alice.podu.dev   TXT   \"abc123example\"",
+      "recordTypes": [
+        "TXT"
+      ],
+      "records": [
+        {
+          "name": "_github-challenge-yourorg",
+          "type": "TXT",
+          "value": "abc123example"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "In GitHub, open your organisation’s Settings. Under Security, open Verified and approved domains and choose Add a domain."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Enter "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": " and continue. GitHub shows a TXT record name and value. Keep the page open."
+          }
+        ]
+      ],
+      "setupTitle": "At GitHub organisation first",
+      "slug": "github-org-domain",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Verify your pod for a GitHub organisation with a Custom TXT record. You type the name GitHub shows and paste the value."
+        }
+      ],
+      "title": "GitHub organisation domains",
+      "troubleshooting": [
+        [
+          {
+            "kind": "text",
+            "text": "Verify fails: check that the TXT name is only the first part, without ."
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": ", and that the value has no extra spaces. Then wait a few minutes and try again."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Podu says the name must start with an underscore: copy the name exactly as GitHub shows it, including the underscore."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "For a GitHub Pages site on your own account, verify the pod in your profile instead. See the "
+          },
+          {
+            "href": "/guides/github-pages",
+            "kind": "link",
+            "text": "GitHub Pages guide"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ]
+      ]
+    },
+    {
+      "description": "Receive mail at your pod and forward it to your inbox. MX records on request, on a pod using A records.",
+      "group": "email",
+      "https": [
+        {
+          "kind": "text",
+          "text": "Not needed for forwarding. Your site on the same pod still needs its own certificate."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "ImprovMX forwards mail sent to your pod to an inbox you already have. Email (MX) records are added on request and checked by a person."
+        }
+      ],
+      "label": "ImprovMX",
+      "path": "/guides/improvmx",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Open the pod in My Pods and, under Email, choose Request email (MX). Enter "
+          },
+          {
+            "kind": "code",
+            "text": "mx1.improvmx.com"
+          },
+          {
+            "kind": "text",
+            "text": " (priority 10) and "
+          },
+          {
+            "kind": "code",
+            "text": "mx2.improvmx.com"
+          },
+          {
+            "kind": "text",
+            "text": " (priority 20), name ImprovMX as the provider and add a short note for the person who checks it, like what you will use it for."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "A person checks each request. Once it is approved, the pod has the MX records below."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "ImprovMX also suggests an SPF record, which helps with bounced mail. Once email is approved, open the pod in My Pods and, under Email, choose Add SPF, DMARC and DKIM. Paste "
+          },
+          {
+            "kind": "code",
+            "text": "v=spf1 include:spf.improvmx.com ~all"
+          },
+          {
+            "kind": "text",
+            "text": " into SPF on "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": " and save. Together:"
+          }
+        ]
+      ],
+      "recordBlock": "alice.podu.dev   A   203.0.113.10\nalice.podu.dev   MX   10 mx1.improvmx.com\nalice.podu.dev   MX   20 mx2.improvmx.com\n; optional\nalice.podu.dev   TXT   \"v=spf1 include:spf.improvmx.com ~all\"",
+      "recordTypes": [
+        "A",
+        "MX",
+        "TXT"
+      ],
+      "records": [
+        {
+          "name": "@",
+          "type": "A",
+          "value": "203.0.113.10"
+        },
+        {
+          "name": "@",
+          "type": "MX",
+          "value": "10 mx1.improvmx.com"
+        },
+        {
+          "name": "@",
+          "type": "MX",
+          "value": "20 mx2.improvmx.com"
+        },
+        {
+          "name": "@",
+          "optional": true,
+          "type": "TXT",
+          "value": "v=spf1 include:spf.improvmx.com ~all"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "Point your pod at your own server with A records. MX records can only sit next to A records, not a CNAME."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "In ImprovMX, add "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": " as a domain and set up an alias to your inbox."
+          }
+        ]
+      ],
+      "setupTitle": "At ImprovMX first",
+      "slug": "improvmx",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Receive mail at your pod and forward it to your inbox. MX records on request, on a pod using A records."
+        }
+      ],
+      "title": "Forward email from your pod with ImprovMX",
+      "troubleshooting": [
+        [
+          {
+            "kind": "text",
+            "text": "This covers receiving only. Sending through ImprovMX is a paid feature and isn’t covered here."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Check your setup with ImprovMX’s inspector at "
+          },
+          {
+            "kind": "code",
+            "text": "inspector.improvmx.com"
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Your pod uses a CNAME: point it at A records first, then send the request."
+          }
+        ]
+      ]
+    },
+    {
+      "description": "A verification TXT, MX records on request, then SPF and DKIM. On a pod using A records.",
+      "group": "email",
+      "https": [
+        {
+          "kind": "text",
+          "text": "Not needed for mail. Your site on the same pod still needs its own certificate."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "Zoho Mail gives your pod real mailboxes. Email (MX) records are added on request and checked by a person; SPF and DKIM follow once email is approved."
+        }
+      ],
+      "label": "Zoho Mail",
+      "path": "/guides/zoho-mail",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Verify first. Open the pod in My Pods. Under Verification, choose Add a verification record, pick Zoho Mail (domain check) and paste the value. Podu sets the name for you. Then press Verify in Zoho."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Ask for email. Open the pod in My Pods and, under Email, choose Request email (MX). Enter the mail servers Zoho shows with their priorities (10, 20 and 50), name Zoho Mail as the provider and add a short note for the person who checks it, like what you will use it for. A person checks each request."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Once email is approved, open the pod in My Pods and, under Email, choose Add SPF, DMARC and DKIM. Paste "
+          },
+          {
+            "kind": "code",
+            "text": "v=spf1 include:zoho.com ~all"
+          },
+          {
+            "kind": "text",
+            "text": " into SPF on "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": ". In Zoho, add a DKIM selector named "
+          },
+          {
+            "kind": "code",
+            "text": "zoho"
+          },
+          {
+            "kind": "text",
+            "text": ". In Podu, add a DKIM key, pick "
+          },
+          {
+            "kind": "code",
+            "text": "zoho"
+          },
+          {
+            "kind": "text",
+            "text": " as the selector and TXT key as the type, and paste the key. A DMARC value is optional. Then verify DKIM in Zoho. Together:"
+          }
+        ]
+      ],
+      "recordBlock": "alice.podu.dev   A   203.0.113.10\nalice.podu.dev   TXT   \"zoho-verification=zb12345678.zmverify.zoho.com\"\nalice.podu.dev   MX   10 mx.zoho.com\nalice.podu.dev   MX   20 mx2.zoho.com\nalice.podu.dev   MX   50 mx3.zoho.com\nalice.podu.dev   TXT   \"v=spf1 include:zoho.com ~all\"\nzoho._domainkey.alice.podu.dev   TXT   \"v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAexample\"\n; optional\n_dmarc.alice.podu.dev   TXT   \"v=DMARC1; p=none\"",
+      "recordTypes": [
+        "A",
+        "MX",
+        "TXT"
+      ],
+      "records": [
+        {
+          "name": "@",
+          "type": "A",
+          "value": "203.0.113.10"
+        },
+        {
+          "name": "@",
+          "type": "TXT",
+          "value": "zoho-verification=zb12345678.zmverify.zoho.com"
+        },
+        {
+          "name": "@",
+          "type": "MX",
+          "value": "10 mx.zoho.com"
+        },
+        {
+          "name": "@",
+          "type": "MX",
+          "value": "20 mx2.zoho.com"
+        },
+        {
+          "name": "@",
+          "type": "MX",
+          "value": "50 mx3.zoho.com"
+        },
+        {
+          "name": "@",
+          "type": "TXT",
+          "value": "v=spf1 include:zoho.com ~all"
+        },
+        {
+          "name": "zoho._domainkey",
+          "type": "TXT",
+          "value": "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAexample"
+        },
+        {
+          "name": "_dmarc",
+          "optional": true,
+          "type": "TXT",
+          "value": "v=DMARC1; p=none"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "Point your pod at your own server with A records. MX and TXT on the pod name can only sit next to A records, not a CNAME."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "In Zoho Mail, add "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": " as your domain and choose the TXT method to verify it. Zoho shows a value that starts with "
+          },
+          {
+            "kind": "code",
+            "text": "zoho-verification="
+          },
+          {
+            "kind": "text",
+            "text": "."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Note the MX records Zoho shows for your account. They depend on the data centre your account is in; the ones below are an example."
+          }
+        ]
+      ],
+      "setupTitle": "At Zoho Mail first",
+      "slug": "zoho-mail",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "A verification TXT, MX records on request, then SPF and DKIM. On a pod using A records."
+        }
+      ],
+      "title": "Send and receive email at your pod with Zoho Mail",
+      "troubleshooting": [
+        [
+          {
+            "kind": "text",
+            "text": "Verification fails: the "
+          },
+          {
+            "kind": "code",
+            "text": "zoho-verification="
+          },
+          {
+            "kind": "text",
+            "text": " value must sit on the pod name itself (TXT on the pod name), so pick Zoho Mail (domain check). Your pod needs A records for that."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Use the MX values Zoho shows for your account. They differ between data centres."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Only one SPF record is allowed on the pod name. If you use another mail service too, combine them into one value."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "DKIM keys are long. Paste the whole key as one value, without quotes or line breaks."
+          }
+        ]
+      ]
+    },
+    {
+      "description": "Delegate your pod to your own DNS provider. On request, checked by a person.",
+      "group": "advanced",
+      "https": [
+        {
+          "kind": "text",
+          "text": "Up to you. Your provider now answers for the pod and everything under it."
+        }
+      ],
+      "intro": [
+        {
+          "kind": "text",
+          "text": "Own nameservers are available on request. Claim your pod first, then ask for delegation from its page in My Pods. A person checks each request."
+        }
+      ],
+      "label": "Own nameservers",
+      "path": "/guides/nameservers",
+      "podu": [
+        [
+          {
+            "kind": "text",
+            "text": "Claim "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": ". You don’t need to point it at a host first, but send the request soon: a pod must be pointed, or have its nameservers approved, within 14 days of the claim."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Open the pod in My Pods and, under Nameservers, choose Request own nameservers. Paste them and add a short note for the person who checks it, like what you will use it for."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Once approved, NS replaces all other records on the pod:"
+          }
+        ]
+      ],
+      "recordBlock": "alice.podu.dev   NS   ns1.example.com\nalice.podu.dev   NS   ns2.example.com",
+      "recordTypes": [
+        "NS"
+      ],
+      "records": [
+        {
+          "name": "@",
+          "type": "NS",
+          "value": "ns1.example.com"
+        },
+        {
+          "name": "@",
+          "type": "NS",
+          "value": "ns2.example.com"
+        }
+      ],
+      "setup": [
+        [
+          {
+            "kind": "text",
+            "text": "Add "
+          },
+          {
+            "kind": "pod",
+            "name": "alice",
+            "text": "alice.podu.dev"
+          },
+          {
+            "kind": "text",
+            "text": " as a zone. The provider shows you 2 or more nameservers."
+          }
+        ]
+      ],
+      "setupTitle": "At your DNS provider",
+      "slug": "nameservers",
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Delegate your pod to your own DNS provider. On request, checked by a person."
+        }
+      ],
+      "title": "Use your own nameservers",
+      "troubleshooting": [
+        [
+          {
+            "kind": "text",
+            "text": "Add the zone at your provider before you send the request."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "The rules still apply to everything you publish under the pod."
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "text": "Want normal records again? Under Point it, choose Point it at a host instead. Different nameservers need a new request."
+          }
+        ]
+      ]
+    }
+  ],
+  "https": {
+    "description": "Who issues the certificate for your podu.dev pod: your host does it for you, or you get one on your own server with certbot. Podu never holds certificates or keys.",
+    "hosts": [
+      {
+        "guide": "vercel",
+        "label": "Vercel",
+        "text": [
+          {
+            "kind": "text",
+            "text": "Issues the certificate automatically once it has verified the domain."
+          }
+        ]
+      },
+      {
+        "guide": "netlify",
+        "label": "Netlify",
+        "text": [
+          {
+            "kind": "text",
+            "text": "Issues a Let’s Encrypt certificate automatically and renews it. Check its status under Domain management › HTTPS."
+          }
+        ]
+      },
+      {
+        "guide": "github-pages",
+        "label": "GitHub Pages",
+        "text": [
+          {
+            "kind": "text",
+            "text": "Requests a Let’s Encrypt certificate once its DNS check passes. Then tick Enforce HTTPS in Settings › Pages; the option can take up to 24 hours to appear."
+          }
+        ]
+      },
+      {
+        "guide": "render",
+        "label": "Render",
+        "text": [
+          {
+            "kind": "text",
+            "text": "Creates and renews the certificate automatically, and redirects HTTP to HTTPS."
+          }
+        ]
+      },
+      {
+        "guide": "cloudflare-pages",
+        "label": "Cloudflare Pages",
+        "text": [
+          {
+            "kind": "text",
+            "text": "Cloudflare issues the certificate once the domain shows as active in your Pages project."
+          }
+        ]
+      },
+      {
+        "guide": "railway",
+        "label": "Railway",
+        "text": [
+          {
+            "kind": "text",
+            "text": "Generates a Let’s Encrypt certificate once the domain is set up, and renews it before it runs out."
+          }
+        ]
+      },
+      {
+        "guide": "fly-io",
+        "label": "Fly.io",
+        "text": [
+          {
+            "kind": "text",
+            "text": "Issues a Let’s Encrypt certificate once the record resolves. On a pod with A records, Fly also needs the "
+          },
+          {
+            "kind": "code",
+            "text": "_fly-ownership"
+          },
+          {
+            "kind": "text",
+            "text": " TXT record it shows, or follow Fly’s own instructions."
+          }
+        ]
+      }
+    ],
+    "hostsIntro": [
+      {
+        "kind": "text",
+        "text": "These hosts issue and renew a certificate for "
+      },
+      {
+        "kind": "pod",
+        "name": "alice",
+        "text": "alice.podu.dev"
+      },
+      {
+        "kind": "text",
+        "text": " on their own, once your pod points at them:"
+      }
+    ],
+    "hostsOutro": [
+      {
+        "kind": "text",
+        "text": "Every "
+      },
+      {
+        "href": "/guides",
+        "kind": "link",
+        "text": "host guide"
+      },
+      {
+        "kind": "text",
+        "text": " has an HTTPS note for its host."
+      }
+    ],
+    "hostsTitle": "Your host issues it",
+    "intro": [
+      {
+        "kind": "code",
+        "text": ".dev"
+      },
+      {
+        "kind": "text",
+        "text": " names only load over HTTPS, so every pod needs a certificate. Podu doesn’t issue one: your host does, or you do on your own server."
+      }
+    ],
+    "keys": [
+      "Podu never issues, stores or sees certificates or private keys.",
+      "Podu only publishes the DNS records you set. The certificate and its key stay with your host or on your server."
+    ],
+    "keysTitle": "Podu and your keys",
+    "ownServer": {
+      "intro": [
+        {
+          "kind": "text",
+          "text": "When your pod points at your own server with A records, the certificate is yours to get. Let’s Encrypt issues free ones, and certbot is the usual tool. The private key stays on your server."
+        }
+      ],
+      "steps": [
+        {
+          "body": [
+            [
+              {
+                "kind": "text",
+                "text": "Open port 80. Certbot puts a file on your web server, Let’s Encrypt fetches it, and the certificate is issued."
+              }
+            ],
+            [
+              {
+                "kind": "text",
+                "text": "For nginx: "
+              },
+              {
+                "kind": "code",
+                "text": "sudo certbot --nginx -d alice.podu.dev"
+              },
+              {
+                "kind": "text",
+                "text": ". Most certbot installs renew the certificate on their own."
+              }
+            ]
+          ],
+          "title": "HTTP-01, the usual way"
+        },
+        {
+          "body": [
+            [
+              {
+                "kind": "text",
+                "text": "Run your ACME client with the DNS challenge, for example "
+              },
+              {
+                "kind": "code",
+                "text": "sudo certbot certonly --manual --preferred-challenges dns -d alice.podu.dev"
+              },
+              {
+                "kind": "text",
+                "text": ". It shows a value for a TXT record named "
+              },
+              {
+                "kind": "code",
+                "text": "_acme-challenge"
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ],
+            [
+              {
+                "kind": "text",
+                "text": "Open the pod in My Pods. Under Verification, choose Add a verification record, pick Let’s Encrypt DNS-01 (_acme-challenge) and paste the value. Podu sets the name for you. It is live in about a minute; check with "
+              },
+              {
+                "kind": "code",
+                "text": "dig +short TXT _acme-challenge.alice.podu.dev"
+              },
+              {
+                "kind": "text",
+                "text": ", then let the client continue."
+              }
+            ],
+            [
+              {
+                "kind": "text",
+                "text": "Each renewal asks for a new value: remove the old one and add the new one."
+              }
+            ]
+          ],
+          "recordBlock": "_acme-challenge.alice.podu.dev   TXT   \"qLmV0dA1Pz3kX7rT2bN8yW5cH4eJ6sG9uF1oI0vK-_Q\"",
+          "records": [
+            {
+              "name": "_acme-challenge",
+              "type": "TXT",
+              "value": "qLmV0dA1Pz3kX7rT2bN8yW5cH4eJ6sG9uF1oI0vK-_Q"
+            }
+          ],
+          "title": "DNS-01, when port 80 is closed"
+        },
+        {
+          "body": [
+            [
+              {
+                "kind": "text",
+                "text": "Let’s Encrypt can also check your server over port 443. Few ACME clients support this; Caddy uses it by default, next to HTTP-01."
+              }
+            ]
+          ],
+          "title": "TLS-ALPN-01, on port 443"
+        }
+      ],
+      "title": "On your own server"
+    },
+    "path": "/guides/https",
+    "title": "HTTPS for your pod",
+    "troubleshooting": [
+      [
+        {
+          "kind": "text",
+          "text": "A certificate error right after you claim: your host issues the certificate once it sees the record. That usually takes a few minutes."
+        }
+      ],
+      [
+        {
+          "kind": "text",
+          "text": "An error about too many certificates: Let’s Encrypt limits how many new certificates can be issued for one registered domain each week, and all pods share the limit for podu.dev. Wait a day or two and try again."
+        }
+      ],
+      [
+        {
+          "kind": "text",
+          "text": "DNS-01 fails: check that you picked Let’s Encrypt DNS-01 (_acme-challenge) and pasted the value exactly as the client shows it, without quotes."
+        }
+      ],
+      [
+        {
+          "kind": "code",
+          "text": ".dev"
+        },
+        {
+          "kind": "text",
+          "text": " only loads over HTTPS. A plain "
+        },
+        {
+          "kind": "code",
+          "text": "http://"
+        },
+        {
+          "kind": "text",
+          "text": " link won’t open, even before the certificate is ready."
+        }
+      ]
+    ]
+  },
+  "index": {
+    "callout": [
+      {
+        "kind": "text",
+        "text": "Every pod needs HTTPS: "
+      },
+      {
+        "kind": "code",
+        "text": ".dev"
+      },
+      {
+        "kind": "text",
+        "text": " names only load over HTTPS. Read "
+      },
+      {
+        "href": "/guides/https",
+        "kind": "link",
+        "text": "HTTPS for your pod"
+      },
+      {
+        "kind": "text",
+        "text": " to see who issues the certificate."
+      }
+    ],
+    "description": "Step-by-step guides to point your free podu.dev pod at Vercel, Netlify, GitHub Pages, Render, Cloudflare Pages, Railway, Fly.io, Replit and more, verify it with Bluesky, Discord, GitHub or Search Console, get email, and set up HTTPS.",
+    "lead": "Claim a name first: it’s yours at once, and you point it from its page. Point it within 14 days or it’s released. Each guide shows what to set up at your host, the exact record we create, and what to check if it doesn’t work.",
+    "path": "/guides",
+    "stillStuck": {
+      "after": ".",
+      "before": "Still stuck? Write to",
+      "link": {
+        "href": "mailto:support@podu.dev",
+        "text": "support@podu.dev"
+      }
+    },
+    "title": "Host guides",
+    "trouble": [
+      [
+        {
+          "kind": "text",
+          "text": "Check the record: "
+        },
+        {
+          "kind": "code",
+          "text": "dig +short alice.podu.dev"
+        },
+        {
+          "kind": "text",
+          "text": ". No answer means it’s still setting up: check its status in "
+        },
+        {
+          "href": "https://dash.podu.dev/pods",
+          "kind": "link",
+          "text": "My Pods"
+        },
+        {
+          "kind": "text",
+          "text": "."
+        }
+      ],
+      [
+        {
+          "kind": "text",
+          "text": "A certificate error usually clears within 15 minutes, once your host sees the record. See "
+        },
+        {
+          "href": "/guides/https",
+          "kind": "link",
+          "text": "HTTPS for your pod"
+        },
+        {
+          "kind": "text",
+          "text": "."
+        }
+      ],
+      [
+        {
+          "kind": "code",
+          "text": ".dev"
+        },
+        {
+          "kind": "text",
+          "text": " only loads over HTTPS. Plain "
+        },
+        {
+          "kind": "code",
+          "text": "http://"
+        },
+        {
+          "kind": "text",
+          "text": " links won’t open."
+        }
+      ],
+      [
+        {
+          "kind": "text",
+          "text": "Menu names at your host may differ slightly from these guides."
+        }
+      ]
+    ],
+    "troubleTitle": "Not working yet?"
+  },
+  "oldHashes": {
+    "cloudflare-pages": "cloudflare-pages",
+    "github-pages": "github-pages",
+    "nameservers": "nameservers",
+    "netlify": "netlify",
+    "render": "render",
+    "server": "own-server",
+    "vercel": "vercel"
+  },
+  "page": {
+    "allGuides": "All guides",
+    "claim": {
+      "href": "https://dash.podu.dev/claim",
+      "text": "Claim a pod"
+    },
+    "copy": {
+      "done": "Copied",
+      "failed": "Couldn’t copy. The value is selected, so you can copy it yourself.",
+      "idle": "Copy value"
+    },
+    "httpsTitle": "HTTPS",
+    "inPodu": "In Podu",
+    "moreHttps": [
+      {
+        "kind": "text",
+        "text": "More on certificates: "
+      },
+      {
+        "href": "/guides/https",
+        "kind": "link",
+        "text": "HTTPS for your pod"
+      },
+      {
+        "kind": "text",
+        "text": "."
+      }
+    ],
+    "onThisPage": "On this page",
+    "pager": {
+      "label": "More guides",
+      "next": "Next",
+      "previous": "Previous"
+    },
+    "stillStuck": {
+      "after": ".",
+      "before": "Still stuck? Write to",
+      "link": {
+        "href": "mailto:support@podu.dev",
+        "text": "support@podu.dev"
+      }
+    },
+    "troubleTitle": "It doesn’t work?"
+  }
+}

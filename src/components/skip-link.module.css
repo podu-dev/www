@@ -1,0 +1,9 @@
+/* Off screen until focused, then a pill over the top-left corner. */
+.skip {
+  position: absolute; left: var(--gutter); top: var(--space-2); z-index: 50;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-5);
+  border-radius: var(--radius-pill); background: var(--ink); color: var(--paper);
+  font: 600 var(--text-small)/1 var(--body); text-decoration: none;
+  transform: translateY(calc(-100% - var(--space-4)));
+}
+.skip:focus, .skip:focus-visible { transform: none; }

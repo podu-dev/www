@@ -1,0 +1,136 @@
+/*
+ * /faq. Podu tokens only: no shadows, no gradients; hairlines and
+ * space separate. Pills for the search field and the topic chips; the questions are native disclosures styled like the
+ * home page's questions (plus that turns into a cross, hairlines, 60px rows).
+ */
+
+.page {
+  max-width: var(--container); margin: 0 auto; min-width: 0;
+  padding: var(--space-10) var(--gutter) var(--space-16);
+}
+@media (min-width: 820px) { .page { padding-top: var(--space-16); padding-bottom: calc(var(--space-16) + var(--space-8)); } }
+
+/* Head: h1 + lede, then the search field (beside them, aligned to the lede's foot, from 1024px). */
+.top { display: grid; gap: var(--space-6); min-width: 0; }
+.intro { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.title { font-size: clamp(36px, 3.2vw + 20px, 56px); line-height: 1.05; }
+.lede { color: var(--muted); max-width: var(--measure-lede); font-size: clamp(17px, 0.5vw + 15px, 19px); line-height: 1.55; }
+/* Inline links: a 44px tall hit area without changing the line height. */
+.lede a, .answer p a, .more a, .none a { display: inline-block; padding: 11px 0; margin: -11px 0; }
+
+/* Search: the site's field language (pill, 1.5px edge, focus-within ring), quieter than the home and lookup fields. */
+.search {
+  --edge: color-mix(in srgb, var(--muted) 45%, var(--paper));
+  display: flex; align-items: center; gap: var(--space-3); min-width: 0; min-height: 52px;
+  padding: 0 var(--space-5); background: var(--field); border: 1.5px solid var(--edge); border-radius: var(--radius-pill);
+  cursor: text; transition: border-color var(--motion) var(--ease);
+}
+.search:hover { border-color: color-mix(in srgb, var(--muted) 75%, var(--paper)); }
+.search:focus-within { outline: 2px solid var(--bridge); outline-offset: 2px; }
+.searchIcon { flex: none; color: var(--muted); }
+.searchInput {
+  flex: 1; min-width: 0; min-height: 48px; border: 0; padding: 0; margin: 0; background: transparent;
+  color: var(--ink); font: 400 var(--text-body)/1.4 var(--body);
+}
+.searchInput:focus, .searchInput:focus-visible { outline: none; }
+.searchInput::placeholder { color: var(--muted); opacity: 1; }
+/* No native clear button (its colour and size don't follow the tokens); Escape still clears the field. */
+.searchInput::-webkit-search-cancel-button, .searchInput::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+/* Until the script runs the field does nothing: it keeps its place (no layout shift) but isn't shown. */
+.search[data-pending] { visibility: hidden; }
+
+/* Body: topics, then the questions. Side list from 1024px; scrolling chips below. The questions' hairlines end where the
+   search field and the header end (answers keep their own measure). */
+/* Below 1024px the chips sit above the first group as far as the groups are apart (the groups' gap), so the first
+   heading keeps the same rhythm as the rest. */
+.body { display: grid; gap: var(--space-12); margin-top: var(--space-8); min-width: 0; }
+.side { min-width: 0; }
+.main { display: flex; flex-direction: column; gap: var(--space-10); min-width: 0; }
+/* Without JavaScript (no search or chips, OpenWithoutJs): the first group sits below the lede as far as the groups are
+   apart (32px margin + 16px). From 1024px the margin alone is that far. */
+@media (max-width: 1023px) { .main { --nojs-gap: var(--space-4); } }
+
+/* Topic chips (phones and tablets): one row that scrolls on its own, edge to edge; the page never scrolls sideways.
+   From 1024px a side list whose current and hover markers are pills, like the header's current section. */
+.topics {
+  display: flex; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+  margin: 0 calc(-1 * var(--gutter)); padding: 2px var(--gutter) 4px; scroll-padding-inline: var(--gutter);
+}
+.topics::-webkit-scrollbar { display: none; }
+/* From 640px every chip fits on two rows at most: they wrap instead of scrolling, so none is cut off mid-word. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .topics { flex-wrap: wrap; overflow-x: visible; scroll-snap-type: none; margin: 0; padding: 0; }
+}
+.topic {
+  flex: none; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px;
+  padding: 0 var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-pill); background: transparent;
+  color: var(--ink); font: 500 var(--text-small)/1.2 var(--body); text-decoration: none; white-space: nowrap;
+  cursor: pointer; scroll-snap-align: start;
+  transition: background-color var(--motion) var(--ease), border-color var(--motion) var(--ease), color var(--motion) var(--ease);
+}
+.topic:hover { border-color: var(--muted); }
+.topic[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); font-weight: 600; }
+.topic:focus-visible { outline-offset: 2px; }
+.count { display: none; font-size: var(--text-xs); font-weight: 500; font-variant-numeric: tabular-nums; color: var(--muted); }
+.topic[aria-pressed='true'] .count { color: inherit; opacity: 0.75; }
+
+@media (min-width: 1024px) {
+  .top { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); column-gap: var(--space-16); align-items: end; }
+  .body { grid-template-columns: 232px minmax(0, 1fr); gap: var(--space-16); margin-top: var(--space-12); }
+  /* The side list stays in view while the questions scroll. */
+  .side { position: sticky; top: calc(var(--header-h) + var(--space-6)); align-self: start; }
+  .topics { flex-direction: column; gap: var(--space-1); overflow: visible; margin: 0; padding: 0; scroll-snap-type: none; }
+  .topic {
+    justify-content: space-between; white-space: normal; text-align: left; line-height: 1.35;
+    padding: var(--space-2) var(--space-4); border-color: transparent; border-radius: var(--radius-pill); font-size: var(--text-small);
+  }
+  .topic:hover { border-color: transparent; background: var(--surface); }
+  .topic[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); }
+  .count { display: inline; }
+}
+
+/* Groups: an h2 per topic, then the questions between hairlines. */
+.groups { display: flex; flex-direction: column; gap: var(--space-12); min-width: 0; }
+.group { min-width: 0; scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
+.groupTitle { font-size: var(--text-h2); margin-bottom: var(--space-2); }
+.items { border-top: 1px solid var(--line); }
+
+/* Without the script, /faq#<id> still shows that answer where the browser supports ::details-content (the script
+   opens it properly once it runs and drops data-pending). Browsers without it skip this rule. */
+.groups[data-pending] .qa:target::details-content { content-visibility: visible; display: block; }
+.groups[data-pending] .qa:target .icon { transform: rotate(45deg); }
+
+/* Questions: native disclosures, as on the home page. */
+.qa { border-bottom: 1px solid var(--line); }
+.summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  min-height: 60px; padding: var(--space-3) 0; cursor: pointer; list-style: none;
+  font-weight: 600; font-size: var(--text-body); line-height: 1.45; border-radius: var(--radius-sm);
+}
+.summary::-webkit-details-marker { display: none; }
+.summary:hover > span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.icon { flex: none; color: var(--muted); transition: transform var(--motion) var(--ease); }
+.qa[open] .icon { transform: rotate(45deg); }
+.answer {
+  display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start;
+  padding: 0 var(--space-10) var(--space-5) 0; max-width: calc(var(--measure) + var(--space-10)); min-width: 0;
+}
+.answer p { color: var(--ink); }
+/* "Link to this answer": small and quiet, a full 44px row. */
+.self {
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: calc(-1 * var(--space-2));
+  font-size: var(--text-small); color: var(--muted); text-decoration-color: color-mix(in srgb, var(--muted) 50%, transparent);
+}
+.self:hover { color: var(--bridge); text-decoration-color: currentColor; }
+
+@media (max-width: 639px) {
+  .answer { padding-right: 0; }
+}
+
+/* No match: a quiet dashed panel. */
+.none {
+  padding: var(--space-6); border: 1.5px dashed color-mix(in srgb, var(--muted) 45%, var(--paper)); border-radius: var(--radius-lg);
+  color: var(--muted); max-width: var(--measure);
+}
+
+.more { color: var(--muted); max-width: var(--measure); }

@@ -1,0 +1,186 @@
+{
+  "chrome": {
+    "breadcrumb": "Breadcrumb",
+    "footerNav": "Footer",
+    "home": "Podu home",
+    "launchNotice": "Launch notice",
+    "mainNav": "Main",
+    "menu": "Menu",
+    "skipLink": "Skip to content"
+  },
+  "claim": {
+    "href": "https://dash.podu.dev/claim",
+    "label": "Claim your pod",
+    "short": "Claim"
+  },
+  "contacts": {
+    "abuse": "abuse@podu.dev",
+    "legal": "legal@podu.dev",
+    "privacy": "privacy@podu.dev",
+    "security": "security@podu.dev",
+    "support": "support@podu.dev"
+  },
+  "description": "Get a free subdomain like yourname.podu.dev and point it at Vercel, Netlify, GitHub Pages, Render, Cloudflare Pages or your own server. Free forever, HTTPS-only .dev.",
+  "earlyAccessNote": "Early access: up to 2 pods each until 9 February 2027, then 5.",
+  "footer": {
+    "description": "Your pod on the internet.",
+    "github": {
+      "href": "https://github.com/podu-dev",
+      "label": "GitHub"
+    },
+    "groups": [
+      {
+        "links": [
+          {
+            "href": "/#how",
+            "label": "How it works"
+          },
+          {
+            "href": "/guides",
+            "label": "Host guides"
+          },
+          {
+            "href": "/lookup",
+            "label": "Look up a pod"
+          },
+          {
+            "href": "/faq",
+            "label": "FAQ"
+          }
+        ],
+        "title": "Product"
+      },
+      {
+        "links": [
+          {
+            "href": "/rules",
+            "label": "Rules"
+          },
+          {
+            "href": "/acceptable-use",
+            "label": "Acceptable use"
+          },
+          {
+            "href": "/terms",
+            "label": "Terms"
+          },
+          {
+            "href": "/privacy",
+            "label": "Privacy"
+          },
+          {
+            "href": "/security",
+            "label": "Security"
+          },
+          {
+            "href": "/abuse",
+            "label": "Report abuse"
+          }
+        ],
+        "title": "Rules and policies"
+      }
+    ],
+    "links": [
+      {
+        "href": "/faq",
+        "label": "FAQ"
+      },
+      {
+        "href": "/terms",
+        "label": "Terms"
+      },
+      {
+        "href": "/privacy",
+        "label": "Privacy"
+      },
+      {
+        "href": "/acceptable-use",
+        "label": "Acceptable use"
+      },
+      {
+        "href": "/abuse",
+        "label": "Abuse"
+      },
+      {
+        "href": "/security",
+        "label": "Security"
+      }
+    ],
+    "note": "Open source (MIT). Policies CC BY 4.0. Every pod is a public record in Look up."
+  },
+  "launchDate": "9 February 2027",
+  "limits": {
+    "changesPerHour": 10,
+    "earlyAccessPods": 2,
+    "minAccountAgeDays": 30,
+    "podsPerUser": 5
+  },
+  "locale": "en_GB",
+  "name": "Podu",
+  "nav": [
+    {
+      "href": "/#how",
+      "label": "How it works"
+    },
+    {
+      "href": "/guides",
+      "label": "Host guides"
+    },
+    {
+      "href": "/lookup",
+      "label": "Look up a pod"
+    },
+    {
+      "href": "/rules",
+      "label": "Rules"
+    },
+    {
+      "href": "https://dash.podu.dev/pods",
+      "label": "My Pods"
+    }
+  ],
+  "notFound": {
+    "heading": "This page could not be found.",
+    "home": {
+      "href": "/",
+      "text": "Podu home"
+    },
+    "lookup": {
+      "href": "/lookup",
+      "text": "Look up a pod"
+    },
+    "text": "Check the address, or look up a pod by its name.",
+    "title": "Page not found"
+  },
+  "officialNames": [
+    "www.podu.dev",
+    "dash.podu.dev",
+    "podu.dev"
+  ],
+  "ogImage": {
+    "alt": "Podu: your pod on the internet. yourname.podu.dev",
+    "height": 630,
+    "url": "/podu-social-card.png",
+    "width": 1200
+  },
+  "operator": {
+    "address": "Suite 501, Level 4, Mahabub Plaza, Indira Road, Farmgate C/A, Tejgaon, Dhaka-1215, Bangladesh",
+    "name": "Instructorium",
+    "place": "Dhaka, Bangladesh"
+  },
+  "origin": "https://www.podu.dev",
+  "policiesUpdated": "2026-11-26",
+  "securityTxtExpires": "2027-11-01T00:00:00.000Z",
+  "shareDescription": "Point yourname.podu.dev at Vercel, Netlify, GitHub Pages, Render, Cloudflare Pages or your own server. Free forever.",
+  "signIn": {
+    "href": "https://dash.podu.dev/signin",
+    "label": "Sign in"
+  },
+  "title": "Podu: free subdomains for developers",
+  "twitterDescription": "Point yourname.podu.dev at any host. Free forever.",
+  "urls": {
+    "appRepo": "https://github.com/podu-dev/app",
+    "ccBy": "https://creativecommons.org/licenses/by/4.0/",
+    "githubOrg": "https://github.com/podu-dev"
+  }
+}
