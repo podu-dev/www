@@ -4,7 +4,7 @@ import { NOJS_OPEN, OpenWithoutJs } from '@/components/open-without-js';
 import { Rich } from '@/components/rich';
 import { SmartLink } from '@/components/smart-link';
 import { HOME, LOOKUP, SITE } from '@/content';
-import { pageMetadata } from '@/lib/seo';
+import { homeJsonLd, jsonLd, pageMetadata } from '@/lib/seo';
 import { ExamplePod } from './_home/example-pod';
 import { HeroPod } from './_home/hero-pod';
 import { HostChips } from './_home/host-chips';
@@ -12,6 +12,8 @@ import { NameChecker } from './_home/name-checker';
 import s from './_home/home.module.css';
 
 export const metadata = pageMetadata({ path: '/' });
+
+const homeLd = jsonLd(homeJsonLd());
 
 function PlusIcon() {
   return (
@@ -24,6 +26,7 @@ function PlusIcon() {
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: homeLd }} />
       <section className={s.hero} aria-labelledby="hero-title">
         <h1 id="hero-title" className={s.heroTitle}>
           {HOME.hero.title}

@@ -1,14 +1,14 @@
 {
   "files": [
     {
-      "bytes": 1958,
+      "bytes": 1959,
       "name": "checker.json",
-      "sha256": "7320eb60b7c6ee953407ca1dd416657c1b0709749fa85ed5e748bc76f1280ecf"
+      "sha256": "9a8a2c0cc5a2b225d85b1de74a2cf893ffe907088b9bb8be5f9e29fcbd7355b2"
     },
     {
-      "bytes": 33801,
+      "bytes": 33805,
       "name": "faq.json",
-      "sha256": "9f21fa1d61b1a75fb9005fbf7650246f1fd46e2e505f3eb2df034cc92c0b7f5a"
+      "sha256": "60bb635a7f52bb0350b5bb32a9f86ac7e164d6be10f2fd68158967eaa9487810"
     },
     {
       "bytes": 84154,
@@ -16,9 +16,9 @@
       "sha256": "fd8a38d7bfb1293d8f10e9d51680da3de1f666b6d434fb06d2cb05f83951597e"
     },
     {
-      "bytes": 6969,
+      "bytes": 6988,
       "name": "home.json",
-      "sha256": "3ab60632e8dbe5ca59b1404d3051a504d2e5bb80a6ed065f75ead6f2b37ba55d"
+      "sha256": "f20fdf6259878201ca945fe97ac61b8ee55ae5f8194d20d91f360591ba8bc2f4"
     },
     {
       "bytes": 2938,
@@ -26,24 +26,24 @@
       "sha256": "1fdb607fbeeb5e1d2a25fec38857b9e0dad431185b5c14b4e5e37dcd65ece9d2"
     },
     {
-      "bytes": 99730,
+      "bytes": 101332,
       "name": "policies.json",
-      "sha256": "cf4cdf5e20248cbbfe79e448cd3cfd8e36dc7ee4ff27d142209e9b0718fa93d1"
+      "sha256": "b275ee9df10432c105735898e251dce9be7755764acfb959d79541b9d96cb840"
     },
     {
-      "bytes": 15595,
+      "bytes": 15597,
       "name": "rules.json",
-      "sha256": "8f393c8010bc55ab5c4f5c1eea99022d7f9241d7ba4036afdcbdc8934906c512"
+      "sha256": "0e3b0329d45a835a8eb14842f1b2dc4eb6f29f08cc444fa7760d24276459bb72"
     },
     {
-      "bytes": 187,
+      "bytes": 270,
       "name": "security.txt",
-      "sha256": "14052bd55a72952ffcc2698f28baf9894811f4e7fc308c0f7f9ef410c7063626"
+      "sha256": "008c7179be5c2abb75fc77011b2a870cc4a836af171c92fa9f6c647a1b4c2979"
     },
     {
-      "bytes": 4523,
+      "bytes": 4530,
       "name": "site.json",
-      "sha256": "1ee480e625f340a74aa5817374c27edea7320e24f30f1811ee50a61443e58a75"
+      "sha256": "1db8c43db83fc59e7e0471457261fff28a68d2639db5cc6923c8308bdb21c2d1"
     }
   ],
   "generator": "npm run site:content (podu-dev/app)",

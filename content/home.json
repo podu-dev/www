@@ -49,7 +49,7 @@
           },
           {
             "kind": "text",
-            "text": ", automatic safety checks, weekly scans."
+            "text": ", automatic safety checks, daily scans for new pods."
           }
         ],
         "term": "Safe by default"
@@ -151,7 +151,7 @@
         "body": [
           {
             "kind": "text",
-            "text": "Only the name, and it’s yours at once. No waiting for review. Up to 5 pods per account (2 during early access)."
+            "text": "Only the name, and it’s yours at once. No waiting for review. Up to 15 pods per account (2 during early access)."
           }
         ],
         "tag": "1 · Claim",
@@ -230,7 +230,7 @@
         "a": [
           {
             "kind": "text",
-            "text": "Up to 5 per person, 2 during early access."
+            "text": "Up to 15 per person, 2 during early access."
           }
         ],
         "q": "How many pods can I have?"
@@ -260,5 +260,5 @@
     },
     "title": "Questions"
   },
-  "title": "Podu: free subdomains for developers"
+  "title": "Podu: free .dev subdomains for developers"
 }

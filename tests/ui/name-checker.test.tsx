@@ -41,7 +41,7 @@ function checkNow(name: string) {
 describe('NameChecker', () => {
   it('shows the idle hint outside the live region, linked to the input', () => {
     const { container } = render(<NameChecker />);
-    const hint = screen.getByText('Lowercase letters, numbers and hyphens. Up to 5 pods per person (2 during early access).');
+    const hint = screen.getByText('Lowercase letters, numbers and hyphens. Up to 15 pods per person (2 during early access).');
     expect(hint).toBeVisible();
     expect(input().getAttribute('aria-describedby')?.split(' ')).toEqual([hint.id, liveRegion(container).id]);
     const region = liveRegion(container);
@@ -78,7 +78,7 @@ describe('NameChecker', () => {
   it('hides the hint while a result shows and brings it back when the name changes', async () => {
     fetchMock.mockReturnValue(reply({ status: 'free' }));
     render(<NameChecker />);
-    const hint = screen.getByText(/Up to 5 pods per person/);
+    const hint = screen.getByText(/Up to 15 pods per person/);
     checkNow('alice');
     await screen.findByRole('link', { name: 'Claim alice.podu.dev' });
     expect(hint).not.toBeVisible();
@@ -289,7 +289,7 @@ describe('NameChecker', () => {
     await act(async () => {});
     expect(fetchMock).not.toHaveBeenCalled();
     expect(liveRegion(container)).toBeEmptyDOMElement();
-    expect(screen.getByText(/Up to 5 pods per person/)).toBeVisible();
+    expect(screen.getByText(/Up to 15 pods per person/)).toBeVisible();
   });
 
   it('debounces typing by 400ms and aborts the stale request', async () => {

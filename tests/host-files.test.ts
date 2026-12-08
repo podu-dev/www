@@ -96,6 +96,7 @@ describe('headersFile', () => {
   it('caches hashed assets for a year and keeps pages.dev out of search', () => {
     expect(text).toContain('/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable\n');
     expect(text).toContain('https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n');
+    expect(text).toContain('/*.txt\n  X-Robots-Tag: noindex\n');
   });
   it('keeps every line within the host limit', () => {
     for (const line of text.split('\n')) expect(line.length).toBeLessThanOrEqual(2000);

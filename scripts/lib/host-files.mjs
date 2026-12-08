@@ -92,6 +92,7 @@ export function headersFile(dash) {
     block('/*.svg', ['Cache-Control: public, max-age=604800']),
     block('/manifest.webmanifest', ['Cache-Control: public, max-age=86400']),
     block('/.well-known/security.txt', ['Content-Type: text/plain; charset=utf-8', 'Cache-Control: public, max-age=86400']),
+    block('/*.txt', ['X-Robots-Tag: noindex']),
     block('https://:project.pages.dev/*', ['X-Robots-Tag: noindex']),
   ].join('\n');
   const long = text.split('\n').find((l) => l.length > MAX_HEADER_LINE);

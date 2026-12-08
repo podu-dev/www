@@ -5,7 +5,7 @@ import { GuideRich as Rich } from '../guide-rich';
 import { GUIDES, guideBySlug } from '@/content';
 import { guidePager } from '@/lib/guide-pager';
 import { guideRecordRows, poduSteps } from '@/lib/guide-steps';
-import { pageMetadata } from '@/lib/seo';
+import { guideJsonLd, guideSeoDescription, guideSeoTitle, jsonLd, pageMetadata } from '@/lib/seo';
 import { GuideLayout } from '../guide-layout';
 import { RecordBlock } from '../record-block';
 import { TroubleList } from '../trouble';
@@ -25,7 +25,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = guideBySlug((await params).slug);
   if (!guide) notFound();
-  return pageMetadata({ path: guide.path, title: guide.title, description: guide.description });
+  return pageMetadata({
+    path: guide.path,
+    title: guideSeoTitle(guide.title),
+    description: guideSeoDescription(guide.description),
+    keywords: guide.group === 'hosting' ? [`${guide.label} custom domain`, `free domain for ${guide.label}`] : [],
+    type: 'article',
+  });
 }
 
 export default async function GuidePage({ params }: Props) {
@@ -71,6 +77,7 @@ export default async function GuidePage({ params }: Props) {
         </nav>
       }
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(guideJsonLd(guide, I)) }} />
       <section aria-labelledby="at-host" className={s.section}>
         <h2 id="at-host" className={s.h2}>
           {guide.setupTitle}

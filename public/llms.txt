@@ -1,0 +1,21 @@
+# Podu
+
+> Podu gives developers free subdomains like yourname.podu.dev. You sign in with GitHub or GitLab, claim a name, and point it at Vercel, Netlify, GitHub Pages, Render, Cloudflare Pages, Railway, Fly.io or your own server. Free, no ads, no tracking, open source (MIT).
+
+## Start
+- [Home](https://www.podu.dev/): check if a name is free and claim it
+- [Host guides](https://www.podu.dev/guides): step-by-step DNS setup for each host
+- [HTTPS for your pod](https://www.podu.dev/guides/https): how certificates work on .dev
+- [Questions and answers](https://www.podu.dev/faq)
+- [Rules and limits](https://www.podu.dev/rules)
+- [Look up a pod](https://www.podu.dev/lookup)
+
+## Policies
+- [Terms of Service](https://www.podu.dev/terms)
+- [Privacy Policy](https://www.podu.dev/privacy)
+- [Acceptable Use Policy](https://www.podu.dev/acceptable-use)
+- [Security policy](https://www.podu.dev/security)
+- [Report abuse](https://www.podu.dev/abuse)
+
+## Source
+- [App source code](https://github.com/podu-dev/app)

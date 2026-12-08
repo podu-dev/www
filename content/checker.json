@@ -14,7 +14,7 @@
     },
     "sub": "Sign in with GitHub or GitLab and it’s yours at once. Point it within 14 days or it’s released."
   },
-  "hint": "Lowercase letters, numbers and hyphens. Up to 5 pods per person (2 during early access).",
+  "hint": "Lowercase letters, numbers and hyphens. Up to 15 pods per person (2 during early access).",
   "invalid": {
     "hyphen": {
       "text": "Move the hyphen inside the name, like my-app.",

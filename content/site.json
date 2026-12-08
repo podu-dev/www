@@ -21,7 +21,7 @@
     "support": "support@podu.dev"
   },
   "description": "Get a free subdomain like yourname.podu.dev and point it at Vercel, Netlify, GitHub Pages, Render, Cloudflare Pages or your own server. Free forever, HTTPS-only .dev.",
-  "earlyAccessNote": "Early access: up to 2 pods each until 9 February 2027, then 5.",
+  "earlyAccessNote": "Early access: up to 2 pods each until 9 February 2027, then 15.",
   "footer": {
     "description": "Your pod on the internet.",
     "github": {
@@ -113,7 +113,7 @@
     "changesPerHour": 10,
     "earlyAccessPods": 2,
     "minAccountAgeDays": 30,
-    "podsPerUser": 5
+    "podsPerUser": 15
   },
   "locale": "en_GB",
   "name": "Podu",
@@ -169,14 +169,14 @@
     "place": "Dhaka, Bangladesh"
   },
   "origin": "https://www.podu.dev",
-  "policiesUpdated": "2026-11-26",
+  "policiesUpdated": "2026-12-08",
   "securityTxtExpires": "2027-11-01T00:00:00.000Z",
   "shareDescription": "Point yourname.podu.dev at Vercel, Netlify, GitHub Pages, Render, Cloudflare Pages or your own server. Free forever.",
   "signIn": {
     "href": "https://dash.podu.dev/signin",
     "label": "Sign in"
   },
-  "title": "Podu: free subdomains for developers",
+  "title": "Podu: free .dev subdomains for developers",
   "twitterDescription": "Point yourname.podu.dev at any host. Free forever.",
   "urls": {
     "appRepo": "https://github.com/podu-dev/app",

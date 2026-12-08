@@ -218,7 +218,7 @@
                 [
                   {
                     "kind": "text",
-                    "text": "You can hold up to 5 pods by default. We may set a higher or lower personal limit for your account. The limit is per person: signing in with a second provider gives you no extra pods."
+                    "text": "You can hold up to 15 pods by default. We may set a higher or lower personal limit for your account. The limit is per person: signing in with a second provider gives you no extra pods."
                   }
                 ],
                 [
@@ -341,7 +341,7 @@
               "parts": [
                 {
                   "kind": "text",
-                  "text": "We scan pods about once a week: we check that the name resolves, that the site answers over HTTPS or HTTP, and that it is not listed by Google Safe Browsing. We email you the first time a check fails."
+                  "text": "We check each pod when it is pointed or repointed, every day for the week after that, and then about once a week: we check that the name resolves, that the site answers over HTTPS or HTTP, and that it is not listed by Google Safe Browsing. We email you the first time a check fails."
                 }
               ],
               "type": "paragraph"
@@ -426,6 +426,12 @@
                   {
                     "kind": "text",
                     "text": "New pods: we release a pod that is not pointed within 14 days of the claim."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "AI page check: in the week after a pod is pointed or repointed, an AI service reads its public page to spot phishing. It makes no decision. It can only flag the pod, and a person reviews every flag."
                   }
                 ]
               ],
@@ -759,7 +765,7 @@
       "summary": [
         {
           "kind": "text",
-          "text": "Podu gives you free name.podu.dev addresses, called pods, that point at a host you choose. It is run by Instructorium in Dhaka, Bangladesh. It is free, comes as is, and has no uptime promise. You need to be at least 16 and sign in with a GitHub or GitLab account that is at least 30 days old. You can hold 5 pods unless we set a different limit for your account, however many ways you sign in. A pod you claim is yours at once, but if you don’t point it within 14 days it is released. Email (MX) records and your own nameservers are added only on request, checked by a person, and approved unless the pod name is tied to a well-known brand or trademark. Keep your pods lawful and follow the "
+          "text": "Podu gives you free name.podu.dev addresses, called pods, that point at a host you choose. It is run by Instructorium in Dhaka, Bangladesh. It is free, comes as is, and has no uptime promise. You need to be at least 16 and sign in with a GitHub or GitLab account that is at least 30 days old. You can hold 15 pods unless we set a different limit for your account, however many ways you sign in. A pod you claim is yours at once, but if you don’t point it within 14 days it is released. Email (MX) records and your own nameservers are added only on request, checked by a person, and approved unless the pod name is tied to a well-known brand or trademark. Keep your pods lawful and follow the "
         },
         {
           "href": "/acceptable-use",
@@ -772,8 +778,8 @@
         }
       ],
       "title": "Terms of Service",
-      "updated": "2026-11-26",
-      "updatedText": "26 November 2026"
+      "updated": "2026-12-08",
+      "updatedText": "8 December 2026"
     },
     {
       "licence": [
@@ -1092,7 +1098,7 @@
                 [
                   {
                     "kind": "text",
-                    "text": "For security and to prevent abuse: the account age check, rate limits, the Google Safe Browsing checks and weekly scans, handling reports, the audit log and Look up. We rely on legitimate interests: ours, our users’ and those of people who visit pods, in keeping podu.dev safe and trusted. We have weighed these against your interests. We use as little data as we can, scans look at the pod and where it points, not at you, and Look up shows only part of your username, and DNS data, which is public by nature."
+                    "text": "For security and to prevent abuse: the account age check, rate limits, the Google Safe Browsing checks, our scans (daily in the week after a pod is pointed or repointed, then weekly), the AI page check, handling reports, the audit log and Look up. We rely on legitimate interests: ours, our users’ and those of people who visit pods, in keeping podu.dev safe and trusted. We have weighed these against your interests. We use as little data as we can, scans look at the pod and where it points, not at you, the AI page check reads only the pod’s public page and nothing about the account holder, and Look up shows only part of your username, and DNS data, which is public by nature."
                   }
                 ],
                 [
@@ -1156,6 +1162,15 @@
                 ]
               ],
               "type": "list"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "The AI page check is not one of them: it reads the public page of a pod in the week after it is pointed or repointed and can only flag the pod. A person reviews every flag and decides."
+                }
+              ],
+              "type": "paragraph"
             },
             {
               "parts": [
@@ -1357,6 +1372,12 @@
                   {
                     "kind": "text",
                     "text": "A scheduling service starts our scheduled jobs. It receives no personal data."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "An AI service reads the public page of each pod in the week after it is pointed or repointed, to spot phishing. It receives the page’s address and what the page shows, and nothing about the account holder."
                   }
                 ],
                 [
@@ -1682,8 +1703,8 @@
         }
       ],
       "title": "Privacy Policy",
-      "updated": "2026-11-26",
-      "updatedText": "26 November 2026"
+      "updated": "2026-12-08",
+      "updatedText": "8 December 2026"
     },
     {
       "licence": [
@@ -1941,8 +1962,8 @@
         }
       ],
       "title": "Acceptable Use Policy",
-      "updated": "2026-11-26",
-      "updatedText": "26 November 2026"
+      "updated": "2026-12-08",
+      "updatedText": "8 December 2026"
     },
     {
       "licence": [
@@ -2118,7 +2139,7 @@
               "parts": [
                 {
                   "kind": "text",
-                  "text": "We scan every pod about once a week. We check that the name resolves, that the site answers, and that it is not listed by Google Safe Browsing. A Safe Browsing match suspends the pod at once, without a person. Pods that point at nothing for 14 days are released, because those records could be taken over. Pods whose site does not answer for 90 days get a warning email and are released 14 days after the warning if they still do not answer. The "
+                  "text": "We check every pod when it is pointed or repointed, every day for the week after that, and then about once a week. We check that the name resolves, that the site answers, and that it is not listed by Google Safe Browsing. A Safe Browsing match suspends the pod at once, without a person. In the week after a pod is pointed or repointed, an AI service also reads its public page to spot phishing. It only flags the pod for a person to review and never takes a pod down by itself. Pods that point at nothing for 14 days are released, because those records could be taken over. Pods whose site does not answer for 90 days get a warning email and are released 14 days after the warning if they still do not answer. The "
                 },
                 {
                   "href": "/terms#automated-decisions",
@@ -2449,8 +2470,8 @@
         }
       ],
       "title": "Abuse, takedowns and appeals",
-      "updated": "2026-11-26",
-      "updatedText": "26 November 2026"
+      "updated": "2026-12-08",
+      "updatedText": "8 December 2026"
     },
     {
       "licence": [
@@ -2697,11 +2718,11 @@
         }
       ],
       "title": "Security policy",
-      "updated": "2026-11-26",
-      "updatedText": "26 November 2026"
+      "updated": "2026-12-08",
+      "updatedText": "8 December 2026"
     }
   ],
   "tocTitle": "On this page",
-  "updated": "2026-11-26",
+  "updated": "2026-12-08",
   "updatedLabel": "Last updated"
 }

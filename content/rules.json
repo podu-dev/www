@@ -180,7 +180,7 @@
       "limit": [
         {
           "kind": "text",
-          "text": "5 by default (2 during early access), however many ways you sign in. We can set a personal limit for an account."
+          "text": "15 by default (2 during early access), however many ways you sign in. We can set a personal limit for an account."
         }
       ],
       "what": "Pods per person"
@@ -420,7 +420,7 @@
       "text": [
         {
           "kind": "text",
-          "text": "Podu is free and comes as is, with no uptime promise. You need to be 16 or older and sign in with a GitHub or GitLab account at least 30 days old. You can hold 5 pods by default, per person. A pod you claim is yours at once; point it within 14 days or it’s released. Email and own nameservers are on request, checked by a person, and approved unless the pod name is tied to a well-known brand or trademark. Pods that stop working are warned, then released."
+          "text": "Podu is free and comes as is, with no uptime promise. You need to be 16 or older and sign in with a GitHub or GitLab account at least 30 days old. You can hold 15 pods by default, per person. A pod you claim is yours at once; point it within 14 days or it’s released. Email and own nameservers are on request, checked by a person, and approved unless the pod name is tied to a well-known brand or trademark. Pods that stop working are warned, then released."
         }
       ],
       "title": "Terms of Service"

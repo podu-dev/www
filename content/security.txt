@@ -1,3 +1,4 @@
+# To report a pod for phishing, malware or other abuse: https://www.podu.dev/abuse
 Contact: mailto:security@podu.dev
 Expires: 2027-11-01T00:00:00.000Z
 Preferred-Languages: en

@@ -476,7 +476,7 @@
         [
           {
             "kind": "text",
-            "text": "Up to 5 per person by default, whether you sign in with GitHub, GitLab or both. During early access, until 9 February 2027, the default is 2. We can set a personal limit for an account. The account you sign in with must be at least 30 days old. All the limits are on the "
+            "text": "Up to 15 per person by default, whether you sign in with GitHub, GitLab or both. During early access, until 9 February 2027, the default is 2. We can set a personal limit for an account. The account you sign in with must be at least 30 days old. All the limits are on the "
           },
           {
             "href": "/rules#limits",
@@ -498,7 +498,7 @@
         [
           {
             "kind": "text",
-            "text": "Podu is open now, with a few limits until 9 February 2027. Each account can hold up to 2 pods. Requests for email (MX), your own nameservers (NS) and reserved names open on launch day, when the limit goes up to 5. Pods you claim now stay yours."
+            "text": "Podu is open now, with a few limits until 9 February 2027. Each account can hold up to 2 pods. Requests for email (MX), your own nameservers (NS) and reserved names open on launch day, when the limit goes up to 15. Pods you claim now stay yours."
           }
         ]
       ],
@@ -684,7 +684,7 @@
         "@type": "Question",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Up to 5 per person by default, whether you sign in with GitHub, GitLab or both. During early access, until 9 February 2027, the default is 2. We can set a personal limit for an account. The account you sign in with must be at least 30 days old. All the limits are on the Rules page."
+          "text": "Up to 15 per person by default, whether you sign in with GitHub, GitLab or both. During early access, until 9 February 2027, the default is 2. We can set a personal limit for an account. The account you sign in with must be at least 30 days old. All the limits are on the Rules page."
         },
         "name": "How many pods can I have?"
       },
@@ -692,7 +692,7 @@
         "@type": "Question",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Podu is open now, with a few limits until 9 February 2027. Each account can hold up to 2 pods. Requests for email (MX), your own nameservers (NS) and reserved names open on launch day, when the limit goes up to 5. Pods you claim now stay yours."
+          "text": "Podu is open now, with a few limits until 9 February 2027. Each account can hold up to 2 pods. Requests for email (MX), your own nameservers (NS) and reserved names open on launch day, when the limit goes up to 15. Pods you claim now stay yours."
         },
         "name": "What does early access mean?"
       },
