@@ -124,7 +124,7 @@
         [
           {
             "kind": "text",
-            "text": "Claiming takes only the name. The pod is yours at once, and nobody else can claim it. Then open it in My Pods and, under Point it, pick your host and paste the address it gives you. Point it within 14 days or it’s released."
+            "text": "Claiming takes only the name. The pod is yours at once, and nobody else can claim it. Then open it in My Pods and, under Point it, choose CNAME or A and paste the address your host gives you. Point it within 14 days or it’s released."
           }
         ],
         [
@@ -252,7 +252,7 @@
         [
           {
             "kind": "text",
-            "text": "Yes. Open the pod in My Pods and, under Point it, choose Change where it points. Pick the new host and paste its address. This replaces the pod’s target records; its TXT records and approved email records stay. A pod with email (MX) records or TXT values on the pod name can’t move to a CNAME host, so remove them first. Add your pod as a custom domain at the new host too. You can make up to 10 pod changes per hour."
+            "text": "Yes. Open the pod in My Pods and, under Point it, choose Change where it points. Paste the new host’s address, switching between CNAME and A if you need to. This replaces the pod’s target records; its TXT records and approved email records stay. A pod with email (MX) records or TXT values on the pod name can’t move to a CNAME host, so remove them first. Add your pod as a custom domain at the new host too. You can make up to 10 pod changes per hour."
           }
         ]
       ],
@@ -337,7 +337,7 @@
         [
           {
             "kind": "text",
-            "text": "Names are checked automatically. A name is refused when it is kept for the platform or for technical use (like www, mail or ns), looks like a brand or a login page, is offensive, or uses punycode tricks. Two-letter names and some generic words are available on request: the claim page then offers Ask for this name."
+            "text": "Names are checked automatically. A name is refused when it is longer than 32 characters, has one character 5 or more times in a row, is kept for the platform or for technical use (like www, mail or ns), looks like a brand or a login page, is offensive, or uses punycode tricks. Two-letter names and some generic words are available on request: the claim page then offers Ask for this name."
           }
         ],
         [
@@ -580,7 +580,7 @@
         "@type": "Question",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Claiming takes only the name. The pod is yours at once, and nobody else can claim it. Then open it in My Pods and, under Point it, pick your host and paste the address it gives you. Point it within 14 days or it’s released. We email you when 7 days are left and again when 1 day is left. Once a pod is released, anyone can claim the name."
+          "text": "Claiming takes only the name. The pod is yours at once, and nobody else can claim it. Then open it in My Pods and, under Point it, choose CNAME or A and paste the address your host gives you. Point it within 14 days or it’s released. We email you when 7 days are left and again when 1 day is left. Once a pod is released, anyone can claim the name."
         },
         "name": "What happens when I claim a name?"
       },
@@ -620,7 +620,7 @@
         "@type": "Question",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Open the pod in My Pods and, under Point it, choose Change where it points. Pick the new host and paste its address. This replaces the pod’s target records; its TXT records and approved email records stay. A pod with email (MX) records or TXT values on the pod name can’t move to a CNAME host, so remove them first. Add your pod as a custom domain at the new host too. You can make up to 10 pod changes per hour."
+          "text": "Yes. Open the pod in My Pods and, under Point it, choose Change where it points. Paste the new host’s address, switching between CNAME and A if you need to. This replaces the pod’s target records; its TXT records and approved email records stay. A pod with email (MX) records or TXT values on the pod name can’t move to a CNAME host, so remove them first. Add your pod as a custom domain at the new host too. You can make up to 10 pod changes per hour."
         },
         "name": "Can I move my pod to another host?"
       },
@@ -652,7 +652,7 @@
         "@type": "Question",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Names are checked automatically. A name is refused when it is kept for the platform or for technical use (like www, mail or ns), looks like a brand or a login page, is offensive, or uses punycode tricks. Two-letter names and some generic words are available on request: the claim page then offers Ask for this name. If you think a refusal is wrong, write to support@podu.dev."
+          "text": "Names are checked automatically. A name is refused when it is longer than 32 characters, has one character 5 or more times in a row, is kept for the platform or for technical use (like www, mail or ns), looks like a brand or a login page, is offensive, or uses punycode tricks. Two-letter names and some generic words are available on request: the claim page then offers Ask for this name. If you think a refusal is wrong, write to support@podu.dev."
         },
         "name": "Why was my name refused?"
       },

@@ -778,8 +778,8 @@
         }
       ],
       "title": "Terms of Service",
-      "updated": "2026-12-08",
-      "updatedText": "8 December 2026"
+      "updated": "2026-12-11",
+      "updatedText": "11 December 2026"
     },
     {
       "licence": [
@@ -917,6 +917,15 @@
                 {
                   "kind": "text",
                   "text": "If you add host verification values, we store each value, its pod and when it is removed."
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "parts": [
+                {
+                  "kind": "text",
+                  "text": "If you turn on automatic IP updates for a pod, we store a hash of its token and when it was made and last used. An update uses the address it comes from only to set that pod’s A record."
                 }
               ],
               "type": "paragraph"
@@ -1703,8 +1712,8 @@
         }
       ],
       "title": "Privacy Policy",
-      "updated": "2026-12-08",
-      "updatedText": "8 December 2026"
+      "updated": "2026-12-11",
+      "updatedText": "11 December 2026"
     },
     {
       "licence": [
@@ -1962,8 +1971,8 @@
         }
       ],
       "title": "Acceptable Use Policy",
-      "updated": "2026-12-08",
-      "updatedText": "8 December 2026"
+      "updated": "2026-12-11",
+      "updatedText": "11 December 2026"
     },
     {
       "licence": [
@@ -2470,8 +2479,8 @@
         }
       ],
       "title": "Abuse, takedowns and appeals",
-      "updated": "2026-12-08",
-      "updatedText": "8 December 2026"
+      "updated": "2026-12-11",
+      "updatedText": "11 December 2026"
     },
     {
       "licence": [
@@ -2718,11 +2727,11 @@
         }
       ],
       "title": "Security policy",
-      "updated": "2026-12-08",
-      "updatedText": "8 December 2026"
+      "updated": "2026-12-11",
+      "updatedText": "11 December 2026"
     }
   ],
   "tocTitle": "On this page",
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "updatedLabel": "Last updated"
 }

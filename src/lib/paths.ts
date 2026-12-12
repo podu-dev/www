@@ -11,5 +11,6 @@ export function sitePaths(): string[] {
     '/lookup',
     ...POLICIES.policies.map((p) => p.path),
     '/transparency',
+    '/compare',
   ];
 }

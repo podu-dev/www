@@ -42,6 +42,7 @@ const expectedPages = [
   '/lookup',
   ...policies.policies.map((p) => p.path),
   '/transparency',
+  '/compare',
   '/404',
 ];
 for (const path of expectedPages) {

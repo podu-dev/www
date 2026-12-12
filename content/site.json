@@ -169,7 +169,7 @@
     "place": "Dhaka, Bangladesh"
   },
   "origin": "https://www.podu.dev",
-  "policiesUpdated": "2026-12-08",
+  "policiesUpdated": "2026-12-11",
   "securityTxtExpires": "2027-11-01T00:00:00.000Z",
   "shareDescription": "Point yourname.podu.dev at Vercel, Netlify, GitHub Pages, Render, Cloudflare Pages or your own server. Free forever.",
   "signIn": {

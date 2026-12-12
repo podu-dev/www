@@ -66,6 +66,10 @@ export default function GuidesPage() {
         );
       })}
 
+      <p className={s.groupIntro}>
+        Choosing between free subdomain services? See <Link href="/compare">Podu compared with is-a.dev, DuckDNS and FreeDNS</Link>.
+      </p>
+
       <TroubleList className={s.checks} id="trouble" title={I.troubleTitle} items={I.trouble} stillStuck={I.stillStuck} />
     </div>
   );

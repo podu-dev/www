@@ -6,19 +6,19 @@
       "sha256": "9a8a2c0cc5a2b225d85b1de74a2cf893ffe907088b9bb8be5f9e29fcbd7355b2"
     },
     {
-      "bytes": 33805,
+      "bytes": 34047,
       "name": "faq.json",
-      "sha256": "60bb635a7f52bb0350b5bb32a9f86ac7e164d6be10f2fd68158967eaa9487810"
+      "sha256": "c9f85617d6ec3734c17e4140b81a54dce905f731946fb9dcad79b5be98237051"
     },
     {
-      "bytes": 84154,
+      "bytes": 104193,
       "name": "guides.json",
-      "sha256": "fd8a38d7bfb1293d8f10e9d51680da3de1f666b6d434fb06d2cb05f83951597e"
+      "sha256": "7f8e1b6bc0f96351635a1d97e783557a758ed25ef3cd1ec6647dafa7405cc623"
     },
     {
-      "bytes": 6988,
+      "bytes": 6990,
       "name": "home.json",
-      "sha256": "f20fdf6259878201ca945fe97ac61b8ee55ae5f8194d20d91f360591ba8bc2f4"
+      "sha256": "f913c510d52b31a6b4a7c0dcfb5b28d08ed0abe411326510529f78affccd5525"
     },
     {
       "bytes": 2938,
@@ -26,9 +26,9 @@
       "sha256": "1fdb607fbeeb5e1d2a25fec38857b9e0dad431185b5c14b4e5e37dcd65ece9d2"
     },
     {
-      "bytes": 101332,
+      "bytes": 101728,
       "name": "policies.json",
-      "sha256": "b275ee9df10432c105735898e251dce9be7755764acfb959d79541b9d96cb840"
+      "sha256": "cd4382be53e399af9a376c5a67d8f601c6b4211f8472575e64d3cdd0d5248455"
     },
     {
       "bytes": 15597,
@@ -43,7 +43,7 @@
     {
       "bytes": 4530,
       "name": "site.json",
-      "sha256": "1db8c43db83fc59e7e0471457261fff28a68d2639db5cc6923c8308bdb21c2d1"
+      "sha256": "7f758eac53ccd186121754b4568c692adbafb91fc5b21bfeebdac3816f0bdbbd"
     }
   ],
   "generator": "npm run site:content (podu-dev/app)",
