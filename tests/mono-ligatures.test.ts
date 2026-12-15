@@ -2,6 +2,11 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+/**
+ * JetBrains Mono joins `--` and `---` into ligatures, so "my--app" reads "my -app". Every rule that sets the mono
+ * face must turn them off. `font-feature-settings` is used (not only font-variant-ligatures) because the `font`
+ * shorthand resets font-variant-ligatures but not font-feature-settings.
+ */
 const SRC = join(import.meta.dirname, '..', 'src');
 const files = (dir: string): string[] =>
   readdirSync(dir).flatMap((f) => {

@@ -1,3 +1,7 @@
+/**
+ * Types for the content files in /content, written by the app's `npm run site:content` (schema version 1; the
+ * shapes are documented in podu-dev/app scripts/site-content.mts). Rich text is an array of parts.
+ */
 export type Part =
   | { kind: 'text'; text: string }
   | { kind: 'code'; text: string }
@@ -6,8 +10,10 @@ export type Part =
 export type Parts = Part[];
 
 export type Link = { text: string; href: string };
+/** `before`, a space, the link, then `after`. */
 export type LinkLine = { before: string; link: Link; after: string };
 export type NavLink = { href: string; label: string };
+/** A copy button's label before and after copying, and what it says when the clipboard refuses. */
 export type CopyLabels = { idle: string; done: string; failed: string };
 
 export type Site = {
@@ -24,21 +30,26 @@ export type Site = {
   urls: Record<'appRepo' | 'ccBy' | 'githubOrg', string>;
   policiesUpdated: string;
   launchDate: string;
+  /** Early access (until launchDate): the lower pod limit, shown under the home hero. Removed on launch day. */
   earlyAccessNote: string;
   limits: { podsPerUser: number; earlyAccessPods: number; minAccountAgeDays: number; changesPerHour: number };
   officialNames: string[];
   securityTxtExpires: string;
   nav: NavLink[];
   claim: { href: string; label: string; short: string };
+  /** The header's link to the dashboard's sign-in. */
   signIn: NavLink;
   footer: {
+    /** One line under the footer wordmark. */
     description: string;
+    /** The footer's grouped link columns. */
     groups: { title: string; links: NavLink[] }[];
     links: NavLink[];
     github: NavLink;
     note: string;
   };
   notFound: { title: string; heading: string; text: string; home: Link; lookup: Link };
+  /** Accessible names for the page chrome: the skip link, landmarks and the menu button. */
   chrome: Record<'skipLink' | 'home' | 'mainNav' | 'footerNav' | 'menu' | 'breadcrumb' | 'launchNotice', string>;
 };
 
@@ -52,6 +63,7 @@ export type Home = {
     eyebrow: string;
     title: string;
     more: Link;
+    /** The host chips row under the hero: label, then the hosts, then a link to every guide. */
     chips: { label: string; all: Link };
     items: { guide: string; name: string; record: string; example: string }[];
   };
@@ -116,6 +128,7 @@ export type Guides = {
     copy: CopyLabels;
   };
   groups: { id: string; title: string; intro: string }[];
+  /** Old `/guides#<id>` ids → guide slug. */
   oldHashes: Record<string, string>;
   guides: Guide[];
   https: {
@@ -144,11 +157,13 @@ export type Faq = {
   description: string;
   lead: Parts;
   more: LinkLine;
+  /** Each item's `topic` is the id of one of `topics`. */
   items: { id: string; q: string; a: Parts[]; topic: string }[];
   topics: { id: string; title: string }[];
   topicsLabel: string;
   allTopics: string;
   search: { label: string; placeholder: string };
+  /** `{query}` in `before` is the search text. */
   noMatch: LinkLine;
   linkToAnswer: string;
   jsonLd: Record<string, unknown>;
@@ -206,6 +221,7 @@ export type Policies = {
     id: string;
     title: string;
     note: string;
+    /** The label of the link to the report form on the dashboard. */
     formLink: string;
     page: { description: string };
     email: { before: string; address: string; middle: string; after: string; link: Link };
@@ -225,17 +241,21 @@ export type Lookup = {
   placeholder: string;
   suffix: string;
   submit: string;
+  /** Shown under the form when JavaScript is off. */
   noScript: string;
+  /** The line under the field before a search: `before`, a space, `example` (monospace), then `after` (it starts with its own space). */
   help: { before: string; example: string; after: string };
   maxInput: number;
   result: {
     regionLabel: string;
+    /** `{name}` in `claim` and `empty` is the pod name. */
     free: { text: string; action: string; href: string; claim: string; empty: string };
     takenDown: string;
     takenDownLink: Link;
     records: string;
     copy: CopyLabels;
     settingUp: string;
+    /** Shown on a claimed pod that isn't pointed yet. */
     reserved: string;
     report: { text: string; href: string; hash: string };
     owner: string;
@@ -251,6 +271,7 @@ export type Lookup = {
     historyColumns: { change: string; by: string; when: string };
     actions: Record<'claimed' | 'changed' | 'taken-down', string>;
     chip: Record<'reserved' | 'live' | 'setting-up' | 'not-reaching' | 'taken-down', ChipStatus>;
+    /** The lookup didn't answer (a failed fetch, a 5xx or an unreadable answer): title, the line under it, the button. */
     unreachable: { title: string; text: string; retry: string };
   };
   statusLabels: Record<ChipStatus, string>;
@@ -266,7 +287,9 @@ export type Checker = {
   hint: string;
   debounceMs: number;
   networkError: string;
+  /** `{name}` is the name being checked. */
   checking: string;
+  /** `{name}` in `claim` is the free name. */
   free: {
     after: string;
     action: string;
@@ -275,6 +298,7 @@ export type Checker = {
     sub: string;
     record: { label: string; type: string; value: string };
   };
+  /** `{name}` in `hint` is the taken name. */
   taken: { strong: string; after: string; action: string; href: string; hint: string; lookup: string };
   request: { action: string; href: string; title: string; text: string };
   reserved: { title: string; why: Link };

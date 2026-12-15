@@ -47,7 +47,7 @@ describe('Announcements', () => {
   it('asks the dashboard once, after load, with a GET and no credentials, and shows the bar: title bold, then the text', async () => {
     fetchMock.mockReturnValue(reply({ bar: BAR, popup: null }));
     render(<Announcements />);
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled(); // waits for an idle moment after load
     const aside = await bar();
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith(API, expect.objectContaining({ method: 'GET', credentials: 'omit' }));
@@ -141,6 +141,8 @@ describe('Announcements', () => {
   });
 
   it('focus lands on Close even when the popup has a link, as in a browser (showModal focuses the first focusable)', async () => {
+    // A browser's showModal moves focus to the first focusable element unless one carries the autofocus attribute;
+    // React's autoFocus is a focus() call at mount, while the dialog is still closed, so it does not count.
     showModal.mockImplementationOnce(function (this: HTMLDialogElement) {
       this.setAttribute('open', '');
       (this.querySelector('[autofocus], a[href], button') as HTMLElement | null)?.focus();

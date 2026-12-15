@@ -1,5 +1,5 @@
 /*
- * /transparency: the title and intro, then the monthly counts. Podu tokens only; the table follows the /rules limits
+ * /compare and /compare/<slug>: the title and intro, then the table. Podu tokens only; the table follows the /rules limits
  * table (hairline rows in a surface box that scrolls on its own if it is ever wider than the screen).
  */
 .page {
@@ -26,6 +26,15 @@
   list-style: none; margin: var(--space-1) 0 0; padding: 0;
   font-size: var(--text-xs); line-height: 1.45; color: var(--muted);
 }
+/* The two-column tables on /compare/<slug>: long cells, so each column keeps a readable width and the box scrolls. */
+.pair { min-width: 560px; }
+.pair td { width: 42%; }
+.back { font-size: var(--text-small); }
+.back a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.fitTitle { font-size: var(--text-lead); margin-top: var(--space-2); }
+.fitList { max-width: var(--measure); margin: 0; padding-left: var(--space-6); color: var(--muted); line-height: 1.55; display: flex; flex-direction: column; gap: var(--space-2); }
+.links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; font-size: var(--text-lead); }
 @media (max-width: 479px) {
   .table { font-size: var(--text-small); }
   .table th, .table td { padding-left: var(--space-3); padding-right: var(--space-3); }

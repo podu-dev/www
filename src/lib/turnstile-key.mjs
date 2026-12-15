@@ -1,3 +1,9 @@
+/**
+ * The Cloudflare Turnstile site key (the public half of the invisible `podu-www` widget) that the static site renders
+ * the widget with. Read from the build-time env NEXT_PUBLIC_TURNSTILE_SITE_KEY; plain JavaScript so next.config.ts can
+ * check it before the build. Unset = no widget: the name check and Look up send an empty token (the dashboard accepts
+ * that only while its own TURNSTILE_SECRET is unset).
+ */
 const KEY_RE = /^[A-Za-z0-9_-]{8,100}$/;
 
 /**

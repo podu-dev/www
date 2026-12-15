@@ -4,6 +4,7 @@ import { NOJS_OPEN, OpenWithoutJs } from '@/components/open-without-js';
 import { Rich } from '@/components/rich';
 import { SmartLink } from '@/components/smart-link';
 import { HOME, LOOKUP, SITE } from '@/content';
+import { GITHUB_STAR } from '@/content-www/github-star';
 import { homeJsonLd, jsonLd, pageMetadata } from '@/lib/seo';
 import { ExamplePod } from './_home/example-pod';
 import { HeroPod } from './_home/hero-pod';
@@ -15,6 +16,7 @@ export const metadata = pageMetadata({ path: '/' });
 
 const homeLd = jsonLd(homeJsonLd());
 
+/** Plus icon (Lucide `plus`, 20px, 1.5 stroke); turns into a cross when its question is open. */
 function PlusIcon() {
   return (
     <svg className={s.qaIcon} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -23,6 +25,10 @@ function PlusIcon() {
   );
 }
 
+/**
+ * The home page. Only the name checker is a client island; every section is rendered at build time. Content eyebrows
+ * and step tags are not shown (the plan drops ALL-CAPS eyebrows; the ordered list carries the step numbers).
+ */
 export default function Home() {
   return (
     <>
@@ -109,6 +115,13 @@ export default function Home() {
             <SmartLink href={HOME.deal.more.href} className={s.more}>
               {HOME.deal.more.text}
             </SmartLink>
+            {/* One quiet line under the rules link, away from the claim button. No star count (no request to GitHub). */}
+            <p className={s.star}>
+              {GITHUB_STAR.home.lead}{' '}
+              <SmartLink href={SITE.urls.appRepo} className={s.starLink}>
+                {GITHUB_STAR.home.link}
+              </SmartLink>
+            </p>
           </div>
           <dl className={s.dealList}>
             {HOME.deal.items.map((d) => (

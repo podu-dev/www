@@ -1,5 +1,6 @@
 type GuideLink = { path: string; label: string };
 
+/** The guides before and after `slug`, in the order of content/guides.json (the index order). */
 export function guidePager(
   guides: readonly (GuideLink & { slug: string })[],
   slug: string,

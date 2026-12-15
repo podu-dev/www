@@ -69,6 +69,7 @@ describe('parseLookup', () => {
       { name: 1, check: { status: 'free' } },
       { name: 'a', check: { status: 'maybe' } },
       { name: 'a', check: { status: 'taken', message: 5 } },
+      // request / reserved / invalid always carry a message from the dashboard
       { name: 'a', check: { status: 'request' } },
       { name: 'a', check: { status: 'reserved', message: '' } },
       { name: 'a', check: { status: 'invalid' } },

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { turnstileSiteKey } from '@/lib/turnstile-key.mjs';
 
+// Cloudflare's published test site keys (always pass / always fail); never the real key.
 const PASS = '1x00000000000000000000AA';
 const FAIL = '2x00000000000000000000AB';
 

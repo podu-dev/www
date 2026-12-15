@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 
+// next/link stand-in that shows the prefetch setting each link was given.
 vi.mock('next/link', () => ({
   default: ({ href, prefetch, children, ...rest }: { href: string; prefetch?: boolean | null; children: ReactNode }) => (
     <a href={href} data-prefetch={prefetch === undefined ? 'auto' : String(prefetch)} {...rest}>
@@ -21,7 +22,8 @@ describe('footer links and prefetch (performance: the footer is in view at once 
     const internal = within(nav)
       .getAllByRole('link')
       .filter((a) => a.getAttribute('href')!.startsWith('/'));
-    expect(internal.length).toBeGreaterThan(3);
+    // All ten but Report abuse, which opens the dashboard.
+    expect(internal).toHaveLength(9);
     for (const a of internal) expect(a).toHaveAttribute('data-prefetch', 'false');
   });
 

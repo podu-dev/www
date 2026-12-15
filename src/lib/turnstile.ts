@@ -1,5 +1,12 @@
+/**
+ * The invisible Cloudflare Turnstile widget for the two calls this site makes to the dashboard (the home name check
+ * and Look up). Each call carries a fresh token: tokens are single-use and live 300 s, so every request runs the
+ * widget again (reset, then execute). Cloudflare's script loads only when someone starts using one of the two.
+ */
+
 export const TURNSTILE_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
+/** The widget actions the dashboard checks (one per API). */
 export type TurnstileAction = 'check' | 'lookup';
 
 export type TurnstileRenderOptions = {
@@ -16,6 +23,7 @@ export type TurnstileRenderOptions = {
   'timeout-callback': () => void;
 };
 
+/** The part of window.turnstile this site uses. */
 export type TurnstileApi = {
   render: (el: HTMLElement, opts: TurnstileRenderOptions) => string | null | undefined;
   execute: (id: string) => void;
@@ -29,10 +37,12 @@ declare global {
   }
 }
 
+/** No token within this time (a stuck or abandoned challenge): send the request without one. */
 const TOKEN_TIMEOUT_MS = 20_000;
 
 let loading: Promise<TurnstileApi | null> | null = null;
 
+/** Adds Cloudflare's script once; answers window.turnstile, or null when it didn't load (tried again next time). */
 export function loadTurnstile(): Promise<TurnstileApi | null> {
   if (window.turnstile) return Promise.resolve(window.turnstile);
   if (loading) return loading;
@@ -40,6 +50,7 @@ export function loadTurnstile(): Promise<TurnstileApi | null> {
     const script = document.createElement('script');
     script.src = TURNSTILE_SCRIPT;
     script.async = true;
+    // Once settled the promise is dropped: window.turnstile answers from then on, and a failure is tried again next time.
     const fail = (why: string) => {
       console.warn(`Turnstile: ${why}`);
       script.remove();
@@ -60,18 +71,31 @@ export function loadTurnstile(): Promise<TurnstileApi | null> {
 }
 
 type SourceOptions = {
+  /** '' = Turnstile off: every token is ''. */
   siteKey: string;
   action: TurnstileAction;
+  /** Where the widget renders (it only shows itself if Cloudflare needs the visitor to click). */
   container: () => HTMLElement | null;
   load?: () => Promise<TurnstileApi | null>;
   timeoutMs?: number;
 };
 
 export type TokenSource = {
+  /**
+   * A fresh token for one request; '' when none could be had (the dashboard then answers with its own words). Pass the
+   * request's signal: a request aborted before its turn comes gets '' without running the widget.
+   */
   token: (signal?: AbortSignal) => Promise<string>;
+  /** Removes the widget (on unmount); the next token renders a new one. */
   remove: () => void;
 };
 
+/**
+ * One widget for one action. Requests take turns, so two quick ones never wait on the same run; a request aborted while
+ * it waits (a newer one replaced it) is skipped, so the latest waits at most for the run already in progress, which
+ * still finishes. Every failure (script blocked, widget error, challenge timeout, no answer) gives '' rather than an
+ * exception, and is logged without the token.
+ */
 export function createTokenSource({ siteKey, action, container, load = loadTurnstile, timeoutMs = TOKEN_TIMEOUT_MS }: SourceOptions): TokenSource {
   let api: TurnstileApi | null = null;
   let id: string | null = null;

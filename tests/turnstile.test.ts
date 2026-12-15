@@ -4,6 +4,7 @@ import { createTokenSource, type TurnstileApi, type TurnstileRenderOptions } fro
 const PASS = '1x00000000000000000000AA';
 const el = {} as HTMLElement;
 
+/** A fake window.turnstile: records render options; `execute` answers through the rendered callbacks. */
 function fakeApi(answer: (opts: TurnstileRenderOptions, n: number) => void = (o, n) => o.callback(`token-${n}`)) {
   let opts: TurnstileRenderOptions | null = null;
   let n = 0;

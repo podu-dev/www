@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { GuideRich as Rich } from '../guide-rich';
 import { GUIDES, guideBySlug } from '@/content';
@@ -7,6 +6,7 @@ import { guidePager } from '@/lib/guide-pager';
 import { guideRecordRows, poduSteps } from '@/lib/guide-steps';
 import { guideJsonLd, guideSeoDescription, guideSeoTitle, jsonLd, pageMetadata } from '@/lib/seo';
 import { GuideLayout } from '../guide-layout';
+import { PagerNav } from '../pager-nav';
 import { RecordBlock } from '../record-block';
 import { TroubleList } from '../trouble';
 import s from '../guides.module.css';
@@ -16,6 +16,7 @@ type Props = { params: Promise<{ slug: string }> };
 const P = GUIDES.page;
 const I = GUIDES.index;
 
+/** Every guide is built at build time; any other slug is a 404. */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -34,6 +35,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
+/**
+ * One host guide. The steps are one numbered sequence over two sections: what to do at the host first (`setupTitle`),
+ * then in Podu, where the record block sits in the step that introduces it. Then HTTPS, the fixes and the pager.
+ */
 export default async function GuidePage({ params }: Props) {
   const guide = guideBySlug((await params).slug);
   if (!guide) notFound();
@@ -60,22 +65,7 @@ export default async function GuidePage({ params }: Props) {
         ],
       }}
       claim={P.claim}
-      pager={
-        <nav aria-label={P.pager.label} className={s.pager}>
-          {pager.previous && (
-            <Link href={pager.previous.path} className={`${s.pageLink} ${s.pagePrev}`}>
-              <span className={s.pageDir}>{P.pager.previous}</span>
-              <span className={s.pageName}>{pager.previous.label}</span>
-            </Link>
-          )}
-          {pager.next && (
-            <Link href={pager.next.path} className={`${s.pageLink} ${s.pageNext}`}>
-              <span className={s.pageDir}>{P.pager.next}</span>
-              <span className={s.pageName}>{pager.next.label}</span>
-            </Link>
-          )}
-        </nav>
-      }
+      pager={<PagerNav previous={pager.previous} next={pager.next} />}
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(guideJsonLd(guide, I)) }} />
       <section aria-labelledby="at-host" className={s.section}>

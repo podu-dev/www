@@ -9,6 +9,7 @@ type PageMeta = {
   type?: 'website' | 'article';
 };
 
+/** Search phrases people use for what Podu offers. Google ignores the keywords tag; Bing and smaller engines may not. */
 export const SITE_KEYWORDS = [
   'free subdomain',
   'free subdomain for developers',
@@ -22,6 +23,10 @@ export const SITE_KEYWORDS = [
   'developer portfolio domain',
 ];
 
+/**
+ * Per-page metadata, as the app's seo.ts: canonical, Open Graph and Twitter card per page, with the share card.
+ * Leave `title` out to keep the layout's default (the home page).
+ */
 export function pageMetadata({
   path,
   title,
@@ -54,23 +59,27 @@ export function pageMetadata({
   };
 }
 
+/** Guide titles get the main search phrase when it fits in about 60 characters with the site name. */
 export function guideSeoTitle(title: string): string {
   const long = `${title}: free .dev subdomain`;
   return long.length + ` · ${SITE.name}`.length <= 62 ? long : title;
 }
 
+/** Short guide descriptions get one line about Podu, so search snippets say what the site is. */
 export function guideSeoDescription(description: string): string {
   return description.length < 110
     ? `${description} A step-by-step guide for your free podu.dev subdomain.`
     : description;
 }
 
+/** JSON for a <script type='application/ld+json'> tag: `<` escaped so no text can close the tag. */
 export function jsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
 const abs = (path: string) => `${SITE.origin}${path === '/' ? '/' : path}`;
 
+/** Home page graph: the site, the organisation behind the brand, and the free web app. No personal names. */
 export function homeJsonLd() {
   return {
     '@context': 'https://schema.org',
@@ -107,6 +116,7 @@ export function homeJsonLd() {
   };
 }
 
+/** A guide: a technical article plus its breadcrumb trail. */
 export function guideJsonLd(
   g: { path: string; title: string; description: string },
   index: { path: string; title: string },

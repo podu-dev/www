@@ -3,6 +3,7 @@ import { SITE } from '@/content';
 
 export const dynamic = 'force-static';
 
+/** Colours are the light `paper` token (brand tokens); the viewport themeColor covers dark mode. */
 const PAPER_LIGHT = '#F6F8F4';
 
 export default function manifest(): MetadataRoute.Manifest {

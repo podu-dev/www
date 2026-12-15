@@ -6,6 +6,11 @@ import s from './guides.module.css';
 
 type Props = { id: string; title: string; items: readonly Parts[]; stillStuck: LinkLineData; className?: string };
 
+/**
+ * "It doesn't work?" / "Not working yet?": every item as an always-visible hairline row, in the content's exact words.
+ * A short lead ending in a colon ("Invalid configuration:") is set in bold; nothing is added, hidden or re-cased.
+ * Then "Still stuck?".
+ */
 export function TroubleList({ id, title, items, stillStuck, className = s.section }: Props) {
   return (
     <section aria-labelledby={id} className={className}>
@@ -17,6 +22,7 @@ export function TroubleList({ id, title, items, stillStuck, className = s.sectio
           const split = troubleLead(item);
           return (
             <li key={i} className={s.fix}>
+              {/* The row's hairline spans the column; its text keeps to the measure. */}
               <span className={s.fixText}>
                 {split ? (
                   <>

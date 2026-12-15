@@ -50,22 +50,15 @@
    apart (32px margin + 16px). From 1024px the margin alone is that far. */
 @media (max-width: 1023px) { .main { --nojs-gap: var(--space-4); } }
 
-/* Topic chips (phones and tablets): one row that scrolls on its own, edge to edge; the page never scrolls sideways.
-   From 1024px a side list whose current and hover markers are pills, like the header's current section. */
-.topics {
-  display: flex; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
-  margin: 0 calc(-1 * var(--gutter)); padding: 2px var(--gutter) 4px; scroll-padding-inline: var(--gutter);
-}
-.topics::-webkit-scrollbar { display: none; }
-/* From 640px every chip fits on two rows at most: they wrap instead of scrolling, so none is cut off mid-word. */
-@media (min-width: 640px) and (max-width: 1023px) {
-  .topics { flex-wrap: wrap; overflow-x: visible; scroll-snap-type: none; margin: 0; padding: 0; }
-}
+/* Topic chips (phones and tablets): they wrap onto as many rows as they need, so every chip is in view and none
+   scrolls sideways or is cut off. From 1024px a side list whose current and hover markers are pills, like the
+   header's current section. */
+.topics { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; }
 .topic {
   flex: none; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px;
   padding: 0 var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-pill); background: transparent;
   color: var(--ink); font: 500 var(--text-small)/1.2 var(--body); text-decoration: none; white-space: nowrap;
-  cursor: pointer; scroll-snap-align: start;
+  cursor: pointer;
   transition: background-color var(--motion) var(--ease), border-color var(--motion) var(--ease), color var(--motion) var(--ease);
 }
 .topic:hover { border-color: var(--muted); }
@@ -79,7 +72,7 @@
   .body { grid-template-columns: 232px minmax(0, 1fr); gap: var(--space-16); margin-top: var(--space-12); }
   /* The side list stays in view while the questions scroll. */
   .side { position: sticky; top: calc(var(--header-h) + var(--space-6)); align-self: start; }
-  .topics { flex-direction: column; gap: var(--space-1); overflow: visible; margin: 0; padding: 0; scroll-snap-type: none; }
+  .topics { flex-direction: column; flex-wrap: nowrap; gap: var(--space-1); }
   .topic {
     justify-content: space-between; white-space: normal; text-align: left; line-height: 1.35;
     padding: var(--space-2) var(--space-4); border-color: transparent; border-radius: var(--radius-pill); font-size: var(--text-small);
@@ -116,12 +109,6 @@
   padding: 0 var(--space-10) var(--space-5) 0; max-width: calc(var(--measure) + var(--space-10)); min-width: 0;
 }
 .answer p { color: var(--ink); }
-/* "Link to this answer": small and quiet, a full 44px row. */
-.self {
-  display: inline-flex; align-items: center; min-height: 44px; margin-top: calc(-1 * var(--space-2));
-  font-size: var(--text-small); color: var(--muted); text-decoration-color: color-mix(in srgb, var(--muted) 50%, transparent);
-}
-.self:hover { color: var(--bridge); text-decoration-color: currentColor; }
 
 @media (max-width: 639px) {
   .answer { padding-right: 0; }

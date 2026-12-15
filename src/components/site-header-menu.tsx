@@ -5,19 +5,28 @@ import { usePathname } from 'next/navigation';
 import { NavLinks, type NavItem } from './site-nav';
 import styles from './site-header.module.css';
 
+/** Matches the CSS breakpoint where the menu button gives way to the inline nav. */
 const WIDE = '(min-width: 900px)';
 
+/** Where the overlay starts: the bottom of the header (the launch band above it may still be on screen). */
 function headerBottom(from: HTMLElement | null): number | undefined {
   const header = from?.closest('header');
   return header ? Math.max(0, Math.round(header.getBoundingClientRect().bottom)) : undefined;
 }
 
+/**
+ * The phone and tablet menu (below 900px): a button that opens the header's links as an overlay under the header.
+ * Escape closes it and returns focus to the button; following any link in the header (even to the same page), going
+ * Back or Forward, widening the window or
+ * moving focus out of the header closes it too. The page behind doesn't scroll while it is open.
+ */
 export function SiteHeaderMenu({ links, labels }: { links: NavItem[]; labels: { menu: string; nav: string } }) {
   const [open, setOpen] = useState(false);
   const [top, setTop] = useState<number>();
   const btn = useRef<HTMLButtonElement>(null);
   const panelId = useId();
 
+  // Close on any route change (adjusting state during render, as React recommends over an effect).
   const pathname = usePathname();
   const [lastPath, setLastPath] = useState(pathname);
   if (pathname !== lastPath) {
@@ -35,6 +44,8 @@ export function SiteHeaderMenu({ links, labels }: { links: NavItem[]; labels: { 
       setOpen(false);
       btn.current?.focus();
     };
+    // Any link in the header (wordmark, claim, menu links) closes it, even one to the page already shown, where the
+    // path doesn't change.
     const header = btn.current?.closest('header');
     const onHeaderClick = (e: MouseEvent) => {
       if (e.target instanceof Element && e.target.closest('a')) close();
@@ -64,6 +75,7 @@ export function SiteHeaderMenu({ links, labels }: { links: NavItem[]; labels: { 
     setOpen(!open);
   };
 
+  // Tabbing out of the header (past the last link) closes the overlay, so focus never sits on a hidden page.
   const onBlur = (e: FocusEvent<HTMLDivElement>) => {
     const next = e.relatedTarget;
     if (!(next instanceof Node)) return;

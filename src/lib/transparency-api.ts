@@ -1,5 +1,13 @@
+/**
+ * The dashboard's public takedown and release counts (GET /api/transparency), read by the /transparency page after
+ * load. The answer is `{ months: { "YYYY-MM": { takedown?: { <reason>: n }, release?: { <reason>: n } } }, generatedAt }`;
+ * a failure is a 503 `{ error }`. Counts only: nothing here names a pod, a person or a report.
+ */
+
+/** How long the page waits for the counts before it says they can't be loaded. */
 export const TRANSPARENCY_TIMEOUT_MS = 8000;
 
+/** The reason codes the dashboard sends, in the order the page lists them; anything else counts as Other. */
 const REASONS: readonly (readonly [code: string, label: string])[] = [
   ['report', 'Abuse report'],
   ['admin', 'Podu decision'],
@@ -13,14 +21,16 @@ const REASONS: readonly (readonly [code: string, label: string])[] = [
 const LABELS = new Map(REASONS);
 const OTHER = 'Other';
 
+/** The words for a reason code; an unknown code is Other. */
 export const reasonLabel = (code: string): string => LABELS.get(code) ?? OTHER;
 
 const MONTH = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
+/** `2026-11` → `November 2026` (UTC, so the label never slips into the month before). */
 export function monthLabel(month: string): string {
   const [y, m] = month.split('-').map(Number);
   const d = new Date(0);
-  d.setUTCFullYear(y, m - 1, 1);
+  d.setUTCFullYear(y, m - 1, 1); // Date.UTC would read a year below 100 as 19xx
   return MONTH.format(d);
 }
 
@@ -37,6 +47,7 @@ const MONTH_KEY = /^\d{4}-(0[1-9]|1[0-2])$/;
 const ERROR: TransparencyOutcome = { kind: 'error' };
 const NONE: ActionCounts = { total: 0, reasons: [] };
 
+/** One action's reasons, labelled, in the fixed order, unknown codes added to Other; null when the shape is wrong. */
 function actionCounts(v: unknown): ActionCounts | null {
   if (v === undefined) return NONE;
   if (!isObj(v)) return null;
@@ -50,6 +61,7 @@ function actionCounts(v: unknown): ActionCounts | null {
   return { total: reasons.reduce((sum, r) => sum + r.count, 0), reasons };
 }
 
+/** Validates the answer at the boundary: anything but a 200 with the documented shape is an error. */
 export function parseTransparency(status: number, body: unknown): TransparencyOutcome {
   if (status !== 200 || !isObj(body) || !isObj(body.months)) return ERROR;
   const months: MonthRow[] = [];
@@ -65,6 +77,10 @@ export function parseTransparency(status: number, body: unknown): TransparencyOu
   return { kind: 'ok', months };
 }
 
+/**
+ * Asks the dashboard once (GET, no cookies) and gives up after TRANSPARENCY_TIMEOUT_MS. A failed fetch, a timeout or an
+ * unreadable answer is an error; null when `signal` was aborted (the page went away), so nothing is shown.
+ */
 export async function fetchTransparency(
   origin: string,
   signal: AbortSignal,
@@ -79,6 +95,7 @@ export async function fetchTransparency(
     const body: unknown = await res.json().catch(() => null);
     return signal.aborted ? null : parseTransparency(res.status, body);
   } catch {
+    // Offline, refused by CORS, or aborted by the timer.
     return signal.aborted ? null : ERROR;
   } finally {
     clearTimeout(timer);

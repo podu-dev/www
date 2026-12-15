@@ -14,9 +14,11 @@ import type { Part, Parts } from '@/content/types';
 
 const PAGES = { terms: TermsPage, privacy: PrivacyPage, 'acceptable-use': AcceptableUsePage, abuse: AbusePage, security: SecurityPage } as const;
 
+/** The plain text of exported rich text, as it reads on the page. */
 const plain = (parts: Parts) => parts.map((p: Part) => p.text).join('');
 const squash = (s: string | null) => (s ?? '').replace(/\s+/g, ' ').trim();
 
+/** Both copies of "On this page" (side column and phone disclosure) list `expected` as [text, href], in order. */
 function expectToc(name: string, expected: [string, string][]) {
   const navs = screen.getAllByRole('navigation', { name });
   expect(navs).toHaveLength(2);
@@ -116,12 +118,14 @@ describe('/rules', () => {
       expect(screen.getByRole('link', { name: p.title })).toHaveAttribute('href', p.href);
       expect(document.getElementById(p.id)).toHaveTextContent(plain(p.text));
     }
+    // The abuse summary links "the form" to the report page on the dashboard.
     const abuse = document.getElementById('abuse')!;
     expect(within(abuse).getByRole('link', { name: 'the form' })).toHaveAttribute('href', 'https://dash.podu.dev/report');
     const official = document.getElementById('official-names')!;
     expect(within(official).queryByRole('list')).toBeNull();
     const para = official.querySelector('p')!;
     expect(squash(official.textContent)).toBe(squash(`${RULES.sections.find((x) => x.id === 'official-names')!.title}${plain(RULES.officialNames.text)}`));
+    // Muted like the other sections' paragraphs.
     expect(para.className).toMatch(/muted/);
     const report = document.getElementById('report')!;
     expect(report).toHaveTextContent(RULES.reportMoved);
@@ -151,6 +155,7 @@ describe('404', () => {
     expect(input).toHaveAttribute('name', 'name');
     expect(within(form).getByRole('button', { name: LOOKUP.submit })).toHaveAttribute('type', 'submit');
     expect(screen.getByRole('link', { name: N.home.text })).toHaveAttribute('href', N.home.href);
+    // The form is the lookup: no second "Look up a pod" text link beside it.
     expect(screen.queryByRole('link', { name: N.lookup.text })).toBeNull();
     expect(screen.getAllByRole('link')).toHaveLength(1);
     expectNoTemplateTells(container);
@@ -164,6 +169,7 @@ describe('404', () => {
 
 describe('no hard-coded English in these components', () => {
   const FILES = ['src/components/policy-page.tsx', 'src/components/doc-layout.tsx', 'src/app/rules/page.tsx', 'src/app/abuse/page.tsx', 'src/app/not-found.tsx'];
+  /** JSX text between tags, and string literals in aria-label / title props. */
   const ALLOWED = new Set<string>([]);
 
   it.each(FILES)('%s', (file) => {

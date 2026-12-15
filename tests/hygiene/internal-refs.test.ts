@@ -2,6 +2,10 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
+/**
+ * The source is published, so comments, test names and file names say what the code does and why, never who decided
+ * it, when, or in which internal document. Each pattern names one kind of internal reference.
+ */
 const MONTH = '(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)';
 export const PATTERNS: ReadonlyArray<[string, RegExp]> = [
   ['decision by date', new RegExp(`\\b[Oo]wner(?:'s)?(?: decisions?| reviews?| rulings?)?[ ,]+(?:20\\d\\d-\\d\\d-\\d\\d|\\d{1,2} ${MONTH})`)],
@@ -25,6 +29,7 @@ const SELF = 'tests/hygiene/internal-refs.test.ts';
 const SKIP = (path: string) =>
   path === SELF || path === 'package-lock.json' || /\.(png|jpe?g|gif|ico|webp|woff2?|ttf|otf)$/i.test(path);
 
+/** Every finding in tracked text files as `path:line: kind`. */
 function findings(): string[] {
   const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
   const out: string[] = [];

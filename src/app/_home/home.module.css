@@ -215,6 +215,12 @@
 .deal { display: grid; gap: var(--space-8); }
 .dealText { display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; min-width: 0; }
 .dealText .body { max-width: 52ch; }
+/* The open-source line: small and muted, a hairline above it; the link keeps a 44px tap box. */
+.star {
+  color: var(--muted); font-size: var(--text-small); line-height: 1.5;
+  border-top: 1px solid var(--line); padding-top: var(--space-2); max-width: 52ch;
+}
+.starLink { display: inline-flex; align-items: center; min-height: 44px; }
 .dealList { margin: 0; display: grid; gap: 0 var(--space-8); grid-template-columns: minmax(0, 1fr); align-content: start; }
 /* Four points: one column on phones, then always two by two (never three and one left alone). */
 @media (min-width: 520px) { .dealList { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

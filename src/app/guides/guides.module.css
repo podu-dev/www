@@ -182,6 +182,56 @@
 .key { display: flex; gap: var(--space-3); align-items: flex-start; }
 .keyIcon { flex: none; margin-top: 3px; color: var(--muted); }
 
+/*
+ * The "Do it yourself" HTTPS pages (/guides/https and the four pages under it): lists, boxed notes, commands on a
+ * night panel with a Copy button, and tables in a box that scrolls sideways on narrow screens.
+ */
+.diyH3 { margin-top: var(--space-4); scroll-margin-top: var(--space-4); }
+.diyList { margin: 0; padding-left: var(--space-6); max-width: var(--measure); display: flex; flex-direction: column; gap: var(--space-2); }
+.diyList > li { padding-left: var(--space-1); min-width: 0; }
+/* A list item with a command (or more text) under it. */
+.itemBlocks { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; margin-top: var(--space-3); }
+.note {
+  display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; max-width: calc(var(--measure) + var(--space-10));
+  padding: var(--space-4) var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface);
+}
+.noteTitle { font-weight: 600; }
+.note > p { max-width: var(--measure); }
+
+/* A command or file: the record block's night panel, the text wrapping at its break hints, Copy at the top right. */
+.codeBlock {
+  --ink: var(--night-ink); --muted: #9AAAA1; --line: #33443B; --pea-text: #5FDC8F; --bridge: #A893FF;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: start; min-width: 0;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); color: var(--ink);
+  background: var(--night); border: 1px solid #26342D; border-radius: var(--radius-md);
+}
+.codePre { margin: 0; padding: 10px 0; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.layout .codePre code {
+  padding: 0; background: none; border-radius: 0; color: var(--ink);
+  font: 500 14px/24px var(--mono); font-feature-settings: var(--mono-features);
+}
+.codeCopy { grid-column: 2; }
+/* Each line: a wrapped part is indented under its start, so it reads as the same line. */
+.codeLine { display: inline-block; width: 100%; padding-left: 2ch; text-indent: -2ch; vertical-align: top; }
+@media (min-width: 640px) { .codeBlock { padding-left: var(--space-5); } .layout .codePre code { font-size: 15px; } }
+
+.tableBox { min-width: 0; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+.tableBox:focus-visible { outline: 2px solid var(--bridge); outline-offset: 2px; }
+.table { width: 100%; border-collapse: collapse; font-size: var(--text-small); line-height: 1.55; }
+/* Two columns keep a readable width; three or four (commands, folders) a wider one. The box scrolls when they don't fit. */
+.table[data-cols="2"] { min-width: 480px; }
+.table[data-cols="3"], .table[data-cols="4"] { min-width: 680px; }
+.table[data-cols="5"] { min-width: 840px; }
+.table th, .table td { padding: var(--space-3) var(--space-4); text-align: left; vertical-align: top; }
+.table tbody tr { border-top: 1px solid var(--line); }
+.table thead th { font-weight: 600; color: var(--muted); }
+.table tbody th { font-weight: 600; }
+/* A short bold term in a cell ("win-acme", "port 80") stays on one line. */
+.table td strong { white-space: nowrap; }
+
+/* The four pages, as cards under "Do it yourself" on /guides/https. */
+.diyCards { margin-top: var(--space-2); }
+
 /* The claim button at the end (phones and tablets; the side column has it from 1024px). */
 .endClaim { margin: 0; }
 

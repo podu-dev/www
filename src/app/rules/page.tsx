@@ -17,6 +17,7 @@ function title(id: string): string {
   return section.title;
 }
 
+/** A section of the page: its h2 comes from the content's section list, so "On this page" and the headings agree. */
 function Section({ id, className, children }: { id: string; className?: string; children: ReactNode }) {
   return (
     <section id={id} className={className} aria-labelledby={`${id}-title`}>
@@ -26,6 +27,7 @@ function Section({ id, className, children }: { id: string; className?: string; 
   );
 }
 
+/** One side of a request checklist: its words as the list's heading and name; the marks are decoration. */
 function Checklist({ id, heading, lines, mark }: { id: string; heading: string; lines: Parts[]; mark: 'yes' | 'no' }) {
   return (
     <div className={s.side}>
@@ -65,6 +67,7 @@ export default function RulesPage() {
 
       <Section id="limits">
         <p className={s.muted}>{R.limitsIntro}</p>
+        {/* Scrolls inside its box if the table is ever wider than the screen; focusable only then. */}
         <ScrollBox className={s.tableBox} labelledBy="limits-caption">
           <table className={s.table}>
             <caption id="limits-caption" className="sr-only">
@@ -108,6 +111,7 @@ export default function RulesPage() {
         ))}
       </Section>
 
+      {/* The paragraph names every official site itself, so no separate list repeats them. */}
       <Section id="official-names">
         <p className={s.muted}>
           <Rich parts={R.officialNames.text} />

@@ -91,6 +91,7 @@ describe('parseAnnouncements', () => {
     expect(link('', 'https://www.podu.dev/')).toBeNull();
     expect(link(null, 'https://www.podu.dev/')).toBeNull();
     expect(link('Read more', null)).toBeNull();
+    // An odd link only loses the link, the message stays.
     expect(parseAnnouncements(200, { bar: { ...BAR, linkText: 'x', linkUrl: 'data:text/html,hi' }, popup: null }).bar).not.toBeNull();
   });
 });

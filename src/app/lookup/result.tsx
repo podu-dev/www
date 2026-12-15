@@ -9,6 +9,10 @@ import s from './lookup.module.css';
 
 type Found = Extract<LookupOutcome, { kind: 'pod' | 'check' }>;
 
+/**
+ * What a lookup found: the pod's public record, or what the name check says when nobody has it. `reservedTitle` is the
+ * name check's title for a reserved name (content/checker.json), shown above its message as on the home page.
+ */
 export function Result({ outcome, copy: L, reservedTitle }: { outcome: Found; copy: Lookup; reservedTitle: string }) {
   if (outcome.kind === 'pod') return <PodRecord pod={outcome.pod} copy={L} />;
   const R = L.result;
@@ -26,6 +30,7 @@ export function Result({ outcome, copy: L, reservedTitle }: { outcome: Found; co
       </section>
     );
   }
+  // Request, reserved, invalid (and a taken answer, which a lookup normally gets as a pod): the check's own words.
   return (
     <section aria-label={R.regionLabel} className={`${s.card} ${s.quiet}`}>
       <span className={s.mark} aria-hidden="true" />

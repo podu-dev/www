@@ -18,6 +18,7 @@ function markSeen(key: string): void {
   try {
     window.localStorage.setItem(key, '1');
   } catch {
+    // Storage blocked (private window): the popup may show again next visit. Harmless.
   }
 }
 
@@ -29,6 +30,7 @@ function Link({ link, className }: { link: AnnouncementLink; className: string }
   );
 }
 
+/** Calendar (info) or alert (warning), 16px, decorative. */
 function ToneIcon({ tone }: { tone: Announcement['tone'] }) {
   return (
     <svg className={s.icon} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -48,6 +50,11 @@ function ToneIcon({ tone }: { tone: Announcement['tone'] }) {
   );
 }
 
+/**
+ * The bar: a quiet band above the header, in the page flow (the sticky header still sticks below it once scrolled).
+ * It can't be closed and is a static note (no live region). The title is bold and the text follows; phones show the
+ * title only, while screen readers always get both. Everything is rendered as text.
+ */
 function Bar({ a }: { a: Announcement }) {
   return (
     <aside className={a.tone === 'warning' ? `${s.bar} ${s.warning}` : s.bar} aria-label="Announcement" data-tone={a.tone}>
@@ -63,6 +70,11 @@ function Bar({ a }: { a: Announcement }) {
   );
 }
 
+/**
+ * The popup: a native modal <dialog> (focus moves to Close, Escape closes, the page behind is inert), opened as soon
+ * as it arrives, which is already after load and an idle moment. A show-once popup is remembered in this browser when
+ * closed and stays closed until the message is edited; any other opens on every page load.
+ */
 function Popup({ a }: { a: Announcement }) {
   const ref = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -74,6 +86,7 @@ function Popup({ a }: { a: Announcement }) {
     const dialog = ref.current;
     if (!dialog || dialog.open || typeof dialog.showModal !== 'function') return;
     dialog.showModal();
+    // showModal focuses the first focusable element (the link, if any); the Close button is the safe first stop.
     closeRef.current?.focus();
   }, []);
 
@@ -100,6 +113,10 @@ function Popup({ a }: { a: Announcement }) {
   );
 }
 
+/**
+ * The dashboard's current bar and popup for www, asked for after the page has loaded and the browser is idle. Nothing
+ * is drawn until the answer arrives; a failed, slow or odd answer draws nothing.
+ */
 export function Announcements() {
   const [picks, setPicks] = useState<Picks | null>(null);
 

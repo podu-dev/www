@@ -26,8 +26,14 @@ function Block({ block }: { block: PolicyBlock }) {
 
 type Extra = { id: string; label: string };
 
+/** A summary longer than this many characters is set as body-large text rather than a lede. */
 export const LONG_SUMMARY = 280;
 
+/**
+ * One policy page: title, last-updated date and summary; "On this page"; the sections and the licence note.
+ * `children` (with `extra`, its entry in "On this page") is placed before the first section, e.g. the report box on
+ * /abuse.
+ */
 export function PolicyPage({ policy, children, extra }: { policy: Policy; children?: ReactNode; extra?: Extra }) {
   const items = [...(extra ? [{ id: extra.id, title: extra.label }] : []), ...policy.sections.map(({ id, heading }) => ({ id, title: heading }))];
   return (

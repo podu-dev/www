@@ -3,6 +3,10 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { hasLegacyPolyfill } from '../scripts/lib/legacy-polyfill.mjs';
 
+/**
+ * next.config.ts swaps Next.js's polyfill module for an empty one. check:out uses hasLegacyPolyfill to fail the build
+ * if the module shows up in a chunk again (e.g. Next.js moved or renamed it and the swap stopped matching).
+ */
 const require = createRequire(import.meta.url);
 const nextPolyfill = readFileSync(require.resolve('next/dist/build/polyfills/polyfill-module.js'), 'utf8');
 

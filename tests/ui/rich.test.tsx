@@ -109,6 +109,7 @@ describe('Rich: addresses in running text', () => {
     const { container } = render(<p><Rich parts={[{ kind: 'text', text: 'Found a problem? Email security@podu.dev. Or me@example.com.' }]} /></p>);
     expect(container.textContent).toBe('Found a problem? Email security@podu.dev. Or me@example.com.');
     expect(screen.getByRole('link', { name: 'security@podu.dev' })).toHaveAttribute('href', 'mailto:security@podu.dev');
+    // Only Podu's own addresses become links.
     expect(screen.queryByRole('link', { name: 'me@example.com' })).toBeNull();
   });
 

@@ -2,6 +2,11 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+/**
+ * Inline code and an inline pod address (PodAddress) share one size: `--code-size`, defined in globals.css and set
+ * smaller in the guides. A page whose inline code had its own number would leave the addresses beside it at another
+ * size.
+ */
 const SRC = join(import.meta.dirname, '..', 'src');
 const css = (p: string) => readFileSync(join(SRC, p), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 

@@ -4,6 +4,10 @@ import type { CopyLabels } from '@/content/types';
 import { podNameParts, type GuideRecordRow } from '@/lib/guide-steps';
 import s from './guides.module.css';
 
+/**
+ * The records a guide sets up, on a night panel in both themes: name, type and any note ("optional") on one line, the
+ * value under it, and a Copy button per value (icon-only on phones). Each row reads as one record-block line when copied as text.
+ */
 export function RecordBlock({ rows, copy, idPrefix }: { rows: readonly GuideRecordRow[]; copy: CopyLabels; idPrefix: string }) {
   return (
     <div className={s.records} data-records="">
@@ -35,6 +39,11 @@ export function RecordBlock({ rows, copy, idPrefix }: { rows: readonly GuideReco
   );
 }
 
+/**
+ * A record name; the example pod address in it in the brand's address colours (name pea-text, `.podu.dev` muted). A
+ * sub-name in front ("_github-challenge-yourorg.") may break (CodeToken); the address, with the dot before it, stays
+ * whole, so a long name breaks only before ".alice.podu.dev".
+ */
 function RecordName({ name }: { name: string }) {
   const p = podNameParts(name);
   if (!p) return <span className={s.recName}>{name}</span>;

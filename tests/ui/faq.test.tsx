@@ -43,9 +43,11 @@ describe('FAQ page without JavaScript (server HTML)', () => {
     const css = [...doc.querySelectorAll('noscript')].map((n) => n.textContent ?? n.innerHTML).join('');
     expect(css).toContain('details[data-nojs-open]::details-content');
     expect(css).toMatch(/content-visibility:\s*visible/);
+    // The plus/cross means nothing when every answer shows: it is hidden then.
     expect(css).toMatch(/details\[data-nojs-open\]\s*>\s*summary\s*>\s*svg\s*\{\s*display:\s*none/);
     const details = [...doc.querySelectorAll('details')];
     expect(details.every((d) => d.hasAttribute('data-nojs-open'))).toBe(true);
+    // With JavaScript nothing changes: the answers start closed.
     expect(details.some((d) => d.hasAttribute('open'))).toBe(false);
   });
 
@@ -56,6 +58,7 @@ describe('FAQ page without JavaScript (server HTML)', () => {
     expect(doc.querySelector('[role="search"]')!.hasAttribute('data-nojs-hide')).toBe(true);
     expect(doc.querySelector(`nav[aria-label="${FAQ.topicsLabel}"]`)!.parentElement!.hasAttribute('data-nojs-hide')).toBe(true);
     expect(doc.getElementById('faq-questions')!.parentElement!.hasAttribute('data-nojs-span')).toBe(true);
+    // Only these: no question, answer or heading is hidden.
     expect(doc.querySelectorAll('[data-nojs-hide]')).toHaveLength(2);
   });
 
@@ -147,12 +150,14 @@ describe('FAQ page with JavaScript', () => {
       const said = `${fillQuery(FAQ.noMatch.before, 'zzqx')} ${FAQ.noMatch.link.text}${FAQ.noMatch.after}`;
       expect(live).toHaveTextContent(said);
       watch.takeRecords();
+      // Still no match while typing on: the live region doesn't change at all.
       for (const value of ['zzqxw', 'zzqxwv', 'zzqxwvu']) {
         fireEvent.change(search(), { target: { value } });
         act(() => vi.advanceTimersByTime(800));
       }
       expect(watch.takeRecords()).toHaveLength(0);
       expect(live).toHaveTextContent(said);
+      // Matches again: the region empties.
       fireEvent.change(search(), { target: { value: 'email' } });
       expect(live).toBeEmptyDOMElement();
       watch.disconnect();
@@ -229,11 +234,11 @@ describe('FAQ page with JavaScript', () => {
     expect(FAQ.items.filter((i) => item(i.id).open).map((i) => i.id)).toEqual(['delete-account']);
   });
 
-  it('every answer links to itself', () => {
+  it('answers have no "link to this answer" link, but keep their id for deep links', () => {
     render(<FaqPage />);
     for (const i of FAQ.items) {
-      const link = within(item(i.id)).getByRole('link', { name: FAQ.linkToAnswer });
-      expect(link).toHaveAttribute('href', `#${i.id}`);
+      expect(within(item(i.id)).queryByRole('link', { name: FAQ.linkToAnswer })).toBeNull();
+      expect(item(i.id)).toHaveAttribute('id', i.id);
     }
   });
 

@@ -1,3 +1,7 @@
+/**
+ * The dashboard origin (dash.podu.dev) the static site links to and calls from the browser. Read from the build-time
+ * env NEXT_PUBLIC_DASH_URL; plain JavaScript so both the Next build and scripts/postbuild.mjs (the CSP) use it.
+ */
 export const DEFAULT_DASH_URL = 'https://dash.podu.dev';
 
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);

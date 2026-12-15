@@ -4,6 +4,12 @@ import s from './home.module.css';
 
 type Props = { example: Home['example']; labels: Pick<Lookup['result'], 'pointsAt' | 'records'> };
 
+/**
+ * The hero's right half on wide screens: what a claimed pod looks like once it is live, as on the dashboard's sign-in
+ * panel. Built from the content's example pod (no network call), labelled as an example, with no owner or dates, so
+ * it never reads as someone's real pod. Below 1100px it is hidden; the night figure under "How it works" shows the
+ * same example in full.
+ */
 export function HeroPod({ example: e, labels }: Props) {
   const pointer = e.records.find((r) => r.name === e.pod) ?? e.records[0];
   const types = [...new Set(e.records.map((r) => r.type))];

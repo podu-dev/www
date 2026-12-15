@@ -1,3 +1,18 @@
+/**
+ * Checks the built site in out/ (npm run check:out, after npm run build):
+ *  - every expected page exists (home, guides index, each guide in content/guides.json, the HTTPS guide and its four
+ *    pages, the four other-CA pages, FAQ, rules, compare, lookup, each policy, transparency, 404), plus sitemap.xml, robots.txt,
+ *    .well-known/security.txt, the manifest, _headers and _redirects;
+ *  - every same-site href/src in every page resolves to a file in out/ (no broken internal links);
+ *  - every sitemap URL is a page, and each page's canonical link is its own www URL;
+ *  - every page carries a CSP meta that allows each of its inline scripts;
+ *  - every JavaScript chunk starts with the V8 compile hint (scripts/lib/compile-hints.mjs);
+ *  - no such chunk carries Next.js's legacy polyfill module (the swap in next.config.ts still matches);
+ *  - out/.well-known/security.txt is byte-identical to content/security.txt;
+ *  - no page has an email address outside an email_off … email_on region (scripts/lib/email-guard.mjs), so the
+ *    host's email obfuscation leaves every address alone.
+ * Exits 1 with a list of problems, or prints a summary.
+ */
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { hasCompileHint, wantsCompileHint } from './lib/compile-hints.mjs';
@@ -20,7 +35,12 @@ if (!existsSync(OUT)) {
 const json = (name) => JSON.parse(readFileSync(join(ROOT, 'content', name), 'utf8'));
 const guides = json('guides.json');
 const policies = json('policies.json');
+/** The four "Do it yourself" pages under the HTTPS guide (www-only: src/content-www/https-diy.ts, DIY_PAGES). */
+const httpsPages = ['web-check', 'dns-check', 'manage', 'trouble'].map((slug) => `/guides/https/${slug}`);
+/** The four "Other free CAs" pages (www-only: src/content-www/https-other-cas.ts, OTHER_CA_PAGES). */
+const otherCaPages = ['/guides/https/other-cas', ...['zerossl', 'google', 'actalis'].map((slug) => `/guides/https/other-cas/${slug}`)];
 
+/** The file a URL path is served from, as Cloudflare Pages resolves it, or null. */
 function fileFor(path) {
   const clean = decodeURIComponent(path).replace(/\/+$/, '') || '/';
   if (clean === '/') return 'index.html';
@@ -32,10 +52,13 @@ function fileFor(path) {
   return null;
 }
 
+// 1. Expected pages and files.
 const expectedPages = [
   '/',
   '/guides',
   '/guides/https',
+  ...httpsPages,
+  ...otherCaPages,
   ...guides.guides.map((g) => g.path),
   '/faq',
   '/rules',
@@ -43,6 +66,9 @@ const expectedPages = [
   ...policies.policies.map((p) => p.path),
   '/transparency',
   '/compare',
+  '/compare/is-a-dev',
+  '/compare/duckdns',
+  '/compare/freedns',
   '/404',
 ];
 for (const path of expectedPages) {
@@ -52,11 +78,13 @@ for (const path of expectedPages) {
 const expectedFiles = ['sitemap.xml', 'robots.txt', '.well-known/security.txt', 'manifest.webmanifest', 'icon.svg', 'icon.png', 'apple-icon.png', 'podu-social-card.png', '_headers', '_redirects'];
 for (const f of expectedFiles) if (!existsSync(join(OUT, f))) fail(`missing file ${f}`);
 
+// 2. security.txt is the exported bytes.
 const sec = join(OUT, '.well-known/security.txt');
 if (existsSync(sec) && !readFileSync(sec).equals(readFileSync(join(ROOT, 'content', 'security.txt')))) {
   fail('.well-known/security.txt differs from content/security.txt');
 }
 
+// 3. Links, canonical and CSP on every page.
 const pages = walk(OUT).filter((f) => f.endsWith('.html'));
 let links = 0;
 let emailPages = 0;
@@ -91,6 +119,7 @@ for (const rel of pages) {
   }
 }
 
+// 4. The compile hint on every JavaScript chunk, and no legacy polyfill module in any of them.
 const chunks = walk(OUT).filter(wantsCompileHint);
 if (!chunks.length) fail('no JavaScript chunks under _next/static/chunks');
 for (const rel of chunks) {
@@ -99,6 +128,7 @@ for (const rel of chunks) {
   if (hasLegacyPolyfill(js)) fail(`${rel}: has Next.js's legacy polyfill module (the swap in next.config.ts no longer matches)`);
 }
 
+// 5. Every sitemap URL is a page on this site.
 const sitemap = existsSync(join(OUT, 'sitemap.xml')) ? readFileSync(join(OUT, 'sitemap.xml'), 'utf8') : '';
 const locs = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
 for (const loc of locs) {

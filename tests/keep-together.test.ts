@@ -21,6 +21,7 @@ describe('keepTokens', () => {
       'Level 4',
       'Dhaka-1215',
     ]);
+    // Only the compound itself: not the end of a longer token, and no other words.
     expect(kept('IPv4-only, 30 days, Lets Encrypt, level 4, Suite501')).toEqual([]);
   });
 
@@ -37,6 +38,7 @@ describe('keepTokens', () => {
       'DNS-over-HTTPS',
       'command-and-control',
     ]);
+    // Two-part words and a hyphen at either end stay as they were; part of a longer token is not split off.
     expect(kept('my-app, built-in, -by-step, step-by-, step-by-step-')).toEqual([]);
   });
 

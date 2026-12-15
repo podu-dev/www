@@ -5,7 +5,9 @@ import { LookupFromUrl } from '@/app/lookup/lookup-from-url';
 import LookupPage from '@/app/lookup/page';
 import { LOOKUP } from '@/content';
 
+/** A paragraph whose whole text is `text` (its last words sit in a keep-together span). */
 const para = (text: string) => (_: string, el: Element | null) => el?.tagName === 'P' && el.textContent === text;
+
 
 const nav = vi.hoisted(() => ({ push: vi.fn(), name: null as string | null }));
 vi.mock('next/navigation', () => ({
@@ -14,6 +16,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 const API = 'https://dash.podu.dev/api/lookup';
+/** The call for one name: POST JSON with the name and a Turnstile token ('' here: no site key in tests), no cookies. */
 const asked = (name: string, more: Record<string, unknown> = {}) =>
   [API, expect.objectContaining({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, token: '' }), credentials: 'omit', ...more })] as const;
 const NET = "We couldn’t check that right now. Try again.";
@@ -51,6 +54,7 @@ afterEach(() => {
 });
 
 const region = () => screen.getByRole('region', { name: 'Pod record' });
+/** What a screen reader gets: the text without aria-hidden parts (addresses have an sr-only copy and a coloured one). */
 const spoken = (el: Element) => {
   const copy = el.cloneNode(true) as Element;
   copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
@@ -149,6 +153,7 @@ describe('LookupClient', () => {
     expect(card).not.toHaveAttribute('aria-busy');
     expect(within(card).getByRole('heading', { level: 2, name: 'alice.podu.dev' })).toBeInTheDocument();
     expect(within(card).getByText('Live')).toBeInTheDocument();
+    // The same polite status node (it stays in the page) now says what was found, in a few words.
     expect(live).toBeInTheDocument();
     expect(live).toHaveTextContent('alice.podu.dev: Live');
     expect(card.contains(live)).toBe(false);
@@ -179,6 +184,7 @@ describe('LookupClient', () => {
       expect.stringMatching(/^aliceTXThello/),
       expect.stringMatching(/^_atproto\.aliceTXTdid=did:plc:abc/),
     ]);
+    // Host verification values (shared sets such as _vercel.podu.dev) are not shown on the public page.
     expect(card).not.toHaveTextContent('Host verification for this pod');
     expect(card).not.toHaveTextContent('vc-domain-verify');
     const copies = within(records).getAllByRole('button', { name: 'Copy' });
@@ -186,6 +192,7 @@ describe('LookupClient', () => {
     await act(async () => fireEvent.click(copies[2]));
     expect(writeText).toHaveBeenCalledWith('did=did:plc:abc');
     expect(within(records).getByRole('button', { name: 'Copied' })).toHaveAccessibleDescription('did=did:plc:abc');
+    // "Points at" keeps the full value as a tooltip; the CSS cuts it to one line with "…".
     expect(within(facts).getByText('alice.github.io')).toHaveAttribute('title', 'alice.github.io');
 
     const table = within(card).getByRole('table', { name: 'History' });
@@ -208,6 +215,7 @@ describe('LookupClient', () => {
     render(<LookupClient raw="alice" />);
     const flagged = await screen.findByText('Flagged');
     expect(flagged.closest('dd')).toHaveTextContent('Flagged · 18 Nov 2026');
+    // One even, non-breaking space on each side of the dot: the dot never starts or ends a line.
     expect(flagged.closest('dd')?.textContent).toBe('Flagged\u00A0·\u00A018 Nov 2026');
   });
 
@@ -284,6 +292,7 @@ describe('LookupClient', () => {
     render(<LookupClient raw="admin" />);
     await screen.findByText(para('Reserved for the platform.'));
     expect(region()).toHaveTextContent('admin.podu.dev');
+    // The name check's own title for a reserved name, as on the home page, between the address and the message.
     expect(within(region()).getByText("This name can’t be claimed.").tagName).toBe('STRONG');
     expect(spoken(region())).toBe("admin.podu.devThis name can’t be claimed. Reserved for the platform.");
   });
@@ -331,6 +340,7 @@ describe('LookupClient', () => {
       expect(sub.querySelector('.keep')).toHaveTextContent(/^a moment\.$/);
       expect(alert.textContent).toBe(`${U.title} ${U.text}`);
       expect(screen.getAllByRole('button', { name: U.retry })).toHaveLength(1);
+      // Never the old split network line ("We couldn’t check that right now." / "Try again.").
       expect(document.body).not.toHaveTextContent(NET);
       unmount();
     }

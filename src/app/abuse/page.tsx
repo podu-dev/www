@@ -11,6 +11,7 @@ const R = POLICIES.abuseReport;
 
 export const metadata = pageMetadata({ path: policy.path, ...policy.page });
 
+/** /abuse: the policy, with the report box. The form itself lives on the dashboard (/report). */
 export default function AbusePage() {
   return (
     <PolicyPage policy={policy} extra={{ id: R.id, label: R.title }}>
@@ -24,6 +25,7 @@ export default function AbusePage() {
             {R.formLink}
           </ReportLink>
         </p>
+        {/* The hairline spans the panel; the line of text in it keeps to the measure. */}
         <div className={s.alt}>
           <p>
             {R.email.before} <SmartLink href={`mailto:${R.email.address}`}>{R.email.address}</SmartLink>

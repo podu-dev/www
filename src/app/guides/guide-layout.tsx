@@ -9,18 +9,26 @@ import type { Link as LinkData } from '@/content/types';
 import s from './guides.module.css';
 
 type Props = {
-  crumbs: { index: LinkData; current: string };
+  /** The breadcrumb: the guides index, any pages between (the HTTPS guide above its own pages), then this page. */
+  crumbs: { index: LinkData; parents?: readonly LinkData[]; current: string };
   title: string;
   lede: ReactNode;
+  /** Record type tags under the lede (none on the HTTPS guide). */
   tags?: readonly string[];
   toc: { title: string; items: readonly TocItem[] };
   claim: LinkData;
+  /** Below the sections: the "previous / next guide" links. */
   pager?: ReactNode;
   children: ReactNode;
 };
 
 const END_ID = 'guide-end';
 
+/**
+ * The layout of a guide: breadcrumb, title, lede and tags; the
+ * sections; "On this page" as a sticky side column with the claim button from 1024px, folded into a disclosure at the
+ * top below that. The side column comes before the sections in the source, so keyboard users reach it early.
+ */
 export function GuideLayout({ crumbs, title, lede, tags, toc, claim, pager, children }: Props) {
   return (
     <article className={s.layout} aria-labelledby="guide-title">
@@ -32,6 +40,16 @@ export function GuideLayout({ crumbs, title, lede, tags, toc, claim, pager, chil
                 {crumbs.index.text}
               </Link>
             </li>
+            {crumbs.parents?.map((c) => (
+              <li key={c.href}>
+                <span aria-hidden="true" className={s.crumbSep}>
+                  /
+                </span>
+                <Link href={c.href} className={s.crumbLink}>
+                  {c.text}
+                </Link>
+              </li>
+            ))}
             <li className={s.crumbHere}>
               <span aria-hidden="true" className={s.crumbSep}>
                 /

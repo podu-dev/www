@@ -5,6 +5,7 @@ import s from './home.module.css';
 
 type Props = { hosts: Home['hosts'] };
 
+/** The row under the hero: "Guides for", a pill per host guide, then a pill to every guide (beside the last host). */
 export function HostChips({ hosts }: Props) {
   return (
     <div className={s.chips}>
@@ -19,6 +20,7 @@ export function HostChips({ hosts }: Props) {
             </Link>
           );
           if (i < hosts.items.length - 1) return <li key={h.guide}>{chip}</li>;
+          // The last host carries "All guides" with it, so a wrapped row never leaves "All guides" alone.
           return (
             <li key={h.guide} className={s.chipPair}>
               {chip}

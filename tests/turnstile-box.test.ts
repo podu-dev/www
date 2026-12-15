@@ -2,6 +2,12 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+/**
+ * The invisible Turnstile widget renders into its box on the first check. A margin or padding on
+ * the box, or on its children, would appear then and push everything below down by that much. Nothing may move.
+ * line-height is allowed, and must be 0: the inline 0-size iframe would otherwise sit on a line box (a strut of about
+ * 27 px).
+ */
 const SRC = join(import.meta.dirname, '..', 'src');
 const BOXES = ['app/_home/name-checker.module.css', 'app/lookup/lookup.module.css'];
 

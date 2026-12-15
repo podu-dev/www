@@ -1,3 +1,12 @@
+/**
+ * A small local server for out/ (npm run serve:out -- [port]), for checks and Lighthouse only. It resolves paths the
+ * way Cloudflare Pages does (file, file.html, dir/index.html, else 404.html with status 404) and applies the path
+ * rules of out/_headers (same-name headers joined with ", ", as Pages does). Text files are compressed (brotli or gzip,
+ * per Accept-Encoding) as the host does, so Lighthouse sees realistic transfer sizes. Each compressed body is kept in
+ * memory until its file changes: a host serves cached compressed files, and compressing a large script on every request
+ * (a quarter of a second at brotli's top level) would hold up the requests behind it and skew Lighthouse.
+ * Listens on 127.0.0.1 only.
+ */
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
@@ -20,6 +29,7 @@ const TYPES = {
 
 const COMPRESS = new Set(['.html', '.js', '.css', '.json', '.txt', '.xml', '.svg', '.webmanifest']);
 
+/** [{ pattern: RegExp, headers: [name, value][] }] from out/_headers; host-specific rules are skipped. */
 function readRules() {
   const rules = [];
   let current = null;
@@ -40,6 +50,7 @@ function readRules() {
 
 const rules = readRules();
 
+/** Compressed bodies by file and encoding, kept while the file's mtime and size are unchanged. */
 const compressed = new Map();
 
 function compress(file, encoding) {

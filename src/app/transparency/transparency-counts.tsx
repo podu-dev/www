@@ -13,6 +13,11 @@ const LOADING = 'Loading the counts…';
 const EMPTY = 'Nothing has been taken down or released yet.';
 const FAILED = 'The counts can’t be loaded right now. Try again later.';
 
+/**
+ * The monthly counts, fetched once from the dashboard after load: a polite status line while loading, then a table
+ * (one row per month, newest first), the empty line or the failure line. No retry loop. The status line is hidden
+ * without JavaScript, where the page's noscript note says why nothing loads.
+ */
 export function TransparencyCounts() {
   const [state, setState] = useState<State>({ kind: 'loading' });
 
@@ -61,6 +66,7 @@ export function TransparencyCounts() {
   );
 }
 
+/** A month's total for one action, with its reasons under it as small text. */
 function Cell({ counts }: { counts: ActionCounts }) {
   return (
     <td>

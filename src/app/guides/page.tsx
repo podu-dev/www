@@ -10,6 +10,10 @@ const I = GUIDES.index;
 
 export const metadata = pageMetadata({ path: I.path, title: I.title, description: I.description });
 
+/**
+ * The guides index: one section per content group, each guide a card (host name, one line, record type tags) whose
+ * whole surface is its link. Old `/guides#<id>` links are sent on to the guide's own page.
+ */
 export default function GuidesPage() {
   return (
     <div className={s.index}>

@@ -12,10 +12,12 @@ function setClipboard(writeText: ((text: string) => Promise<void>) | undefined) 
   Object.defineProperty(navigator, 'clipboard', { value: writeText ? { writeText } : undefined, configurable: true });
 }
 
+/** The last character before every line-break opportunity: no on-screen line may end right after a hyphen. */
 function breakSides(el: Element) {
   return [...el.querySelectorAll('wbr')].map((w) => (w.previousSibling?.textContent ?? '').slice(-1));
 }
 
+/** The first character after every line-break opportunity. */
 function nextStarts(el: Element) {
   return [...el.querySelectorAll('wbr')].map((w) => (w.nextSibling?.textContent ?? '').slice(0, 1));
 }
@@ -47,9 +49,11 @@ describe('long inline code in a guide', () => {
     );
     const code = container.querySelector('code') as HTMLElement;
     expect(code.textContent).toBe(`${VALUE} --nginx`);
+    // One break, BEFORE the dot: never "…017." then "com" alone.
     expect(code.querySelectorAll('wbr')).toHaveLength(1);
     expect(nextStarts(code)).toEqual(['.']);
     expect(breakSides(code)).not.toContain('-');
+    // A long token that fits a full line from 640px is marked to keep together there.
     expect(code.querySelector('span:has(wbr)')?.className).toMatch(/fit/);
   });
 

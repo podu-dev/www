@@ -9,6 +9,7 @@ const ITEMS = [
   { id: 'three', title: 'Last part' },
 ];
 
+/** A controllable IntersectionObserver: tests fire every observer's callback by hand. */
 const observers: { cb: IntersectionObserverCallback; els: Element[] }[] = [];
 class FakeIO {
   els: Element[] = [];
@@ -146,6 +147,7 @@ describe('TocHighlight', () => {
     expect(colScroll).toHaveBeenCalledWith({ top: 252, behavior: expect.any(String) });
     expect(pageScroll).not.toHaveBeenCalled();
 
+    // Tabbing out of the list after the column was scrolled away brings the current link back into view.
     colScroll.mockClear();
     const side = col.querySelector<HTMLAnchorElement>('nav:not(:has(details)) a[href="#three"]')!;
     side.focus();

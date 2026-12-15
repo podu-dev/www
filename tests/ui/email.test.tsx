@@ -41,6 +41,7 @@ describe('email addresses (kept away from the host rewriting them)', () => {
     expect((html.match(/<!--email_on-->/g) ?? []).length).toBe(6);
     expect(html).toContain('<a href="mailto:support@podu.dev"><span class="keep">email us</span></a>');
     expect(html).toContain('<span class="keep">Dhaka-1215</span>');
+    // An ordinary link carries no markers.
     expect(html).toMatch(/<a href="\/rules">the rules<\/a><\/p>/);
   });
 

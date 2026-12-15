@@ -9,20 +9,27 @@
 .description { color: var(--muted); font-size: var(--text-small); max-width: 32ch; }
 
 /*
- * The rules and policies links side by side, wrapping onto more lines on narrow screens.
- * Every link keeps a 44px-high tap box, so the rows stay easy to tap while the footer stays short.
+ * One list of links in a grid. Under 600px: two columns of equal width. From 600px: two rows, as many columns as half
+ * the links (--cols, set by site-footer.tsx), each as wide as its widest word, so the rows line up as one block.
+ * Each grid cell is a 44px-high tap box filled by its link. The 10px padding on each side of a word makes neighbouring
+ * boxes meet (no gap, no overlap) with 20px between words, and the list's -10px margin keeps the outer words level
+ * with the brand (and the right edge from 1024px).
  */
 .links { min-width: 0; }
-.list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: var(--space-5); }
+.list {
+  list-style: none; padding: 0; margin: 0 -10px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0;
+}
+.list li { display: flex; min-width: 0; }
 .list a {
-  /* The tap box reaches 10px past the word on each side (half the column gap, so neighbours never overlap): at least
-     44px wide even for "FAQ". The negative margin keeps the words where they were. */
-  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px;
-  padding-inline: 10px; margin-inline: -10px;
+  display: flex; align-items: center; flex: 1; min-height: 44px; min-width: 44px; padding-inline: 10px;
   color: var(--muted); font-size: var(--text-small); text-decoration: none; white-space: nowrap;
   transition: color var(--motion) var(--ease);
 }
 .list a:hover { color: var(--ink); text-decoration: underline; }
+@media (min-width: 600px) {
+  .list { grid-template-columns: repeat(var(--cols, 5), max-content); justify-content: start; }
+}
 
 .bottom {
   max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter) var(--space-4);
@@ -31,7 +38,7 @@
 }
 .bottom::before { content: ''; display: block; flex-basis: 100%; border-top: 1px solid var(--line); margin-bottom: var(--space-2); }
 .bottom p { padding: var(--space-2) 0; }
-/* The support address and GitHub, side by side: each a 44px-high tap box like the links above. */
+/* The support address and the "Star on GitHub" pill, side by side: each a 44px-high tap box like the links above. */
 .contact { display: flex; flex-wrap: wrap; column-gap: var(--space-5); }
 .contact a {
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px;
@@ -39,7 +46,17 @@
   color: var(--muted); text-decoration: none; transition: color var(--motion) var(--ease);
 }
 .contact a:hover { color: var(--ink); text-decoration: underline; }
-.bottom p.contact { padding: 0; }
+.bottom p.contact { padding: 0; align-items: center; }
+/* The pill: a quiet outline in the line colour inside the 44px tap box; on hover the words and outline darken to ink. */
+.contact a.star { margin-inline: 0; padding-inline: 0; }
+.pill {
+  display: inline-flex; align-items: center; gap: var(--space-1); min-height: 30px; padding: 0 var(--space-3);
+  border: 1px solid var(--line); border-radius: var(--radius-pill); line-height: 1; white-space: nowrap;
+  transition: border-color var(--motion) var(--ease);
+}
+.starIcon { flex: none; display: block; }
+.contact a.star:hover { text-decoration: none; }
+.contact a.star:hover .pill { border-color: currentColor; }
 
 /* From 1024px: the brand on the left, the links on the right, level with the wordmark. */
 @media (min-width: 1024px) {
@@ -47,5 +64,5 @@
     grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-16); align-items: center;
     padding-top: var(--space-10); padding-bottom: var(--space-6);
   }
-  .list { justify-content: flex-end; }
+  .list { justify-content: end; }
 }

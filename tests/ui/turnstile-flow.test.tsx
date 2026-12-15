@@ -2,6 +2,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { TurnstileRenderOptions } from '@/lib/turnstile';
 
+/*
+ * The checker and Look up with a site key set at build time (Cloudflare's always-pass test key; never the real one)
+ * and a fake window.turnstile: every request carries a fresh token from a widget rendered with the call's action.
+ */
 const TEST_KEY = '1x00000000000000000000AA';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }), useSearchParams: () => new URLSearchParams() }));

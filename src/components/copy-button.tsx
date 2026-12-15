@@ -5,15 +5,25 @@ import type { CopyLabels } from '@/content/types';
 import s from './copy-button.module.css';
 
 type Props = {
+  /** The exact text put on the clipboard. */
   value: string;
   labels: CopyLabels;
+  /** The element that shows the value: it describes the button, and it is selected when the clipboard can't be used. */
   targetId?: string;
   className?: string;
+  /** Icon-only below 640px (a 44px square), labelled as usual from 640px. Its name is the same label (aria-label). */
   compact?: boolean;
 };
 
+/** How long the button says "Copied". */
 const DONE_MS = 2000;
 
+/**
+ * A small "Copy" button for one value. On success it reads "Copied" for two seconds and a polite status line says so
+ * (the label swap alone isn't announced by every screen reader). When the clipboard is missing or refuses (an
+ * insecure context, a denied permission), it never claims success: it selects the shown value, so it can be copied by
+ * hand, and the status line says `labels.failed`. Both labels share one grid cell, so the width never changes.
+ */
 export function CopyButton({ value, labels, targetId, className, compact = false }: Props) {
   const [result, setResult] = useState<'idle' | 'done' | 'failed'>('idle');
   const done = result === 'done';

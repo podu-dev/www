@@ -12,8 +12,13 @@ import styles from './name-checker.module.css';
 const C: Checker = checker;
 const IDLE: Result = { kind: 'idle' };
 
+/** Field width: the typed name (or the placeholder) in ch plus room for the caret, so `.podu.dev` follows the name. */
 const fieldWidth = (name: string) => `calc(${name.length || C.placeholder.length}ch + 2px)`;
 
+/**
+ * The home page name checker: asks the dashboard's POST /api/check from the browser, each check with a fresh invisible
+ * Turnstile token (Cloudflare's script loads once someone starts typing).
+ */
 export function NameChecker() {
   const [name, setName] = useState('');
   const [result, setResult] = useState<Result>(IDLE);
@@ -59,11 +64,13 @@ export function NameChecker() {
     void check(name);
   }
 
+  /** Try again unmounts its own button: keep keyboard focus in the checker (on the field) instead of losing it to the page. */
   function retry() {
     inputRef.current?.focus();
     void check(name);
   }
 
+  /** The whole field is one target: a click on the suffix or the empty end puts the caret after the name. */
   function focusField(e: MouseEvent<HTMLDivElement>) {
     const el = inputRef.current;
     if (!el || e.target === el) return;
@@ -79,6 +86,7 @@ export function NameChecker() {
         {C.label}
       </label>
       <div className={styles.bar} data-tone={tone}>
+        {/* Clicks only: the input inside is the keyboard target. */}
         <div className={styles.field} onClick={focusField}>
           <input
             ref={inputRef}
@@ -107,7 +115,12 @@ export function NameChecker() {
           {C.submit}
         </button>
       </div>
+      {/* The invisible Turnstile widget; it shows itself only if Cloudflare needs a click. */}
       <div ref={turnstile.ref} className={styles.turnstile} />
+      {/*
+        One slot holds the hint or a result. From the first keystroke it reserves the height of the tallest answer, so a
+        result arriving later never moves the page; it grows in answer to typing only.
+      */}
       <div className={styles.slot} data-active={name ? '' : undefined}>
         <p id="pod-name-hint" className={styles.hint} hidden={result.kind !== 'idle'}>
           {C.hint}

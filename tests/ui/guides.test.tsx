@@ -9,6 +9,7 @@ import { GUIDES, SITE } from '@/content';
 const P = GUIDES.page;
 const guide = async (slug: string) => render(await GuidePage({ params: Promise.resolve({ slug }) }));
 
+/** No ALL-CAPS eyebrows (no uppercase-styled spans before headings) and no arrows appended to links. */
 function expectNoTemplateTells(container: HTMLElement) {
   expect(container.textContent).not.toMatch(/[→←]/);
   expect(container.innerHTML).not.toMatch(/eyebrow/i);
@@ -39,6 +40,7 @@ describe('guides index', () => {
     render(<GuidesPage />);
     const card = screen.getByRole('link', { name: 'Google Search Console' }).closest('li')!;
     expect(card.querySelectorAll('p')).toHaveLength(1);
+    // Every other card keeps its row of tags, none of them empty.
     for (const g of GUIDES.guides.filter((x) => x.recordTypes.length > 0)) {
       const other = screen.getByRole('link', { name: g.label }).closest('li')!;
       expect([...other.querySelectorAll('p:last-child > span')].map((t) => t.textContent)).toEqual(g.recordTypes);
@@ -155,6 +157,7 @@ describe('/guides/https', () => {
   });
 });
 
+/** The words a list row shows, as the reader sees them. */
 const rowText = (li: Element) => li.textContent;
 const plain = (parts: { text: string }[]) => parts.map((p) => p.text).join('');
 

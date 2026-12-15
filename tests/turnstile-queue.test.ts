@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fetchCheck } from '@/lib/checker';
 import { createTokenSource, type TurnstileApi, type TurnstileRenderOptions } from '@/lib/turnstile';
 
+/** A widget whose every run answers `t<n>` after one second. */
 function slowWidget() {
   let opts: TurnstileRenderOptions | null = null;
   let n = 0;
@@ -35,6 +36,7 @@ describe('superseded requests', () => {
     const src = source(api);
     const fetchImpl = vi.fn(async () => new Response(JSON.stringify({ status: 'free' }), { status: 200 }));
     const sent: number[] = [];
+    // Typing "a", "al", "ali": each debounce fires a check, the previous one is aborted (as name-checker does).
     const c1 = new AbortController();
     void fetchCheck('https://dash.podu.dev', 'a', c1.signal, src.token, fetchImpl);
     await vi.advanceTimersByTimeAsync(400);
@@ -51,8 +53,10 @@ describe('superseded requests', () => {
     });
     await vi.advanceTimersByTimeAsync(5000);
     expect(await last).toEqual({ kind: 'free', name: 'ali' });
+    // The in-progress run (started for "a") finishes 200 ms after "ali" asks; then "ali" gets its own one-second run.
     expect(sent[0]).toBeLessThanOrEqual(1200);
     expect(api.execute).toHaveBeenCalledTimes(2);
+    // Only the latest check reached the dashboard, with the second run's token.
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     expect(JSON.parse((fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].body as string)).toEqual({ name: 'ali', token: 't2' });
   });
@@ -67,7 +71,9 @@ describe('superseded requests', () => {
     first.abort();
     const gone = new AbortController();
     gone.abort();
+    // Aborted before asking: answered at once.
     expect(await src.token(gone.signal)).toBe('');
+    // Aborted while it waits behind the run in progress: skipped when its turn comes.
     const waiting = new AbortController();
     const b = src.token(waiting.signal);
     await vi.advanceTimersByTimeAsync(10);
@@ -76,6 +82,7 @@ describe('superseded requests', () => {
     expect(await a).toBe('t1');
     expect(await b).toBe('');
     expect(api.execute).toHaveBeenCalledTimes(1);
+    // No signal: as before.
     const c = src.token();
     await vi.advanceTimersByTimeAsync(1000);
     expect(await c).toBe('t2');

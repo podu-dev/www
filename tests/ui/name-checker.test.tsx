@@ -2,9 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { NameChecker } from '@/app/_home/name-checker';
 
+/** A paragraph whose whole text is `text` (its last words sit in a keep-together span). */
 const para = (text: string) => (_: string, el: Element | null) => el?.tagName === 'P' && el.textContent === text;
 
+
 const API = 'https://dash.podu.dev/api/check';
+/** The call for one name: POST JSON with the name and a Turnstile token ('' here: no site key in tests), no cookies. */
 const asked = (name: string, more: Record<string, unknown> = {}) =>
   [API, expect.objectContaining({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, token: '' }), credentials: 'omit', ...more })] as const;
 const UNREACHABLE = "The name check didn’t answer.";
@@ -27,6 +30,7 @@ afterEach(() => {
 const input = () => screen.getByLabelText('Check if a name is free') as HTMLInputElement;
 const liveRegion = (container: HTMLElement) => container.querySelector('[aria-live="polite"]') as HTMLElement;
 const slot = (container: HTMLElement) => liveRegion(container).parentElement as HTMLElement;
+/** What a screen reader gets: the text without aria-hidden parts, whitespace collapsed. */
 const said = (el: Element) => {
   const copy = el.cloneNode(true) as Element;
   copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
@@ -106,8 +110,9 @@ describe('NameChecker', () => {
     const { container } = render(<NameChecker />);
     checkNow(long);
     const link = await screen.findByRole('link', { name: `Claim ${long}.podu.dev` });
+    // The address may be cut short on screen (one line, ellipsis); the whole of it stays in the DOM and in a tooltip.
     const addresses = liveRegion(container).querySelectorAll(`[title="${long}.podu.dev"]`);
-    expect(addresses.length).toBe(3);
+    expect(addresses.length).toBe(3); // title line, record preview, claim button
     expect(link.querySelector('[data-part="lead"]')).toHaveTextContent(/^Claim$/);
     expect(link).toHaveAttribute('title', `Claim ${long}.podu.dev`);
   });
@@ -120,7 +125,9 @@ describe('NameChecker', () => {
     const region = liveRegion(container);
     const sentences = [...region.querySelectorAll('.sr-only')].map((n) => n.textContent);
     expect(sentences).toContain('alice-dev.podu.dev is free.');
+    // Every visual (possibly truncated) address sits inside aria-hidden.
     for (const el of region.querySelectorAll('[title="alice-dev.podu.dev"]')) expect(el.closest('[aria-hidden="true"]')).not.toBeNull();
+    // The record preview still reads the full name.
     expect(said(within(region).getByRole('group', { name: "The record we’ll create" }))).toContain('alice-dev');
   });
 
@@ -161,15 +168,19 @@ describe('NameChecker', () => {
     const region = liveRegion(container);
     expect(said(region)).toContain('Try a variation, like taken-my-portfolio-dev or taken-my-portfolioapp.');
     const hint = [...region.querySelectorAll('p')].find((p) => p.textContent?.startsWith('Try a variation'))!;
+    // Not clamped (the whole hint shows) and not balanced (the clamp class carried both).
     expect(hint.className).not.toMatch(/clamp/);
     const tokens = [...hint.querySelectorAll('[data-token]')];
     expect(tokens.map((t) => t.textContent)).toEqual(['taken-my-portfolio-dev', 'taken-my-portfolioapp.']);
     for (const t of tokens) {
+      // One unbreakable token (nowrap) while it fits the line; a break point after each hyphen of the name, used only
+      // once the token is marked wider than the line (no layout here, so never marked).
       expect(t.className).toMatch(/token/);
       expect(t.hasAttribute('data-long')).toBe(false);
       expect(t.querySelectorAll('wbr')).toHaveLength(2);
       for (const w of t.querySelectorAll('wbr')) expect(w.previousSibling?.textContent).toMatch(/-$/);
     }
+    // The name's last segment with what follows it (and the full stop) stays whole: never "e-dev" or a lone "p.".
     expect(tokens.map((t) => t.querySelector(':scope > .keep')?.textContent)).toEqual(['portfolio-dev', 'portfolioapp.']);
     expect(hint.textContent).toBe('Try a variation, like taken-my-portfolio-dev or taken-my-portfolioapp.');
   });
@@ -225,6 +236,7 @@ describe('NameChecker', () => {
     checkNow('-ab');
     expect(await screen.findByText("Names can’t start or end with a hyphen.")).toBeInTheDocument();
     expect(said(liveRegion(container))).toContain('Move the hyphen inside the name, like my-app.');
+    // The line under the title keeps its last two words together: never "my-app." alone on a line.
     const sub = [...container.querySelectorAll('p')].find((p) => p.textContent === 'Move the hyphen inside the name, like my-app.')!;
     expect(sub.querySelector('.keep')).toHaveTextContent(/^like my-app\.$/);
 
@@ -278,6 +290,7 @@ describe('NameChecker', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenLastCalledWith(...asked('alice'));
     expect(said(liveRegion(container))).toContain('alice.podu.dev is free.');
+    // The pending debounce was cancelled, so no second request follows.
     await act(() => vi.advanceTimersByTimeAsync(400));
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
@@ -320,6 +333,7 @@ describe('NameChecker', () => {
     expect(fetchMock).toHaveBeenLastCalledWith(...asked('alice'));
     expect(said(liveRegion(container))).toContain('alice.podu.dev is free.');
 
+    // The stale answer arriving late never replaces the fresh one.
     await act(async () => {
       releaseFirst(new Response(JSON.stringify({ status: 'taken', message: 'Taken.' }), { status: 200 }));
       await vi.advanceTimersByTimeAsync(0);

@@ -2,6 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
+/**
+ * src/app/font-fallbacks.css holds metric-adjusted fallback faces, so text drawn before a web font arrives takes the
+ * same space as the web font (no layout shift on the swap). The overrides are worked out here from the font files the
+ * same way next/font does (its fontkit and its average-width string), so they can't drift from the fonts.
+ */
 const require = createRequire(import.meta.url);
 const fontkit = require('next/dist/compiled/@next/font/dist/fontkit').default as (buf: Buffer) => Font;
 type Font = { unitsPerEm: number; ascent: number; descent: number; lineGap: number; glyphsForString: (s: string) => { advanceWidth: number }[] };
@@ -9,6 +14,7 @@ type Font = { unitsPerEm: number; ascent: number; descent: number; lineGap: numb
 const css = readFileSync(new URL('../src/app/font-fallbacks.css', import.meta.url), 'utf8');
 const fontsTs = readFileSync(new URL('../src/app/fonts.ts', import.meta.url), 'utf8');
 
+// next/font's reference widths: Arial (sans) and, for the mono face, Courier New (every glyph 1229/2048 em).
 const ARIAL = 934.5116279069767 / 2048;
 const COURIER_NEW = 1229 / 2048;
 const AVG_CHARS = 'aaabcdeeeefghiijklmnnoopqrrssttuvwxyz      ';
@@ -41,6 +47,7 @@ describe('font fallbacks', () => {
     it(`${family} matches the metrics of ${file}`, () => {
       const { locals: found, ...metrics } = face(family);
       expect(metrics).toEqual(overrides(file, reference));
+      // Metric-compatible local fonts on Windows/macOS (Arial, Courier New) and Linux (Liberation).
       for (const l of locals) expect(found).toContain(l);
     });
 

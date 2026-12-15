@@ -22,4 +22,16 @@ describe('the /compare page', () => {
     render(<GuidesPage />);
     expect(screen.getByRole('link', { name: /Podu compared with/ })).toHaveAttribute('href', '/compare');
   });
+
+  it('has the HTTPS certificates row and links to the three in-depth pages', () => {
+    render(<ComparePage />);
+    const table = screen.getByRole('table');
+    const row = within(table).getByRole('rowheader', { name: 'HTTPS certificates' }).closest('tr')!;
+    expect(row).toHaveTextContent(/Public Suffix List/);
+    expect(screen.getByRole('heading', { level: 2, name: 'Compare in depth' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Podu vs is-a.dev' })).toHaveAttribute('href', '/compare/is-a-dev');
+    expect(screen.getByRole('link', { name: 'Podu vs DuckDNS' })).toHaveAttribute('href', '/compare/duckdns');
+    expect(screen.getByRole('link', { name: 'Podu vs FreeDNS' })).toHaveAttribute('href', '/compare/freedns');
+    expect(screen.getByText(/from the services’ own pages on 15 December 2026/)).toBeInTheDocument();
+  });
 });

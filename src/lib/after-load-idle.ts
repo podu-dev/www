@@ -1,3 +1,7 @@
+/**
+ * Runs `fn` once the page has loaded and the browser has a quiet moment (at most 2 s after load), so work that isn't
+ * needed for the first paint never competes with it or with hydration. Returns a cleanup that cancels it.
+ */
 export function afterLoadAndIdle(fn: () => void): () => void {
   let idle: number | undefined;
   let timer: number | undefined;

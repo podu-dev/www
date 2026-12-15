@@ -1,3 +1,8 @@
+/**
+ * Runs after `next build` (npm run build): adds each page's script-hash CSP meta to its HTML, puts the V8 compile hint
+ * on the JavaScript chunks (scripts/lib/compile-hints.mjs) and writes the Cloudflare Pages files out/_headers and
+ * out/_redirects for the dashboard origin in NEXT_PUBLIC_DASH_URL.
+ */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { dashOrigin } from '../src/lib/dash-origin.mjs';

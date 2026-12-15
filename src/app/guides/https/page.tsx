@@ -1,12 +1,15 @@
 import Link from 'next/link';
 import { GuideRich as Rich } from '../guide-rich';
 import { GUIDES } from '@/content';
+import { DIY_OVERVIEW, DIY_PAGES } from '@/content-www/https-diy';
+import { OTHER_CAS_CARD } from '@/content-www/https-other-cas';
 import { guideRecordRows } from '@/lib/guide-steps';
 import { pageMetadata } from '@/lib/seo';
 import { GuideLayout } from '../guide-layout';
 import { RecordBlock } from '../record-block';
 import { TroubleList } from '../trouble';
 import s from '../guides.module.css';
+import { DiyBlocks, DiyRich } from './diy-blocks';
 
 const G = GUIDES.https;
 const P = GUIDES.page;
@@ -14,6 +17,10 @@ const I = GUIDES.index;
 
 export const metadata = pageMetadata({ path: G.path, title: G.title, description: G.description });
 
+/**
+ * /guides/https: who issues a pod's certificate (the exported content), then "Do it yourself" with a card for each of
+ * the four pages under it and one for the other free CAs. A static route, so it wins over /guides/[slug].
+ */
 export default function HttpsGuidePage() {
   return (
     <GuideLayout
@@ -25,6 +32,7 @@ export default function HttpsGuidePage() {
         items: [
           { id: 'at-host', title: G.hostsTitle },
           { id: 'own-server', title: G.ownServer.title },
+          { id: DIY_OVERVIEW.id, title: DIY_OVERVIEW.title },
           { id: 'keys', title: G.keysTitle },
           { id: 'trouble', title: P.troubleTitle },
         ],
@@ -82,6 +90,37 @@ export default function HttpsGuidePage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section aria-labelledby={DIY_OVERVIEW.id} className={s.section}>
+        <h2 id={DIY_OVERVIEW.id} className={s.h2}>
+          {DIY_OVERVIEW.title}
+        </h2>
+        <DiyBlocks blocks={DIY_OVERVIEW.blocks} idPrefix={DIY_OVERVIEW.id} />
+        <ul className={`${s.cards} ${s.diyCards}`}>
+          {DIY_PAGES.map((page) => (
+            <li key={page.slug} className={s.card}>
+              <h3 className={s.cardName}>
+                <Link href={page.path} className={s.cardLink}>
+                  {page.label}
+                </Link>
+              </h3>
+              <p className={s.cardSummary}>
+                <DiyRich parts={page.lede} />
+              </p>
+            </li>
+          ))}
+          <li className={s.card}>
+            <h3 className={s.cardName}>
+              <Link href={OTHER_CAS_CARD.href} className={s.cardLink}>
+                {OTHER_CAS_CARD.label}
+              </Link>
+            </h3>
+            <p className={s.cardSummary}>
+              <DiyRich parts={OTHER_CAS_CARD.summary} />
+            </p>
+          </li>
+        </ul>
       </section>
 
       <section aria-labelledby="keys" className={s.section}>

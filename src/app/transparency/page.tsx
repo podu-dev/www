@@ -13,6 +13,10 @@ export const metadata = pageMetadata({
   description: 'How many podu.dev pods were taken down and released each month, by reason. Counts only.',
 });
 
+/**
+ * /transparency: a static shell. The counts come from the dashboard after load (TransparencyCounts); without
+ * JavaScript the page says it needs it.
+ */
 export default function TransparencyPage() {
   return (
     <article className={s.page} aria-labelledby="transparency-title">

@@ -2,6 +2,10 @@ import { PodAddress } from '@/components/pod-address';
 import type { Home } from '@/content/types';
 import s from './home.module.css';
 
+/**
+ * The example pod (a pod on GitHub Pages that is also a Bluesky handle): what "live" looks like after the three steps,
+ * with the records Podu created. A night panel, the same in both themes.
+ */
 export function ExamplePod({ example: e }: { example: Home['example'] }) {
   return (
     <figure className={s.figure} aria-label={e.label}>

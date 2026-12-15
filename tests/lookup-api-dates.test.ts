@@ -13,6 +13,8 @@ const pod = {
   verification: [],
 };
 
+// The result card formats these dates with Intl.DateTimeFormat, which throws on an invalid date and would crash
+// the page. The boundary must reject a body whose dates don't parse.
 describe('parseLookup dates', () => {
   it('rejects a pod whose dates are not valid dates', () => {
     const bad = [

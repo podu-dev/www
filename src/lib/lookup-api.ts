@@ -6,6 +6,7 @@ type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isStr = (v: unknown): v is string => typeof v === 'string';
 const nonEmpty = (v: unknown): string | null => (isStr(v) && v.length > 0 ? v : null);
+/** A string that parses as a date: the card formats dates with Intl, which throws on an invalid one. */
 const isDate = (v: unknown): v is string => isStr(v) && !Number.isNaN(new Date(v).getTime());
 
 const POD_STATUS = new Set<PublicPod['status']>(['reserved', 'live', 'setting-up', 'not-reaching', 'taken-down']);
@@ -24,6 +25,7 @@ function isPod(v: unknown): v is PublicPod {
   return Array.isArray(verification) && verification.every((x) => isObj(x) && isStr(x.name) && isStr(x.value));
 }
 
+// The dashboard always sends a message with these (the page shows it as the whole answer).
 const NEEDS_MESSAGE = new Set<CheckStatus>(['request', 'reserved', 'invalid']);
 
 function isCheck(v: unknown): v is Check {
@@ -32,10 +34,16 @@ function isCheck(v: unknown): v is Check {
   return v.message === undefined || isStr(v.message);
 }
 
+/** Refusals where asking again later can help: too many requests, or a request that took too long. */
 const RETRYABLE = new Set([408, 429]);
 
 const UNREACHABLE: LookupOutcome = { kind: 'unreachable' };
 
+/**
+ * Validates a POST /api/lookup response at the boundary, by the same rule as the home name check (checker.ts): 200 =
+ * `{ name, pod }` or `{ name, check }`; another 2xx–4xx with an `error` text shows that text; any 5xx, a refusal without
+ * words and anything unexpected read as unreachable.
+ */
 export function parseLookup(status: number, body: unknown): LookupOutcome {
   const b = isObj(body) ? body : {};
   if (status >= 500) return UNREACHABLE;
@@ -48,6 +56,10 @@ export function parseLookup(status: number, body: unknown): LookupOutcome {
   return UNREACHABLE;
 }
 
+/**
+ * Looks up `raw` (the input as typed; the dashboard normalises it) with POST /api/lookup and a fresh Turnstile token.
+ * Answers null when the request was aborted.
+ */
 export function fetchLookup(
   origin: string,
   raw: string,

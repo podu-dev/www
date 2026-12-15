@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import Home from '@/app/page';
 import { HostChips } from '@/app/_home/host-chips';
-import { HOME, LOOKUP } from '@/content';
+import { HOME, LOOKUP, SITE } from '@/content';
+import { GITHUB_STAR } from '@/content-www/github-star';
 
 describe('HostChips', () => {
   it('lists every host guide under "Guides for", then all guides', () => {
@@ -52,6 +53,7 @@ describe('Home', () => {
     const pointer = HOME.example.records.find((r) => r.name === HOME.example.pod)!;
     expect(rows).toEqual([`${LOOKUP.result.pointsAt}${pointer.value}`, `${LOOKUP.result.records}${[...new Set(HOME.example.records.map((r) => r.type))].join('')}`]);
     expect(within(card).queryByRole('link')).toBeNull();
+    // An example, not a person: no owner, no dates.
     expect(card).not.toHaveTextContent(LOOKUP.result.owner);
   });
 
@@ -81,5 +83,26 @@ describe('Home', () => {
     render(<Home />);
     const closing = screen.getByRole('region', { name: HOME.closing.title });
     expect(within(closing).getByRole('link', { name: HOME.closing.cta.text })).toHaveAttribute('href', 'https://dash.podu.dev/claim');
+  });
+  it('asks for a GitHub star in one quiet line in the deal section, linking to the app repo', () => {
+    render(<Home />);
+    const deal = screen.getByRole('region', { name: HOME.deal.title });
+    const star = within(deal).getByRole('link', { name: GITHUB_STAR.home.link });
+    expect(star).toHaveAttribute('href', 'https://github.com/podu-dev/app');
+    expect(star).toHaveAttribute('href', SITE.urls.appRepo);
+    expect(star).not.toHaveAttribute('target');
+    expect(star.closest('p')).toHaveTextContent(`${GITHUB_STAR.home.lead} ${GITHUB_STAR.home.link}`);
+    // It never takes over from the claim button in the closing band.
+    const closing = screen.getByRole('region', { name: HOME.closing.title });
+    expect(within(closing).queryByRole('link', { name: GITHUB_STAR.home.link })).toBeNull();
+  });
+
+  it('loads nothing from GitHub\'s API or a badge host (no live star count)', () => {
+    const { container } = render(<Home />);
+    const html = container.innerHTML;
+    for (const host of ['api.github.com', 'shields.io', 'badgen.net', 'badge.fury.io']) expect(html).not.toContain(host);
+    for (const el of container.querySelectorAll('img, script[src], iframe')) {
+      expect(el.getAttribute('src') ?? '').not.toMatch(/github|shields|badge/);
+    }
   });
 });

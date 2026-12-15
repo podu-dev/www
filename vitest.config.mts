@@ -6,6 +6,7 @@ const alias = {
   '@': fileURLToPath(new URL('./src', import.meta.url)),
 };
 
+// Two projects: plain logic in node, components in jsdom.
 export default defineConfig({
   test: {
     projects: [

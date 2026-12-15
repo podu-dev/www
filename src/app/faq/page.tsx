@@ -9,10 +9,17 @@ import s from './faq.module.css';
 
 export const metadata = pageMetadata({ path: FAQ.path, title: FAQ.title, description: FAQ.description });
 
+/** JSON for a <script> tag: `<` escaped so no answer text can close the tag. */
 const jsonLd = JSON.stringify(FAQ.jsonLd).replace(/</g, '\\u003c');
 
 const groups = groupFaq(FAQ.items, FAQ.topics);
 
+/**
+ * /faq: h1, lede and search; topics as a side list from 1024px and
+ * scrolling chips below; the questions grouped by topic as native disclosures, one per question with the question's id,
+ * so every answer is in the HTML and shows without JavaScript (OpenWithoutJs). The island (faq-browser.tsx) adds search, the topic
+ * filter and deep links on top.
+ */
 export default function FaqPage() {
   return (
     <article className={s.page} aria-labelledby="faq-title">
@@ -47,9 +54,6 @@ export default function FaqPage() {
                         <Rich parts={para} />
                       </p>
                     ))}
-                    <a href={`#${item.id}`} className={s.self} aria-describedby={`${item.id}-q`}>
-                      {FAQ.linkToAnswer}
-                    </a>
                   </div>
                 </details>
               ))}

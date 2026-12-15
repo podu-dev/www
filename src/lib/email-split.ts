@@ -1,5 +1,11 @@
+/**
+ * Email addresses in running text. Display only: the text itself never changes.
+ */
+
+/** An address: local part, "@", a domain ending in letters (a full stop after it ends the sentence, not the address). */
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
 
+/** The text in pieces, with each email address marked `email`. */
 export function splitEmails(text: string): { text: string; email: boolean }[] {
   const out: { text: string; email: boolean }[] = [];
   let at = 0;

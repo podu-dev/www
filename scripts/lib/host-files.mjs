@@ -1,5 +1,10 @@
+/**
+ * Helpers for the static export: the files Cloudflare Pages reads (_headers, _redirects), the per-page script CSP,
+ * and the HTML parsing that scripts/check-out.mjs reuses. Plain Node, no dependencies.
+ */
 import { createHash } from 'node:crypto';
 
+/** Pages limits: lines in _headers are at most 2000 characters. */
 export const MAX_HEADER_LINE = 2000;
 
 export const CSP_META_PREFIX = '<meta http-equiv="Content-Security-Policy" content="';
@@ -8,6 +13,7 @@ const SCRIPT_RE = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
 const TYPE_RE = /\btype\s*=\s*"([^"]*)"/i;
 const JS_TYPES = new Set(['', 'module', 'text/javascript', 'application/javascript']);
 
+/** The text of every executable inline script (no src; JSON-LD and other data blocks are not scripts). */
 export function inlineScripts(html) {
   const out = [];
   for (const [, attrs, body] of html.matchAll(SCRIPT_RE)) {
@@ -18,14 +24,24 @@ export function inlineScripts(html) {
   return out;
 }
 
+/** A CSP source for one inline script: 'sha256-<base64>' of its UTF-8 text. */
 export const cspHash = (text) => `'sha256-${createHash('sha256').update(text, 'utf8').digest('base64')}'`;
 
+/**
+ * Cloudflare Turnstile (the invisible check on the name check and Look up): its script and its iframe come from here,
+ * and nothing else of Cloudflare's is allowed (developers.cloudflare.com/turnstile/reference/content-security-policy).
+ */
 export const TURNSTILE_ORIGIN = 'https://challenges.cloudflare.com';
 
+/** script-src allowing this site's files, Turnstile's script and exactly these inline scripts. */
 export const scriptCsp = (scripts) => `script-src 'self' ${TURNSTILE_ORIGIN} ${[...new Set(scripts.map(cspHash))].join(' ')}`.trim();
 
 const CHARSET = '<meta charSet="utf-8"/>';
 
+/**
+ * Adds a <meta> CSP holding the page's inline script hashes, right after the charset meta (so it comes before any
+ * script and the charset stays in the first bytes). Browsers enforce it together with the _headers policy.
+ */
 export function addCspMeta(html) {
   if (html.includes(CSP_META_PREFIX)) throw new Error('This page already has a CSP meta');
   const at = html.indexOf(CHARSET);
@@ -34,6 +50,7 @@ export function addCspMeta(html) {
   return html.slice(0, at + CHARSET.length) + meta + html.slice(at + CHARSET.length);
 }
 
+/** `guides/vercel.html` → `/guides/vercel`, `index.html` → `/`. */
 export function routeOf(rel) {
   const path = rel.replace(/\\/g, '/').replace(/\.html$/, '');
   if (path === 'index') return '/';
@@ -43,6 +60,10 @@ export function routeOf(rel) {
 const ATTR_RE = /\s(?:href|src)="([^"]*)"/g;
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 
+/**
+ * Every href/src that points at this site (starts with "/"), without its query or hash. Protocol-relative values
+ * (`//host`) are returned as they are, so a check can flag them.
+ */
 export function localTargets(html) {
   const out = [];
   for (const [, raw] of html.matchAll(ATTR_RE)) {
@@ -57,6 +78,12 @@ export function localTargets(html) {
   return out;
 }
 
+/**
+ * The full policy, sent as a header on every response. Its script-src allows inline scripts only because each page
+ * also carries a <meta> CSP with its own script hashes (added at build time; enforced together, so only those scripts
+ * run). Next.js's static export inlines its bootstrap data as scripts that differ per page, and a per-page header
+ * with every hash would pass the 2000-character line limit of _headers.
+ */
 export function sitePolicy(dash) {
   return [
     "default-src 'self'",
@@ -75,6 +102,7 @@ export function sitePolicy(dash) {
   ].join('; ');
 }
 
+/** out/_headers for Cloudflare Pages. */
 export function headersFile(dash) {
   const block = (path, headers) => `${path}\n${headers.map((h) => `  ${h}`).join('\n')}\n`;
   const text = [
@@ -92,6 +120,7 @@ export function headersFile(dash) {
     block('/*.svg', ['Cache-Control: public, max-age=604800']),
     block('/manifest.webmanifest', ['Cache-Control: public, max-age=86400']),
     block('/.well-known/security.txt', ['Content-Type: text/plain; charset=utf-8', 'Cache-Control: public, max-age=86400']),
+    // Next writes a .txt payload next to every page; keep those (and other text files) out of search results.
     block('/*.txt', ['X-Robots-Tag: noindex']),
     block('https://:project.pages.dev/*', ['X-Robots-Tag: noindex']),
   ].join('\n');
@@ -100,6 +129,7 @@ export function headersFile(dash) {
   return text;
 }
 
+/** out/_redirects: dashboard-only paths that someone may type on www go to the dashboard. */
 export function redirectsFile(dash) {
   const rules = [
     ['/claim', `${dash}/claim`, 301],
