@@ -16,7 +16,7 @@
     "serve:out": "node scripts/serve-out.mjs"
   },
   "dependencies": {
-    "next": "15.5.29",
+    "next": "15.5.31",
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },
@@ -29,7 +29,7 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "eslint": "9.39.5",
-    "eslint-config-next": "15.5.29",
+    "eslint-config-next": "15.5.31",
     "jsdom": "25.0.1",
     "typescript": "5.9.3",
     "vitest": "5.1.0"
@@ -40,5 +40,10 @@
     "firefox >= 111",
     "safari >= 16.4",
     "ios_saf >= 16.4"
-  ]
+  ],
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.35"
+    }
+  }
 }

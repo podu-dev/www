@@ -177,7 +177,7 @@
                 [
                   {
                     "kind": "text",
-                    "text": "You must be at least 16 years old."
+                    "text": "You must be at least 13 years old. If you are under 18, you need a parent’s or guardian’s permission to use Podu."
                   }
                 ],
                 [
@@ -765,7 +765,7 @@
       "summary": [
         {
           "kind": "text",
-          "text": "Podu gives you free name.podu.dev addresses, called pods, that point at a host you choose. It is run by Instructorium in Dhaka, Bangladesh. It is free, comes as is, and has no uptime promise. You need to be at least 16 and sign in with a GitHub or GitLab account that is at least 30 days old. You can hold 15 pods unless we set a different limit for your account, however many ways you sign in. A pod you claim is yours at once, but if you don’t point it within 14 days it is released. Email (MX) records and your own nameservers are added only on request, checked by a person, and approved unless the pod name is tied to a well-known brand or trademark. Keep your pods lawful and follow the "
+          "text": "Podu gives you free name.podu.dev addresses, called pods, that point at a host you choose. It is run by Instructorium in Dhaka, Bangladesh. It is free, comes as is, and has no uptime promise. You need to be at least 13 (with a parent’s or guardian’s permission if you are under 18) and sign in with a GitHub or GitLab account that is at least 30 days old. You can hold 15 pods unless we set a different limit for your account, however many ways you sign in. A pod you claim is yours at once, but if you don’t point it within 14 days it is released. Email (MX) records and your own nameservers are added only on request, checked by a person, and approved unless the pod name is tied to a well-known brand or trademark. Keep your pods lawful and follow the "
         },
         {
           "href": "/acceptable-use",
@@ -778,8 +778,8 @@
         }
       ],
       "title": "Terms of Service",
-      "updated": "2026-12-11",
-      "updatedText": "11 December 2026"
+      "updated": "2026-12-21",
+      "updatedText": "21 December 2026"
     },
     {
       "licence": [
@@ -1661,7 +1661,7 @@
               "parts": [
                 {
                   "kind": "text",
-                  "text": "Podu is not for anyone under 16. If you believe someone under 16 is using Podu, tell us at "
+                  "text": "Podu is not for anyone under 13. If you are 13 to 17, a parent or guardian must agree to you using Podu. If you believe someone under 13 is using Podu, tell us at "
                 },
                 {
                   "href": "mailto:privacy@podu.dev",
@@ -1712,8 +1712,8 @@
         }
       ],
       "title": "Privacy Policy",
-      "updated": "2026-12-11",
-      "updatedText": "11 December 2026"
+      "updated": "2026-12-21",
+      "updatedText": "21 December 2026"
     },
     {
       "licence": [
@@ -1768,7 +1768,13 @@
                 [
                   {
                     "kind": "text",
-                    "text": "Malware: serving, linking to or controlling harmful software, including command-and-control servers."
+                    "text": "Malware: serving, linking to or controlling harmful software, including command-and-control servers. This includes telling visitors to turn off, ignore or click past antivirus or browser security warnings (such as “Run anyway”) to run a download."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Pirated or cracked software, games, films, music or books, or anything else you have no right to share, including hosting or linking to someone else’s paid game or app."
                   }
                 ],
                 [
@@ -1971,8 +1977,8 @@
         }
       ],
       "title": "Acceptable Use Policy",
-      "updated": "2026-12-11",
-      "updatedText": "11 December 2026"
+      "updated": "2026-12-21",
+      "updatedText": "21 December 2026"
     },
     {
       "licence": [
@@ -2479,8 +2485,8 @@
         }
       ],
       "title": "Abuse, takedowns and appeals",
-      "updated": "2026-12-11",
-      "updatedText": "11 December 2026"
+      "updated": "2026-12-21",
+      "updatedText": "21 December 2026"
     },
     {
       "licence": [
@@ -2727,11 +2733,11 @@
         }
       ],
       "title": "Security policy",
-      "updated": "2026-12-11",
-      "updatedText": "11 December 2026"
+      "updated": "2026-12-21",
+      "updatedText": "21 December 2026"
     }
   ],
   "tocTitle": "On this page",
-  "updated": "2026-12-11",
+  "updated": "2026-12-21",
   "updatedLabel": "Last updated"
 }

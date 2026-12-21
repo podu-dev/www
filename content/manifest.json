@@ -26,14 +26,14 @@
       "sha256": "1fdb607fbeeb5e1d2a25fec38857b9e0dad431185b5c14b4e5e37dcd65ece9d2"
     },
     {
-      "bytes": 101728,
+      "bytes": 102414,
       "name": "policies.json",
-      "sha256": "cd4382be53e399af9a376c5a67d8f601c6b4211f8472575e64d3cdd0d5248455"
+      "sha256": "78eedfc99f3bfda934d44f2a6174f13df7fe544092c4b609545c64443799dbcf"
     },
     {
-      "bytes": 15597,
+      "bytes": 15653,
       "name": "rules.json",
-      "sha256": "0e3b0329d45a835a8eb14842f1b2dc4eb6f29f08cc444fa7760d24276459bb72"
+      "sha256": "a9bdc9f17f5d3f770411ece7e495b6c8314860fcf5cb942640e5254a04a4e2df"
     },
     {
       "bytes": 270,
@@ -43,7 +43,7 @@
     {
       "bytes": 4530,
       "name": "site.json",
-      "sha256": "7f758eac53ccd186121754b4568c692adbafb91fc5b21bfeebdac3816f0bdbbd"
+      "sha256": "f5d23b3a361cd2e0c6bdd329668895318ac352099b4a9deb5492d80724cc0305"
     }
   ],
   "generator": "npm run site:content (podu-dev/app)",
